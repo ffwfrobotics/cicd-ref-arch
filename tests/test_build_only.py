@@ -66,6 +66,7 @@ class Spec(unittest.TestCase):
             with self.assertRaises(ValueError, msg=spec):
                 cicd.tenant_spec(tenant(**spec))
 
+    @unittest.skipUnless((REPO / "tenants/factory.yaml").exists(), "instance state: this instance hasn't enrolled the factory")
     def test_the_enrolled_factory_record(self):
         s = cicd.tenant_spec(cicd.load_tenants(REPO)["factory"])
         self.assertEqual([(b["image"], b["context"], b["dockerfile"]) for b in s["builds"]],
@@ -88,7 +89,7 @@ class NoEnvironments(unittest.TestCase):
 
     def setUp(self):
         self.root = root_with(tenant(mode="build-only", builds=BUILDS))
-        shutil.copytree(REPO / "clusters", self.root / "clusters")
+        shutil.copytree(REPO / "tests/fixtures/clusters", self.root / "clusters")   # a fixture: the product carries no instance
         self.app = self.root / "cicd.yaml"      # even if the repo carried an app contract
         self.app.write_text(yaml.safe_dump({"apiVersion": cicd.API, "kind": "App", "metadata": {"name": "factory"},
                                             "spec": {"environments": {"dev": {"branch": "main"}}}}))
