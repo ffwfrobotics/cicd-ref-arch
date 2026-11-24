@@ -475,7 +475,10 @@ def approval_record(root: Path, promo_dir: Path, promo: dict) -> dict:
             if l.startswith("Approved-by:") and l.split(":", 1)[1].strip():
                 via[l.split(":", 1)[1].strip()] = f"dashboard ({rule or 'rule'})"
         approvers = sorted(set(approvers) | set(via))
-    excluded = {author, promo.get("requestedBy")}
+    # The platform's account merges everything it is told to: its merge alone is nobody's approval. Only an
+    # approver it names in trailers (above) counts. Otherwise a PR that a person opened and the bot merged (a
+    # revert that put a request back in promotions/pending, say) would read as separated.
+    excluded = {author, promo.get("requestedBy"), bot}
     second = [x for x in approvers + [merger] if x and x not in excluded]
     how = ([f"approved by {', '.join(x + (' in the ' + via[x] if x in via else '') for x in approvers)}"] if approvers else []) \
         + ([f"merged by {merger}"] if merger else [])

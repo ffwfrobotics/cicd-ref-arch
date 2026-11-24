@@ -186,6 +186,15 @@ class Render(unittest.TestCase):
             pr["merged_by"] = {"login": "delivery-bot"}
             self.assertEqual(cicd.approval_record(self.root, d, promo)["approvedVia"],
                              {"avery": "dashboard (tenants/x.yaml spec.approvers)"})
+            # a person's PR (not the pipeline's) that the platform's account merged without naming an approver:
+            # nobody approved it (Johnopia: a revert PR re-applied a promotion and read as separated)
+            subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "Revert something"], check=True)
+            plain = subprocess.run(["git", "-C", str(self.root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+            for author in ("dana", "jo-admin"):
+                pr = {"number": 7, "user": {"login": author}, "merged_by": {"login": "delivery-bot"}, "merge_commit_sha": plain}
+                cicd.merged_pr_for = lambda root, sha: (pr, "")
+                r = cicd.approval_record(self.root, d, promo)
+                self.assertEqual((r["separated"], r["approvedBy"]), (False, []), author)
         finally:
             cicd.merged_pr_for, cicd.forgejo = real
             del os.environ["CICD_BOT_USER"]
