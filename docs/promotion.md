@@ -30,7 +30,11 @@ request ──▶ PR "Promote hello to prod (id)" ──▶ approve + merge ─�
    - the pinned image, re-scanned now with today's vulnerability data, passes the prod security gate. The code and config findings come from its build, and the suppressions are the ones in the request. See [security.md](security.md).
 
    It then renders `envs/<cluster>/<app>/prod/`, moves the request to `promotions/done/<id>/` with `appliedAt` and the authorization it relied on, and commits. Flux applies the change within a minute. A request that is due but fails these checks turns the run red, and stays pending until it is fixed or removed.
-4. **Roll back.** Promote an earlier build: request a promotion from a `promotions/done/<id>` entry, or revert the prod commit through a PR.
+4. **Roll back.** Promote an earlier build if prod had one. Otherwise take prod down through a PR, with care (tested on Johnopia, 2026-11-24):
+   - **Don't revert only the `environments: N promoted` commit.** That moves the request from `promotions/done/` back to `promotions/pending/`; it is on master, so the next environments run (on push, or within 5 minutes) applies it again. Its approval record then names the revert PR.
+   - **Remove the environment instead:** a PR that deletes `envs/<cluster>/<app>/prod/` and runs `tools/cicd.py index --cluster <cluster>`, and leaves `promotions/done/<id>` as the record. To bring it back, revert that PR.
+   - **The namespace goes with it.** Flux's `cicd-envs` has `prune: true` and the environment owns its Namespace, so every out-of-band object there (the dashboard's `dashboard-instance`, `dashboard-oauth`, ... Secrets and ConfigMaps) is deleted. Export them first (`kubectl get ... -o yaml`, without uid/resourceVersion), and before the environment comes back, recreate the namespace and apply the export, so the first pod starts with them.
+   - The dashboard can't request the same commit again once its promotion is done ("superseded"): there is no Promote action for a `promotions/done/<id>` entry yet.
 
 ## Two locks, not one
 
