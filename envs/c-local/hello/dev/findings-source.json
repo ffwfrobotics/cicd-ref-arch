@@ -1,8 +1,8 @@
 {
   "schema": "security-findings/v1",
   "scope": "source",
-  "generated": "2026-11-24T18:05:06Z",
-  "commit": "2f4fd382f6d9d58f260d8c50075d08586d9afe4d",
+  "generated": "2026-12-01T21:06:33Z",
+  "commit": "19c0f0f01b026dcacfca98aa0e9f8e33b9a2386b",
   "image": null,
   "tools": {
     "gitleaks": "8.30.1",
@@ -16,11 +16,11 @@
     },
     "opengrep": {
       "file": "opengrep.sarif",
-      "sha256": "f118316e0b1904685869c9fa6a35b8f42f2e8bc1394b53af55b122901dd69786"
+      "sha256": "4b4100ebfe0a0eed8cac526c88ab1964ad9c26cf2554eff4518130458d676d26"
     },
     "checkov": {
       "file": "checkov.json",
-      "sha256": "720683f86bec8bf6d8e54e50a2f3e979aee5411da74dea759f3707c0095faf92"
+      "sha256": "f633070eba10c42cb3f6958a3f2cd76e1a4784db41eba4f43c88b28358303770"
     }
   },
   "findings": [
@@ -31,7 +31,7 @@
       "rule": "CKV_DOCKER_7",
       "severity": "high",
       "location": "Dockerfile:4",
-      "message": "Ensure the base image uses a non latest version tag (/runner/work/e150312e6758f9f3/hostexecutor/examples/hello/Dockerfile.FROM)"
+      "message": "Ensure the base image uses a non latest version tag (/runner/work/fe93d24e404745f0/hostexecutor/examples/hello/Dockerfile.FROM)"
     },
     {
       "id": "b9b77e041ed9",
