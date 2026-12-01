@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "citopia",
-  "image": "localhost:5000/citopia@sha256:cdcdd5fc8af01d760517dfaf077ede468e636bcad8446e5c59ae2f2b91627cfa",
-  "commit": "12115377abdfd501acd7214e618c1b723f74c93c",
-  "generated": "2026-12-01T18:23:27Z",
+  "image": "localhost:5000/citopia@sha256:75dc67f7c250269cacf1668c3043ac44b0732ff9520b4dd6cbc278bcd2905abb",
+  "commit": "ae4e808455afbec1b67371fd872b495901fcdf20",
+  "generated": "2026-12-01T18:31:51Z",
   "scans": {
     "source": {
-      "generated": "2026-12-01T18:23:20Z",
-      "commit": "12115377abdfd501acd7214e618c1b723f74c93c",
+      "generated": "2026-12-01T18:31:44Z",
+      "commit": "ae4e808455afbec1b67371fd872b495901fcdf20",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "94ef6094d22d8f0dd9a3979f3e2aa88659df8b4ac2ce833ce513ce54a15d0d32"
+          "sha256": "01931b93c6afc74868d38f85a7a105f6e10e89860c1a96988e0abcf8540b2ce0"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "63021ba3e25d06a46c0c41144235ce4366f0ed1c988dc2c6a9cab4632f18a9ba"
+          "sha256": "545eaa521328b7bb9ca1e5ad40d607d67bc1369445960c42ff19c4ab80cc7554"
         }
       }
     },
     "image": {
-      "generated": "2026-12-01T18:23:26Z",
-      "commit": "12115377abdfd501acd7214e618c1b723f74c93c",
-      "image": "localhost:5000/citopia@sha256:cdcdd5fc8af01d760517dfaf077ede468e636bcad8446e5c59ae2f2b91627cfa",
+      "generated": "2026-12-01T18:31:51Z",
+      "commit": "ae4e808455afbec1b67371fd872b495901fcdf20",
+      "image": "localhost:5000/citopia@sha256:75dc67f7c250269cacf1668c3043ac44b0732ff9520b4dd6cbc278bcd2905abb",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "c2dd61f49118b4ae3da7a597ca21af5a1593ada469a8fdc7083f5a87c4f569e0"
+          "sha256": "e52c0221c5b64562e650c1ae45e93c0c1bddc24b988a3a2c06126e19b7939f77"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "927dd8d1d275c74e72e5cac6cde3fb37b30db969c4b8c5f4e1e7f3a7f4323da0"
+          "sha256": "f2d1c171dc8abda9cb3589e5a3b17c94a68ca3323359faa5097e11fa0b5a2c06"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "a2d0def6ad9e6a2fcb04136c92c3be7beffd0fc3980128a5ee4097952e2de999"
+          "sha256": "6008c0935eb4c8af94e8c4e29ab6bac2586d84f18141f89f9f5b2164cef46a28"
         }
       }
     }
@@ -75,7 +75,7 @@
       "rule": "CKV_DOCKER_9",
       "severity": "high",
       "location": "src/Dockerfile:12",
-      "message": "Ensure that APT isn't used (/runner/work/ab4a701a1319467c/hostexecutor/app/src/Dockerfile.RUN)",
+      "message": "Ensure that APT isn't used (/runner/work/19c8176769480eef/hostexecutor/app/src/Dockerfile.RUN)",
       "outcome": "fail"
     },
     {
@@ -85,7 +85,7 @@
       "rule": "CKV_DOCKER_2",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/ab4a701a1319467c/hostexecutor/app/src/Dockerfile.)",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/19c8176769480eef/hostexecutor/app/src/Dockerfile.)",
       "outcome": "suppressed",
       "suppressed": {
         "by": "ignore (platform)",
@@ -100,7 +100,7 @@
       "rule": "CKV_DOCKER_3",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/ab4a701a1319467c/hostexecutor/app/src/Dockerfile.)",
+      "message": "Ensure that a user for the container has been created (/runner/work/19c8176769480eef/hostexecutor/app/src/Dockerfile.)",
       "outcome": "fail"
     },
     {

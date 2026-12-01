@@ -3,9 +3,9 @@
  "kind": "self-assessment",
  "app": "citopia",
  "env": "dev",
- "commit": "a0e9c45428df0c812c53dd6337e0ddbd4e32b5b2",
- "image": "localhost:5000/citopia@sha256:cdcdd5fc8af01d760517dfaf077ede468e636bcad8446e5c59ae2f2b91627cfa",
- "generated": "2026-12-01T18:23:27Z",
+ "commit": "a121f8337b83f8b81763201bdce32f5202609084",
+ "image": "localhost:5000/citopia@sha256:75dc67f7c250269cacf1668c3043ac44b0732ff9520b4dd6cbc278bcd2905abb",
+ "generated": "2026-12-01T18:31:51Z",
  "counts": {
   "satisfied": 30,
   "not-satisfied": 10
@@ -45,7 +45,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit a0e9c45428df, image pinned by digest"
+     "found": "commit a121f8337b83, image pinned by digest"
     }
    ]
   },
@@ -81,7 +81,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit a0e9c45428df, image pinned by digest"
+     "found": "commit a121f8337b83, image pinned by digest"
     },
     {
      "selector": "manifests",
@@ -659,7 +659,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit a0e9c45428df, image pinned by digest"
+     "found": "commit a121f8337b83, image pinned by digest"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/ab4a701a1319467c/hostexecutor/.cicd/oscal/platform.yaml"
+   "path": "/runner/work/19c8176769480eef/hostexecutor/.cicd/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/ab4a701a1319467c/hostexecutor/.cicd/oscal/instance.yaml"
+   "path": "/runner/work/19c8176769480eef/hostexecutor/.cicd/oscal/instance.yaml"
   }
  ]
 }
