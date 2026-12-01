@@ -1,0 +1,270 @@
+apiVersion: v1
+data:
+  seed-db.py: |
+    #!/usr/bin/env python3
+    """Decide what database a new environment starts with. Runs as an init container, with the
+    app's image and user, before the app (which then runs its migrations on whatever is there).
+
+    CITOPIA_SEED must be set, to one of:
+
+      none      No seed. Nothing is done: the app creates an empty database on first start.
+      snapshot  If the database file does not exist yet, copy the snapshot into place.
+                If it exists, leave it alone: accounts and data made in this environment
+                survive every later start and deploy.
+
+    With `snapshot` and no database yet, a missing, unreadable or damaged snapshot is an error
+    and nothing is written: the pod fails instead of starting on an empty database.
+
+      seed-db.py [--db /persist/citopia.db] [--snapshot /seed/citopia.db]
+
+    Exit codes: 0 done, 1 the snapshot cannot be used, 2 misconfigured.
+    """
+    import argparse
+    import os
+    import shutil
+    import sqlite3
+    import sys
+
+    MODES = ("none", "snapshot")
+    REQUIRED_TABLE = "users"       # a snapshot without accounts is not what was asked for
+
+
+    class SnapshotError(Exception):
+        pass
+
+
+    def say(text):
+        print(f"seed-db: {text}", flush=True)
+
+
+    def check(path):
+        """Raise SnapshotError unless `path` is a sound SQLite database with at least one user.
+        Returns the number of users."""
+        if not os.path.isfile(path):
+            raise SnapshotError(f"{path}: no such file")
+        try:
+            con = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+            try:
+                result = [row[0] for row in con.execute("PRAGMA integrity_check")]
+                if result != ["ok"]:
+                    raise SnapshotError(f"{path}: integrity_check failed: {'; '.join(map(str, result[:5]))}")
+                if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+                                   (REQUIRED_TABLE,)).fetchone():
+                    raise SnapshotError(f"{path}: no '{REQUIRED_TABLE}' table: not a Citopia database")
+                users = con.execute(f"SELECT COUNT(*) FROM {REQUIRED_TABLE}").fetchone()[0]
+            finally:
+                con.close()
+        except sqlite3.Error as e:
+            raise SnapshotError(f"{path}: not a usable SQLite database ({e})") from None
+        if users < 1:
+            raise SnapshotError(f"{path}: the '{REQUIRED_TABLE}' table is empty")
+        return users
+
+
+    def seed(db, snapshot):
+        if os.path.exists(db):
+            say(f"{db} exists: keeping it (the snapshot is only for a new environment)")
+            return
+        users = check(snapshot)
+        tmp = os.path.join(os.path.dirname(db), ".citopia.db.seeding")
+        if os.path.exists(tmp):
+            say(f"removing {tmp}, left by an interrupted earlier run")
+            os.remove(tmp)
+        try:
+            with open(snapshot, "rb") as src, open(tmp, "xb") as dst:
+                shutil.copyfileobj(src, dst)
+                dst.flush()
+                os.fsync(dst.fileno())
+            os.chmod(tmp, 0o644)
+            check(tmp)                      # what landed on the volume, not only what was read
+            os.replace(tmp, db)             # the app never sees a half-written database
+            fd = os.open(os.path.dirname(db), os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+        except BaseException:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+            raise
+        say(f"seeded {db} from {snapshot} ({os.path.getsize(db)} bytes, {users} users)")
+
+
+    def main(argv=None):
+        ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+        ap.add_argument("--db", default="/persist/citopia.db")
+        ap.add_argument("--snapshot", default="/seed/citopia.db")
+        args = ap.parse_args(argv)
+        mode = os.environ.get("CITOPIA_SEED")
+        if mode not in MODES:
+            say(f"CITOPIA_SEED is {mode!r}: set it to one of {', '.join(MODES)}")
+            return 2
+        if mode == "none":
+            say("no seed configured (CITOPIA_SEED=none): the app creates its database if there is none")
+            return 0
+        try:
+            seed(os.path.abspath(args.db), args.snapshot)
+        except SnapshotError as e:
+            say(f"ERROR: {e}")
+            say("a snapshot is configured (CITOPIA_SEED=snapshot) and this environment has no database: not starting")
+            return 1
+        except OSError as e:
+            say(f"ERROR: could not write the database: {e}")
+            return 1
+        return 0
+
+
+    if __name__ == "__main__":
+        sys.exit(main())
+kind: ConfigMap
+metadata:
+  name: citopia-seed-script-dmc2cd54b4
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: citopia
+spec:
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  selector:
+    app: citopia
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: citopia-persist
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+  storageClassName: local-path
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: citopia
+spec:
+  selector:
+    matchLabels:
+      app: citopia
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: citopia
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: DOMAIN
+          value: _
+        - name: NGINX_PORT
+          value: "8080"
+        - name: HOME
+          value: /tmp
+        - name: ISSUE_REPORT_CONFIG
+          value: /etc/citopia/issue-report/issue_report.json
+        image: app-image
+        livenessProbe:
+          httpGet:
+            path: /api/build_info
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+        name: citopia
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /api/build_info
+            port: http
+          periodSeconds: 1
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 50m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        startupProbe:
+          failureThreshold: 180
+          httpGet:
+            path: /api/build_info
+            port: http
+          periodSeconds: 1
+        volumeMounts:
+        - mountPath: /persist
+          name: persist
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /etc/citopia/issue-report
+          name: issue-report
+          readOnly: true
+      enableServiceLinks: false
+      initContainers:
+      - command:
+        - python
+        - /seed-script/seed-db.py
+        env:
+        - name: CITOPIA_SEED
+          value: none
+        image: app-image
+        name: seed-db
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /persist
+          name: persist
+        - mountPath: /seed
+          name: seed
+          readOnly: true
+        - mountPath: /seed-script
+          name: seed-script
+          readOnly: true
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: persist
+        persistentVolumeClaim:
+          claimName: citopia-persist
+      - emptyDir: {}
+        name: tmp
+      - emptyDir:
+          sizeLimit: 512Mi
+        name: seed
+      - configMap:
+          name: citopia-seed-script-dmc2cd54b4
+        name: seed-script
+      - name: issue-report
+        secret:
+          defaultMode: 288
+          optional: true
+          secretName: citopia-issue-report
