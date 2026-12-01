@@ -17,7 +17,7 @@ spec:
     ports: [{protocol: UDP, port: 53}, {protocol: TCP, port: 53}]
   - to: [{ipBlock: {cidr: 10.96.0.1/32}}]
     ports: [{protocol: TCP, port: 443}]
-  - to: [{ipBlock: {cidr: 172.17.0.5/32}}]
+  - to: [{ipBlock: {cidr: 172.17.0.3/32}}]
     ports: [{protocol: TCP, port: 6443}]
   - to: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: gateway-system}}}]   # the forge, via the gateway
     ports: [{protocol: TCP, port: 8443}]

@@ -71,6 +71,23 @@ Each technique below was used, or hit as a problem, in the Johnopia trial (akb #
   a pi session on the local model, which pushed `factory/<session>` with its trailers. Its token
   was deleted, and `delivery-bot` kept read.
 
+## Upgrade notes
+
+What each product change means for an instance being upgraded or moved. Newest first.
+
+### 2026-12-01 (product 337aebf; Johnopia upgraded from 2f4fd38, its PR #12)
+
+| Change | Impact on upgrade or move |
+|---|---|
+| **`source-drift` skips the source Dockerfile that `cicd.yaml` builds from** (`spec.build.dockerfile` inside the source, e.g. `src/Dockerfile`) | None to do. Existing `.wrap/source-files.json` files stay valid: they still record that Dockerfile, and the check now leaves it out on both sides. Wrapped apps that build from the developers' Dockerfile stop warning on every Dockerfile change. Don't "refresh" those files to silence it. |
+| **The approval record: the platform account's merge alone is no second person** (Johnopia fix, upstream now) | Record only, nothing is refused. Promotions merged by the bot with no `Approved-by:` trailer (no dashboard Sign-off) now record `separated: false`, and the dashboard shows "no second person". Records written before the upgrade keep what they said. An instance whose people merge promotion PRs themselves, or sign off in the dashboard, sees no change. |
+| **Johnopia's carried fixes are upstream** (approval record, rollback note in docs/promotion.md, build-only test without a factory enrollment) | An instance carrying product fixes must get them upstream **before** its next drop: `new-instance.sh` replaces product paths, so a carried fix disappears without a conflict. Check with `diff` of each product path against upstream at the recorded `product.commit` before dropping. |
+
+Found on the way (not product changes):
+- **Secrets made by hand in an environment's namespace don't move, and don't survive `remove-env`.** Citopia's issue-report Secret lived only in its branch namespace. Removing the environment deleted it, and its token with it. Recreate such Secrets per environment and per instance, from wherever the credential is kept, and list them in the app's notes. They are not in git.
+- **A lab cluster in Docker can change address at a host reboot.** c-johnopia came back as 172.17.0.3 (was .5). Two things named the old address: the host's tailnet forwarder (`c-johnopia-tailnet`) and the factory controller's egress to the API server (`instances/johnopia/johnopia-factory/networkpolicy.yaml`). Both were repointed. A user-defined Docker network with a fixed `--ip`, or a selector instead of an `ipBlock`, would remove this.
+- **Wrapped apps' branch environments don't get the IaC root's later changes.** `src/<slug>` branches are cut from the IaC root's dev branch when the source branch first appears. A fix to the IaC root on main reaches them only when main is merged in. When moving, a mirror carries them as they are. A new instance re-wraps, so they start from the current root.
+
 ## Still open
 
 - **Product and instance state share one repo.** The drop model (`product-paths`) works.
