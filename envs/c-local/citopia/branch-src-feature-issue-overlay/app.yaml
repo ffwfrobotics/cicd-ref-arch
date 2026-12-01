@@ -2,31 +2,49 @@ apiVersion: v1
 data:
   seed-db.py: |
     #!/usr/bin/env python3
-    """Decide what database a new environment starts with. Runs as an init container, with the
-    app's image and user, before the app (which then runs its migrations on whatever is there).
+    """Decide what database an environment starts with. Runs as an init container, with the app's
+    image and user, before the app (which then runs its migrations on whatever is there).
 
     CITOPIA_SEED must be set, to one of:
 
-      none      No seed. Nothing is done: the app creates an empty database on first start.
-      snapshot  If the database file does not exist yet, copy the snapshot into place.
-                If it exists, leave it alone: accounts and data made in this environment
-                survive every later start and deploy.
+      none    No seed. Nothing is done: the app creates an empty database on first start.
+      once    If the database file does not exist yet, copy the snapshot into place. If it exists,
+              leave it alone, whatever the snapshot is.
+      follow  As `once` for a new environment. After that, the database is REPLACED whenever the
+              snapshot offered is not the one this volume was last seeded from, and kept when it
+              is. What the environment had is kept as one previous copy; older copies are dropped.
 
-    With `snapshot` and no database yet, a missing, unreadable or damaged snapshot is an error
-    and nothing is written: the pod fails instead of starting on an empty database.
+    A snapshot is the database, its identity (one line, written when the snapshot image is built)
+    and the images uploaded into forum posts. The identity last seeded from is recorded beside
+    the database.
+
+        database        /persist/citopia.db
+        recorded id     /persist/.citopia-seed-id
+        previous copy   /persist/citopia.db.previous
+        uploads         /persist/user_uploads/     the snapshot's files are added; none is removed
+
+    Whenever the snapshot is needed, it is checked before anything on the volume is touched: a
+    missing, unreadable or damaged snapshot is an error, the database that is there stays as it
+    is, and the pod fails instead of starting on something else.
 
       seed-db.py [--db /persist/citopia.db] [--snapshot /seed/citopia.db]
+                 [--snapshot-id /seed/snapshot-id] [--snapshot-uploads /seed/user_uploads]
 
-    Exit codes: 0 done, 1 the snapshot cannot be used, 2 misconfigured.
+    Exit codes: 0 done, 1 the snapshot cannot be used or written, 2 misconfigured.
     """
     import argparse
+    import hashlib
     import os
+    import re
     import shutil
     import sqlite3
     import sys
 
-    MODES = ("none", "snapshot")
+    MODES = ("none", "once", "follow")
     REQUIRED_TABLE = "users"       # a snapshot without accounts is not what was asked for
+    ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{7,127}")
+
+    NOTHING, SEED, KEEP, REPLACE = "nothing", "seed", "keep", "replace"
 
 
     class SnapshotError(Exception):
@@ -35,6 +53,33 @@ data:
 
     def say(text):
         print(f"seed-db: {text}", flush=True)
+
+
+    def decide(mode, db_exists, recorded_id, snapshot_id):
+        """What to do. `recorded_id` is None when the volume has no record (a database the app
+        created itself, or one seeded before identities existed): under `follow` that is not the
+        snapshot offered, so it is replaced."""
+        if mode == "none":
+            return NOTHING
+        if not db_exists:
+            return SEED
+        if mode == "once":
+            return KEEP
+        return KEEP if recorded_id == snapshot_id else REPLACE
+
+
+    def read_id(path, what):
+        try:
+            with open(path, encoding="ascii") as f:
+                text = f.read(512)
+        except FileNotFoundError:
+            raise SnapshotError(f"{path}: no such file ({what})") from None
+        except (OSError, UnicodeDecodeError) as e:
+            raise SnapshotError(f"{path}: cannot read {what} ({e})") from None
+        value = text.strip()
+        if not ID_RE.fullmatch(value):
+            raise SnapshotError(f"{path}: not a snapshot identity ({what})")
+        return value
 
 
     def check(path):
@@ -61,12 +106,90 @@ data:
         return users
 
 
-    def seed(db, snapshot):
-        if os.path.exists(db):
-            say(f"{db} exists: keeping it (the snapshot is only for a new environment)")
-            return
+    def list_uploads(folder):
+        """The snapshot's uploaded files, by name. Raise SnapshotError unless `folder` is a flat
+        directory of plainly named regular files (it may be empty)."""
+        if not os.path.isdir(folder):
+            raise SnapshotError(f"{folder}: no such directory (the snapshot's uploads)")
+        names = sorted(os.listdir(folder))
+        for name in names:
+            path = os.path.join(folder, name)
+            if name.startswith(".") or os.path.islink(path) or not os.path.isfile(path):
+                raise SnapshotError(f"{path}: not a plain file: not a snapshot's uploads")
+        return names
+
+
+    def add_uploads(source, names, target):
+        """Copy the snapshot's uploads that the volume does not have. Names are random (uuid), so
+        a file that is already there is the same file; what the environment uploaded itself stays."""
+        os.makedirs(target, exist_ok=True)
+        added = 0
+        for name in names:
+            dst = os.path.join(target, name)
+            if os.path.lexists(dst):
+                continue
+            tmp = os.path.join(target, ".seeding-" + name)
+            shutil.copyfile(os.path.join(source, name), tmp)
+            os.chmod(tmp, 0o644)
+            os.replace(tmp, dst)
+            added += 1
+        return added
+
+
+    def sha256(path):
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+
+
+    def fsync_dir(path):
+        fd = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
+    def write_atomic(path, text):
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="ascii") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+
+
+    def settle(db):
+        """Fold the old database's write-ahead log (or roll back its journal) into the file and
+        leave it in plain rollback mode, so the previous copy is one complete file and no log of
+        the old database outlives it."""
+        try:
+            con = sqlite3.connect(db, isolation_level=None)
+            try:
+                con.execute("PRAGMA journal_mode=DELETE").fetchall()
+            finally:
+                con.close()
+        except sqlite3.Error as e:
+            say(f"WARNING: the database being replaced could not be opened ({e}); its previous copy is kept as it is")
+
+
+    def install(db, snapshot, snapshot_id, snapshot_uploads, replacing):
+        """Put the snapshot in place of `db` (which exists iff `replacing`). The snapshot is
+        verified, copied beside the database and verified again before the database is touched."""
+        folder = os.path.dirname(db)
+        recorded, previous = os.path.join(folder, ".citopia-seed-id"), db + ".previous"
+        tmp = os.path.join(folder, ".citopia.db.seeding")
+        uploads_to = os.path.join(folder, "user_uploads")
         users = check(snapshot)
-        tmp = os.path.join(os.path.dirname(db), ".citopia.db.seeding")
+        uploads = list_uploads(snapshot_uploads)
+        if replacing and os.path.getsize(db) == os.path.getsize(snapshot) and sha256(db) == sha256(snapshot):
+            # an earlier run put it in place and stopped before recording that
+            add_uploads(snapshot_uploads, uploads, uploads_to)
+            write_atomic(recorded, snapshot_id + "\n")
+            say(f"{db} already is snapshot {snapshot_id}: recorded")
+            return
         if os.path.exists(tmp):
             say(f"removing {tmp}, left by an interrupted earlier run")
             os.remove(tmp)
@@ -77,39 +200,80 @@ data:
                 os.fsync(dst.fileno())
             os.chmod(tmp, 0o644)
             check(tmp)                      # what landed on the volume, not only what was read
-            os.replace(tmp, db)             # the app never sees a half-written database
-            fd = os.open(os.path.dirname(db), os.O_RDONLY)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
+            if replacing:
+                settle(db)
+                if os.path.lexists(previous):
+                    os.remove(previous)     # one previous copy, not a history
+                os.link(db, previous)       # the old database keeps existing under its own name until...
+            os.replace(tmp, db)             # ...this, which is atomic: the app never sees a half-written file
         except BaseException:
             if os.path.exists(tmp):
                 os.remove(tmp)
             raise
-        say(f"seeded {db} from {snapshot} ({os.path.getsize(db)} bytes, {users} users)")
+        # nothing that described the old database may be applied to the new one
+        for stale in (db + "-wal", db + "-shm", db + "-journal", os.path.join(folder, ".migrations")):
+            if os.path.lexists(stale):
+                os.remove(stale)
+        added = add_uploads(snapshot_uploads, uploads, uploads_to)
+        write_atomic(recorded, snapshot_id + "\n")
+        fsync_dir(folder)
+        what = f"{os.path.getsize(db)} bytes, {users} users, {added} of {len(uploads)} uploads added"
+        if replacing:
+            say(f"REPLACED {db} with snapshot {snapshot_id} ({what}); what was there is {previous}")
+        else:
+            say(f"seeded {db} from snapshot {snapshot_id} ({what})")
+
+
+    def run(mode, db, snapshot, snapshot_id_path, snapshot_uploads):
+        folder = os.path.dirname(db)
+        recorded_path = os.path.join(folder, ".citopia-seed-id")
+        db_exists = os.path.exists(db)
+        if mode == "none":
+            say("no seed configured (CITOPIA_SEED=none): the app creates its database if there is none")
+            return
+        if mode == "once" and db_exists:
+            say(f"{db} exists: keeping it (CITOPIA_SEED=once: the snapshot is only for a new environment)")
+            return
+        snapshot_id = read_id(snapshot_id_path, "the snapshot's identity")
+        recorded_id = None
+        if os.path.exists(recorded_path):
+            try:
+                recorded_id = read_id(recorded_path, "the identity recorded on the volume")
+            except SnapshotError as e:
+                say(f"WARNING: {e}: treating the database as not from this snapshot")
+        action = decide(mode, db_exists, recorded_id, snapshot_id)
+        if action == KEEP:
+            say(f"{db} is from snapshot {snapshot_id}, the one offered: keeping it")
+        elif action == SEED:
+            install(db, snapshot, snapshot_id, snapshot_uploads, replacing=False)
+        elif action == REPLACE:
+            say(f"{db} is from {recorded_id or 'no recorded snapshot'}; snapshot {snapshot_id} is offered (CITOPIA_SEED=follow)")
+            install(db, snapshot, snapshot_id, snapshot_uploads, replacing=True)
+        else:
+            raise AssertionError(action)
 
 
     def main(argv=None):
         ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         ap.add_argument("--db", default="/persist/citopia.db")
         ap.add_argument("--snapshot", default="/seed/citopia.db")
+        ap.add_argument("--snapshot-id", default="/seed/snapshot-id")
+        ap.add_argument("--snapshot-uploads", default="/seed/user_uploads")
         args = ap.parse_args(argv)
         mode = os.environ.get("CITOPIA_SEED")
         if mode not in MODES:
             say(f"CITOPIA_SEED is {mode!r}: set it to one of {', '.join(MODES)}")
             return 2
-        if mode == "none":
-            say("no seed configured (CITOPIA_SEED=none): the app creates its database if there is none")
-            return 0
+        db = os.path.abspath(args.db)
         try:
-            seed(os.path.abspath(args.db), args.snapshot)
+            run(mode, db, args.snapshot, args.snapshot_id, args.snapshot_uploads)
         except SnapshotError as e:
             say(f"ERROR: {e}")
-            say("a snapshot is configured (CITOPIA_SEED=snapshot) and this environment has no database: not starting")
+            say(f"a snapshot is configured (CITOPIA_SEED={mode}) and cannot be used: not starting; "
+                + (f"{db} is untouched" if os.path.exists(db) else "this environment has no database"))
             return 1
         except OSError as e:
-            say(f"ERROR: could not write the database: {e}")
+            say(f"ERROR: could not write to the volume: {e}")
             return 1
         return 0
 
@@ -118,7 +282,7 @@ data:
         sys.exit(main())
 kind: ConfigMap
 metadata:
-  name: citopia-seed-script-dmc2cd54b4
+  name: citopia-seed-script-kkbfcfct46
 ---
 apiVersion: v1
 kind: Service
@@ -217,8 +381,11 @@ spec:
       initContainers:
       - command:
         - cp
+        - -rf
         - /citopia.db
-        - /seed-out/citopia.db
+        - /snapshot-id
+        - /user_uploads
+        - /seed-out/
         image: localhost:5000/citopia-seed:dev
         imagePullPolicy: Always
         name: seed-source
@@ -242,7 +409,7 @@ spec:
         - /seed-script/seed-db.py
         env:
         - name: CITOPIA_SEED
-          value: snapshot
+          value: follow
         image: app-image
         name: seed-db
         resources:
@@ -283,7 +450,7 @@ spec:
           sizeLimit: 512Mi
         name: seed
       - configMap:
-          name: citopia-seed-script-dmc2cd54b4
+          name: citopia-seed-script-kkbfcfct46
         name: seed-script
       - name: issue-report
         secret:

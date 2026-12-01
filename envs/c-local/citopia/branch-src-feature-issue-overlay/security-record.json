@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "citopia",
-  "image": "localhost:5000/citopia@sha256:b3241893eb7d80831f4f15ed979ee01a521bb272e2a5ae655d61b392a5a6fb95",
-  "commit": "534672477537ba74fcb8390268ba724485152653",
-  "generated": "2026-12-01T16:52:29Z",
+  "image": "localhost:5000/citopia@sha256:7add1997a297c9139b39e1c384ebb5b629271138883dcdce14d29aaabcb51e40",
+  "commit": "da93ee62caf39a52e926c322c3f630027f09dd58",
+  "generated": "2026-12-01T17:07:35Z",
   "scans": {
     "source": {
-      "generated": "2026-12-01T16:52:23Z",
-      "commit": "534672477537ba74fcb8390268ba724485152653",
+      "generated": "2026-12-01T17:07:29Z",
+      "commit": "da93ee62caf39a52e926c322c3f630027f09dd58",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "ed0b432ad4ea80f5c955de4bedc4b3f5c28fb9ab970fc0dbfc5ec91b9f7fe189"
+          "sha256": "8cfa10c9acf41c3fce1faec10e8adca156587b5a74f0fd2349bab9dbfcacfe2a"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "6032ff32684d76b78f2a2f1c06b77e1fcb98866773b9bf51cf0f9a7255a6e475"
+          "sha256": "57a7e2a4ff6a34ba49962da994a8d1bfcf5e17243468c2d046e7b6086d30a465"
         }
       }
     },
     "image": {
-      "generated": "2026-12-01T16:52:29Z",
-      "commit": "534672477537ba74fcb8390268ba724485152653",
-      "image": "localhost:5000/citopia@sha256:b3241893eb7d80831f4f15ed979ee01a521bb272e2a5ae655d61b392a5a6fb95",
+      "generated": "2026-12-01T17:07:35Z",
+      "commit": "da93ee62caf39a52e926c322c3f630027f09dd58",
+      "image": "localhost:5000/citopia@sha256:7add1997a297c9139b39e1c384ebb5b629271138883dcdce14d29aaabcb51e40",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "40a9e2c97c1fdd4681715ca36e9bff97cbdb0a51ac9d7f9beadabe9449d4d497"
+          "sha256": "1f8238d360c4d208d2fd4f58ce5e1236012085d0ac52c30c4e5e3b945823374e"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "9b27da362ff404779811b01db78e70cdfbe25c7d7d45f8bd7a7bb64355afb0d7"
+          "sha256": "6688efceb21ad9df2fa16258f031f75f188bb7c44fa95df5468d6f3007afffff"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "8351ef7c55d6b392c1217d07d23941137f77b281fede8993e1f849709b8be925"
+          "sha256": "76fdf485889ce80a799767f27b0d159e4c3a28d8c148b282bdfd0176d6b0ae66"
         }
       }
     }
@@ -75,7 +75,7 @@
       "rule": "CKV_DOCKER_9",
       "severity": "high",
       "location": "src/Dockerfile:12",
-      "message": "Ensure that APT isn't used (/runner/work/0e0476d784e78379/hostexecutor/app/src/Dockerfile.RUN)",
+      "message": "Ensure that APT isn't used (/runner/work/16535d1174c2fc17/hostexecutor/app/src/Dockerfile.RUN)",
       "outcome": "fail"
     },
     {
@@ -85,7 +85,7 @@
       "rule": "CKV_DOCKER_2",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/0e0476d784e78379/hostexecutor/app/src/Dockerfile.)",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/16535d1174c2fc17/hostexecutor/app/src/Dockerfile.)",
       "outcome": "suppressed",
       "suppressed": {
         "by": "ignore (platform)",
@@ -100,7 +100,7 @@
       "rule": "CKV_DOCKER_3",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/0e0476d784e78379/hostexecutor/app/src/Dockerfile.)",
+      "message": "Ensure that a user for the container has been created (/runner/work/16535d1174c2fc17/hostexecutor/app/src/Dockerfile.)",
       "outcome": "fail"
     },
     {
@@ -110,7 +110,7 @@
       "rule": "CKV_K8S_21",
       "severity": "high",
       "location": "build/app.yaml:1",
-      "message": "The default namespace should not be used (ConfigMap.default.citopia-seed-script-dmc2cd54b4)",
+      "message": "The default namespace should not be used (ConfigMap.default.citopia-seed-script-kkbfcfct46)",
       "outcome": "suppressed",
       "suppressed": {
         "by": "ignore (platform)",
@@ -119,12 +119,12 @@
       }
     },
     {
-      "id": "1b28e0d10f7b",
+      "id": "1c9015c94daf",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV_K8S_21",
       "severity": "high",
-      "location": "build/app.yaml:123",
+      "location": "build/app.yaml:287",
       "message": "The default namespace should not be used (Service.default.citopia)",
       "outcome": "suppressed",
       "suppressed": {
@@ -134,22 +134,22 @@
       }
     },
     {
-      "id": "18a7830dfcdf",
+      "id": "fa8cb6ede765",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV_K8S_11",
       "severity": "high",
-      "location": "build/app.yaml:147",
+      "location": "build/app.yaml:311",
       "message": "CPU limits should be set (Deployment.default.citopia)",
       "outcome": "fail"
     },
     {
-      "id": "d6a476dd2c53",
+      "id": "f065d80f893d",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV_K8S_43",
       "severity": "high",
-      "location": "build/app.yaml:147",
+      "location": "build/app.yaml:311",
       "message": "Image should use digest (Deployment.default.citopia)",
       "outcome": "suppressed",
       "suppressed": {
@@ -159,12 +159,12 @@
       }
     },
     {
-      "id": "ec1139ee8a61",
+      "id": "365969726aa0",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV_K8S_14",
       "severity": "high",
-      "location": "build/app.yaml:147",
+      "location": "build/app.yaml:311",
       "message": "Image Tag should be fixed - not latest or blank (Deployment.default.citopia)",
       "outcome": "suppressed",
       "suppressed": {
@@ -174,12 +174,12 @@
       }
     },
     {
-      "id": "b1295e9b38a5",
+      "id": "186cae64638b",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV_K8S_21",
       "severity": "high",
-      "location": "build/app.yaml:147",
+      "location": "build/app.yaml:311",
       "message": "The default namespace should not be used (Deployment.default.citopia)",
       "outcome": "suppressed",
       "suppressed": {
@@ -189,12 +189,12 @@
       }
     },
     {
-      "id": "08357cde8af4",
+      "id": "0fad6bc48504",
       "category": "config",
       "tool": "checkov",
       "rule": "CKV2_K8S_6",
       "severity": "high",
-      "location": "build/app.yaml:147",
+      "location": "build/app.yaml:311",
       "message": "Minimize the admission of pods which lack an associated NetworkPolicy (Pod.default.citopia.app-citopia)",
       "outcome": "suppressed",
       "suppressed": {
