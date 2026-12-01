@@ -1,8 +1,8 @@
 {
   "schema": "security-findings/v1",
   "scope": "source",
-  "generated": "2026-12-01T20:49:38Z",
-  "commit": "c2e80d460c4d62c83bc9e4e8cd19a6fef62b8371",
+  "generated": "2026-12-01T21:37:41Z",
+  "commit": "7986951ce4102fc3e22f24de6aea2f4f480ac32a",
   "image": null,
   "tools": {
     "gitleaks": "8.30.1",
@@ -16,11 +16,11 @@
     },
     "opengrep": {
       "file": "opengrep.sarif",
-      "sha256": "da96343df83e2b8fca739a90141f208b39895e3ce7d19a7609303529e8d4a45d"
+      "sha256": "d4db4b73ffaf88a87820fe058cb30d3ccdcf2f8e35b6b3a423f6b62b99fa1997"
     },
     "checkov": {
       "file": "checkov.json",
-      "sha256": "edf3f3fe933ad10fb83ebb90c0cbc064e678f1b4eecf151c8096e16cea20e77c"
+      "sha256": "d774a6b43602548d67972f081f37717f4f8c663a8b5ccef808cf26246d228052"
     }
   },
   "findings": [
@@ -31,7 +31,7 @@
       "rule": "CKV_DOCKER_9",
       "severity": "high",
       "location": "src/Dockerfile:12",
-      "message": "Ensure that APT isn't used (/runner/work/6d332ce8889544c6/hostexecutor/app/src/Dockerfile.RUN)"
+      "message": "Ensure that APT isn't used (/runner/work/68148b90dbc03301/hostexecutor/app/src/Dockerfile.RUN)"
     },
     {
       "id": "fe93e4bc9eb6",
@@ -40,7 +40,7 @@
       "rule": "CKV_DOCKER_2",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/6d332ce8889544c6/hostexecutor/app/src/Dockerfile.)"
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/68148b90dbc03301/hostexecutor/app/src/Dockerfile.)"
     },
     {
       "id": "7eb87b3dcb7d",
@@ -49,7 +49,7 @@
       "rule": "CKV_DOCKER_3",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/6d332ce8889544c6/hostexecutor/app/src/Dockerfile.)"
+      "message": "Ensure that a user for the container has been created (/runner/work/68148b90dbc03301/hostexecutor/app/src/Dockerfile.)"
     },
     {
       "id": "b9b77e041ed9",
