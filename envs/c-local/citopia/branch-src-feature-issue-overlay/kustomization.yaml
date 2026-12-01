@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: citopia-src-feature-issue-overlay
+labels:
+- pairs:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-issue-overlay
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/citopia
+  digest: sha256:b3241893eb7d80831f4f15ed979ee01a521bb272e2a5ae655d61b392a5a6fb95

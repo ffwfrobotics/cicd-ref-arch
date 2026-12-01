@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: citopia-src-feature-issue-overlay
+  labels:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-issue-overlay
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
