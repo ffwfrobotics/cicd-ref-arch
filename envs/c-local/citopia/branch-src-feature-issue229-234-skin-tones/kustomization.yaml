@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: citopia-src-feature-issue229-234-skin-tones
+labels:
+- pairs:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-issue229-234-skin-tones
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/citopia
+  digest: sha256:d7fa78e985201c6fb5cd85ba928f086ea3fbe7b4519f642cc0af61bb4dfcfc71

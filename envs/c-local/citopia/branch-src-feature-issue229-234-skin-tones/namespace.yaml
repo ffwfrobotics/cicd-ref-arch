@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: citopia-src-feature-issue229-234-skin-tones
+  labels:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-issue229-234-skin-tones
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

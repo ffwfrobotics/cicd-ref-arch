@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-issue229-234-skin-tones
+namespace: citopia-src-feature-issue229-234-skin-tones
+branch: src/feature-issue229-234-skin-tones
+hosts:
+- citopia-src-feature-issue229-234-skin-tones.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:d7fa78e985201c6fb5cd85ba928f086ea3fbe7b4519f642cc0af61bb4dfcfc71
+repo: ffwf-iac/citopia
+commit: c8a7ba38e11bfdbd180cb77564f3333e09ae2236
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4074
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: cf35ae9e05d7e11d0e3afb1288b8257ebd4c30cf
+renderedAt: '2026-12-01T19:54:42Z'
