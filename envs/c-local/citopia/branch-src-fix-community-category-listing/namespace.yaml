@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: citopia-src-fix-community-category-listing
+  labels:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-fix-community-category-listing
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
