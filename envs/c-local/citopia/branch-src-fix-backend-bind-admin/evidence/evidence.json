@@ -1,0 +1,84 @@
+{
+ "schema": "evidence/v1",
+ "repo": "ffwf/cicd-compliance",
+ "tag": "c-local/citopia/branch-src-fix-backend-bind-admin/eba52c77cb6bc36f",
+ "release": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/tag/c-local/citopia/branch-src-fix-backend-bind-admin/eba52c77cb6bc36f",
+ "created": "2026-12-01T18:31:53Z",
+ "meta": {
+  "image": "localhost:5000/citopia@sha256:9e079c9316d3ea8e4e2534e67fdd98b3779388b4691e08351160ae2ac6596e2b",
+  "commit": "54a7c900a6aff7e6b5cb964806349c673285aba2",
+  "run": "https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4045"
+ },
+ "files": {
+  "assessment-results.json": {
+   "sha256": "a4d32ff6ed5ca209b40386ecee23f62b9d50e7a464e20c289e1b494ced1f1d59",
+   "bytes": 46580,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/assessment-results.json"
+  },
+  "checkov.json": {
+   "sha256": "4361aa1c4666fb2b6e98efc7e043b07025d6b1cd4e60054da10fdcaa205cb5b4",
+   "bytes": 18080,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/checkov.json"
+  },
+  "ci-result-security.json": {
+   "sha256": "a3bf6f460b92d8d49757efd7474b42acdfc70ad408da800d47d6bd1637007c92",
+   "bytes": 18154,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/ci-result-security.json"
+  },
+  "ci-result-test.json": {
+   "sha256": "d3c6e5bf7553fdccb1ddd73f0dafc932296643096eb5354988b2c182bef8d4f3",
+   "bytes": 7218,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/ci-result-test.json"
+  },
+  "findings-image.json": {
+   "sha256": "5d3e7578c432173b369513de8d02d56860e5b4636af03b4b831a3090d76ad9f6",
+   "bytes": 455804,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/findings-image.json"
+  },
+  "findings-source.json": {
+   "sha256": "61d47283e37abf646e744531284be16eeb327e9caef8dd82da4a1ff4ebc6c7e6",
+   "bytes": 3659,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/findings-source.json"
+  },
+  "gitleaks.json": {
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "bytes": 3,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/gitleaks.json"
+  },
+  "grype.json": {
+   "sha256": "47a68add6ad7e0dd663bb3dcdecce459874d7a8d03479ca86d44830b680b4fcd",
+   "bytes": 3231659,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/grype.json"
+  },
+  "opengrep.sarif": {
+   "sha256": "5a2bece3013072d4ce588fd50101668bfebf88928e956d2efb6f8cc0025c0d75",
+   "bytes": 4695,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/opengrep.sarif"
+  },
+  "sbom.cdx.json": {
+   "sha256": "5bd231ef75107385f34ff1955977f5600224f87d24abbdc3de0881752bc5b62e",
+   "bytes": 1885607,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/sbom.cdx.json"
+  },
+  "sbom.spdx.json": {
+   "sha256": "0ccc73fde1f40972a748470fa7fd0dbc12719227b5898c017d93c75ae8011c34",
+   "bytes": 4426850,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/sbom.spdx.json"
+  },
+  "scan.log": {
+   "sha256": "01997f8b61134f5be5d837b19882caee052dedee5fdee6b2b5af1fe32ae3ecc8",
+   "bytes": 1245,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/scan.log"
+  },
+  "security.json": {
+   "sha256": "10ca35d4db3aedcea48dca66ce126222b3e01fe40f02870c4f26fec2739c06ab",
+   "bytes": 486326,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/security.json"
+  },
+  "signature.json": {
+   "sha256": "2654f0704a0975a5ae317e1c89f39f9c54c9d6b7a8f3ec5a714777573d527501",
+   "bytes": 202,
+   "url": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/download/c-local%2Fcitopia%2Fbranch-src-fix-backend-bind-admin%2Feba52c77cb6bc36f/signature.json"
+  }
+ }
+}
