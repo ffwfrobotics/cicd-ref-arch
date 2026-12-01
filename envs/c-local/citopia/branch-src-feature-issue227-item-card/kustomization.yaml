@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: citopia-src-feature-issue227-item-card
+labels:
+- pairs:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-issue227-item-card
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/citopia
+  digest: sha256:9ec8e6fb67a269be6cf13c4975a3f71508d5a33a887a6598768ba57283ea694b

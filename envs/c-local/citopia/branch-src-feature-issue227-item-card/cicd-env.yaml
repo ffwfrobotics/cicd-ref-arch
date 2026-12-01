@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-issue227-item-card
+namespace: citopia-src-feature-issue227-item-card
+branch: src/feature-issue227-item-card
+hosts:
+- citopia-src-feature-issue227-item-card.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:9ec8e6fb67a269be6cf13c4975a3f71508d5a33a887a6598768ba57283ea694b
+repo: ffwf-iac/citopia
+commit: adbea58a025d66e91fa8ecc79323e42a5b0dd843
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4080
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: a2fd4566518ae5b4d4777a66bfde841f84e4217e
+renderedAt: '2026-12-01T19:48:01Z'
