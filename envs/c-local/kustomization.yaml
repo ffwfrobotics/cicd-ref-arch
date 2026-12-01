@@ -2,14 +2,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- citopia/branch-src-chore-scan-findings-deps
-- citopia/branch-src-feature-issue222-arm-offset
-- citopia/branch-src-feature-issue224-fit-badge
-- citopia/branch-src-feature-issue227-item-card
 - citopia/branch-src-feature-issue229-234-skin-tones
-- citopia/branch-src-feature-issue232-loading-spinner
-- citopia/branch-src-feature-mobile-layout-228-231-230-56d6fc
-- citopia/branch-src-fix-community-category-listing
 - citopia/dev
 - dashboard/dev
 - dashboard/prod
