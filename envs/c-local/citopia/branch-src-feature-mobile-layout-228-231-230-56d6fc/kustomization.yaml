@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: citopia-src-feature-mobile-layout-228-231-230-56d6fc
+labels:
+- pairs:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-mobile-layout-228-231-230-56d6fc
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/citopia
+  digest: sha256:d285183441caa78257f0c84eb2e1b14a0dc923c6dfd1df1a291cb0e7410786a9
