@@ -32,7 +32,7 @@ rules:
     what: no metadata.namespace in the base
     hint: "Remove metadata.namespace: each environment sets its own"
   - id: source-drift
-    what: "wrapped: the source's own deploy/, cicd.yaml and Dockerfile are as they were when it was wrapped"
+    what: "wrapped: the source's own deploy/, cicd.yaml and Dockerfile are as they were when it was wrapped. Not watched: a source Dockerfile the IaC root builds from (spec.build.dockerfile, e.g. src/Dockerfile): that is the developers' container definition, used, not ignored"
     hint: "The source changed files the IaC root owns (they are ignored): check whether the IaC root needs the change, then refresh .wrap/source-files.json"
   - id: overlays
     what: "each deploy-<env>/ overlay builds, passes the same checks as the base, and changes only what spec.overlays.allow lists"

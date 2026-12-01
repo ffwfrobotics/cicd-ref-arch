@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -274,7 +275,7 @@ def check(app_dir: Path, app: str, dev_branch: str, fill: bool) -> tuple[list[di
     put("requests", "warn" if no_req else "ok", ", ".join(map(str, no_req)), containers[0][0] if no_req else None)
 
     overlay_check(app_dir, deploy, spec, put)
-    drift_check(app_dir, put)
+    drift_check(app_dir, put, spec)
 
     want = spec.get("service") or {}
     svcs = {(d.get("metadata") or {}).get("name"): (p, d) for p, d in docs if d.get("kind") == "Service"}
@@ -336,16 +337,29 @@ def source_files(src: Path) -> dict[str, str]:
     return out
 
 
-def drift_check(app_dir: Path, put):
+def built_source_file(spec: dict | None, source: str) -> str | None:
+    """The source file the IaC root builds from, relative to the source dir: spec.build.dockerfile (named from
+    the IaC root) when it points inside the source, e.g. src/Dockerfile -> Dockerfile. None otherwise."""
+    df = ((spec or {}).get("build") or {}).get("dockerfile")
+    if not df or (spec or {}).get("image"):
+        return None
+    rel = posixpath.relpath(posixpath.normpath(str(df)), posixpath.normpath(source))
+    return None if rel == "." or rel.startswith("../") or rel == ".." else rel
+
+
+def drift_check(app_dir: Path, put, spec: dict | None = None):
     """A wrapped app ignores its source's own deploy/, cicd.yaml and Dockerfile (docs/enrollment.md). When
-    those change after wrapping, say which: the developers may have meant something the IaC root should get."""
+    those change after wrapping, say which: the developers may have meant something the IaC root should get.
+    A source Dockerfile the IaC root builds from (spec.build.dockerfile) is used, not ignored: it isn't watched."""
     base = app_dir / ".wrap" / "source-files.json"
     if not base.is_file():
         return
     rec = json.loads(base.read_text())
-    src = app_dir / rec.get("source", "src")
-    now = source_files(src)
-    then = rec.get("files") or {}
+    source = rec.get("source", "src")
+    src = app_dir / source
+    built = built_source_file(spec, source)
+    now = {p: h for p, h in source_files(src).items() if p != built}
+    then = {p: h for p, h in (rec.get("files") or {}).items() if p != built}
     changed = sorted(p for p in set(now) | set(then) if now.get(p) != then.get(p))
     if changed:
         put("source-drift", "warn", ", ".join(f"{rec.get('source', 'src')}/{p}" for p in changed[:6])

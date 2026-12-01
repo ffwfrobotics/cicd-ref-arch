@@ -99,6 +99,8 @@ prints the newest build of each image (JSON: `image`, `digest`, `commit`, `gate`
 
 A source may carry its own `deploy/`, `cicd.yaml` or Dockerfile: it might have been a direct app once, or a developer added them. In wrapped and monorepo modes they are **ignored**. Intake reports them as `ignored`, saying the IaC root owns them. They can be wrong without breaking anything.
 
+The exception is a source Dockerfile the IaC root's `cicd.yaml` builds from (`spec.build.dockerfile`, e.g. `src/Dockerfile`, which `tools/wrap.py` picks when the source has one). That is the developers' container definition: it is used, not ignored, and `source-drift` doesn't watch it. The developers own root-cause fixes in it; the IaC root still owns the deploy contract (port, uid, writable paths).
+
 ## Enrolling from the dashboard
 
 **Add app** asks for a URL and a mode:

@@ -263,6 +263,52 @@ class Drift(unittest.TestCase):
         self.assertIn("src/deploy/deployment.yaml", got[-1][2])
         self.assertIn("src/cicd.yaml", got[-1][2])
 
+    def wrapped_own(self):
+        """A source with its own Dockerfile and deploy/, wrapped: cicd.yaml builds src/Dockerfile."""
+        import intake  # noqa: PLC0415
+        import wrap    # noqa: PLC0415
+        work = Path(tempfile.mkdtemp())
+        (work / "src/deploy").mkdir(parents=True)
+        (work / "src/Dockerfile").write_text("FROM x\nEXPOSE 9000\n")
+        (work / "src/deploy/deployment.yaml").write_text("replicas: 5\n")
+        wrap.generate(work, "w", "o/w", wrap.detect(work / "src"), "follow")
+        spec = yaml.safe_load((work / "cicd.yaml").read_text())["spec"]
+        self.assertEqual(spec["build"]["dockerfile"], "src/Dockerfile")
+        got = []
+        put = lambda cid, state, detail="", file=None, line=None: got.append((cid, state, detail))
+        return intake, work, spec, got, put
+
+    def test_built_source_dockerfile_is_not_watched(self):
+        intake, work, spec, got, put = self.wrapped_own()
+        (work / "src/Dockerfile").write_text("FROM y\nEXPOSE 9000\n")
+        intake.drift_check(work, put, spec)
+        self.assertEqual(got[-1][:2], ("source-drift", "ok"))
+        intake.drift_check(work, put)          # without the spec, it's watched as before
+        self.assertEqual(got[-1][1:], ("warn", "src/Dockerfile"))
+        (work / "src/deploy/deployment.yaml").write_text("replicas: 9\n")
+        intake.drift_check(work, put, spec)
+        self.assertEqual(got[-1][1:], ("warn", "src/deploy/deployment.yaml"))
+
+    def test_path_forms(self):
+        intake, work, spec, got, put = self.wrapped_own()
+        (work / "src/Dockerfile").unlink()     # gone counts as changed, too
+        for df in ("./src/Dockerfile", "src//Dockerfile", "src/./Dockerfile"):
+            intake.drift_check(work, put, {"build": {"context": "src", "dockerfile": df}})
+            self.assertEqual(got[-1][:2], ("source-drift", "ok"), df)
+        self.assertEqual(intake.built_source_file({"build": {"dockerfile": "src/sub/../Dockerfile"}}, "src"), "Dockerfile")
+        self.assertEqual(intake.built_source_file({"build": {"dockerfile": "src/docker/app.Dockerfile"}}, "./src"),
+                         "docker/app.Dockerfile")
+        for df in ("Dockerfile", "srcx/Dockerfile", "src/../Dockerfile", "src", None):
+            self.assertIsNone(intake.built_source_file({"build": {"dockerfile": df}}, "src"), df)
+
+    def test_root_dockerfile_still_watches_the_source_one(self):
+        intake, work, spec, got, put = self.wrapped_own()
+        (work / "Dockerfile").write_text("FROM z\n")
+        root = {"build": {"context": "src", "dockerfile": "Dockerfile"}}
+        (work / "src/Dockerfile").write_text("FROM y\nEXPOSE 9000\n")
+        intake.drift_check(work, put, root)
+        self.assertEqual(got[-1][1:], ("warn", "src/Dockerfile"))
+
 
 class Prebuilt(unittest.TestCase):
     def test_spec(self):
