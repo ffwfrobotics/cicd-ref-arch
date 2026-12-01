@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "citopia",
-  "image": "localhost:5000/citopia@sha256:06e3f2d29a0b90fe937f7623b91eb26b464d87550fd5225fbda22e9797baf800",
-  "commit": "9e330493067b72fec450319eb1219329f759d404",
-  "generated": "2026-12-01T18:55:10Z",
+  "image": "localhost:5000/citopia@sha256:3a0b4b5efd475f3d21cd89613bf5fee0035bbc5813f3e97ee1e8742e8865bd17",
+  "commit": "80f98508d9b183009585149464c306910d2b5848",
+  "generated": "2026-12-01T19:28:53Z",
   "scans": {
     "source": {
-      "generated": "2026-12-01T18:55:03Z",
-      "commit": "9e330493067b72fec450319eb1219329f759d404",
+      "generated": "2026-12-01T19:28:38Z",
+      "commit": "80f98508d9b183009585149464c306910d2b5848",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "d2afe112972c4c7d9306e55012a7063b178912d50f4a75248c17fd6c55ff1f82"
+          "sha256": "1b0f7e29852c484e177eed05706a44d2efce33faea004b213ea6a5f51d1dd562"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "47f3e3ca76e2118dfbba8a95d1f1242a0d3e0bae2ae4ef96d109d5eb622909ed"
+          "sha256": "6296658c1f5084009f6e557faafeb8ea538957ff42e1c45f637b377c61d7aed7"
         }
       }
     },
     "image": {
-      "generated": "2026-12-01T18:55:10Z",
-      "commit": "9e330493067b72fec450319eb1219329f759d404",
-      "image": "localhost:5000/citopia@sha256:06e3f2d29a0b90fe937f7623b91eb26b464d87550fd5225fbda22e9797baf800",
+      "generated": "2026-12-01T19:28:52Z",
+      "commit": "80f98508d9b183009585149464c306910d2b5848",
+      "image": "localhost:5000/citopia@sha256:3a0b4b5efd475f3d21cd89613bf5fee0035bbc5813f3e97ee1e8742e8865bd17",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "e7e3ce2daabf648313db8f5f12678d3eddf974a0004988fb364f955a7e839c6c"
+          "sha256": "565c055277cd5806fed3cfe14eb6dfd0ba90877c7905e99597d4343d06434c2f"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "636aa307ece6e948c4d05e71895a74571349b8a87554709135264ddbafe7e655"
+          "sha256": "29079732079ab7fc8dac3e311e73730f67273cdfc1f20b2e1659d6400aea8f6d"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "d6d3c63a8c126b90b2b58f4b81ef6deced1f9b6e81c2b7e21b8a4218ca20f495"
+          "sha256": "0ebf97d1fc3350570d684f85a887e9245effc9986c83fcf2794cda1e10c86593"
         }
       }
     }
@@ -60,49 +60,14 @@
     "status": "warn",
     "blocking": 0,
     "counts": {
-      "fail": 112,
       "suppressed": 7,
+      "fail": 112,
       "below-threshold": 496,
       "no-fix-available": 111
     },
     "notes": []
   },
   "findings": [
-    {
-      "id": "ba2a71c43a79",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_9",
-      "severity": "high",
-      "location": "src/Dockerfile:12",
-      "message": "Ensure that APT isn't used (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.RUN)",
-      "outcome": "fail"
-    },
-    {
-      "id": "fe93e4bc9eb6",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_2",
-      "severity": "high",
-      "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.)",
-      "outcome": "suppressed",
-      "suppressed": {
-        "by": "ignore (platform)",
-        "reason": "Kubernetes probes replace a Dockerfile HEALTHCHECK; the app contract requires a readiness probe",
-        "expires": ""
-      }
-    },
-    {
-      "id": "7eb87b3dcb7d",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_3",
-      "severity": "high",
-      "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.)",
-      "outcome": "fail"
-    },
     {
       "id": "b9b77e041ed9",
       "category": "config",
@@ -202,6 +167,41 @@
         "reason": "the platform renders a default-deny NetworkPolicy for every environment",
         "expires": ""
       }
+    },
+    {
+      "id": "ba2a71c43a79",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_9",
+      "severity": "high",
+      "location": "src/Dockerfile:12",
+      "message": "Ensure that APT isn't used (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.RUN)",
+      "outcome": "fail"
+    },
+    {
+      "id": "fe93e4bc9eb6",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_2",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "Kubernetes probes replace a Dockerfile HEALTHCHECK; the app contract requires a readiness probe",
+        "expires": ""
+      }
+    },
+    {
+      "id": "7eb87b3dcb7d",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_3",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that a user for the container has been created (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.)",
+      "outcome": "fail"
     },
     {
       "id": "f17fccd7f36b",

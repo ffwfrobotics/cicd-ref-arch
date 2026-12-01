@@ -1,8 +1,8 @@
 {
   "schema": "security-findings/v1",
   "scope": "source",
-  "generated": "2026-12-01T18:55:03Z",
-  "commit": "9e330493067b72fec450319eb1219329f759d404",
+  "generated": "2026-12-01T19:28:38Z",
+  "commit": "80f98508d9b183009585149464c306910d2b5848",
   "image": null,
   "tools": {
     "gitleaks": "8.30.1",
@@ -16,41 +16,14 @@
     },
     "opengrep": {
       "file": "opengrep.sarif",
-      "sha256": "d2afe112972c4c7d9306e55012a7063b178912d50f4a75248c17fd6c55ff1f82"
+      "sha256": "1b0f7e29852c484e177eed05706a44d2efce33faea004b213ea6a5f51d1dd562"
     },
     "checkov": {
       "file": "checkov.json",
-      "sha256": "47f3e3ca76e2118dfbba8a95d1f1242a0d3e0bae2ae4ef96d109d5eb622909ed"
+      "sha256": "6296658c1f5084009f6e557faafeb8ea538957ff42e1c45f637b377c61d7aed7"
     }
   },
   "findings": [
-    {
-      "id": "ba2a71c43a79",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_9",
-      "severity": "high",
-      "location": "src/Dockerfile:12",
-      "message": "Ensure that APT isn't used (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.RUN)"
-    },
-    {
-      "id": "fe93e4bc9eb6",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_2",
-      "severity": "high",
-      "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.)"
-    },
-    {
-      "id": "7eb87b3dcb7d",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_3",
-      "severity": "high",
-      "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/9a82eb1998934f4e/hostexecutor/app/src/Dockerfile.)"
-    },
     {
       "id": "b9b77e041ed9",
       "category": "config",
@@ -113,6 +86,33 @@
       "severity": "high",
       "location": "build/app.yaml:311",
       "message": "Minimize the admission of pods which lack an associated NetworkPolicy (Pod.default.citopia.app-citopia)"
+    },
+    {
+      "id": "ba2a71c43a79",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_9",
+      "severity": "high",
+      "location": "src/Dockerfile:12",
+      "message": "Ensure that APT isn't used (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.RUN)"
+    },
+    {
+      "id": "fe93e4bc9eb6",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_2",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.)"
+    },
+    {
+      "id": "7eb87b3dcb7d",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_3",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that a user for the container has been created (/runner/work/07bdd33649e01327/hostexecutor/app/src/Dockerfile.)"
     }
   ]
 }
