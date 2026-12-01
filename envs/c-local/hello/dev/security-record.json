@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "hello",
-  "image": "localhost:5000/hello@sha256:f6b5d145f1330b59911555964028880cf40c8b9f0233f445e19e21bae4c282ad",
-  "commit": "19c0f0f01b026dcacfca98aa0e9f8e33b9a2386b",
-  "generated": "2026-12-01T21:06:38Z",
+  "image": "localhost:5000/hello@sha256:83cdf285658add55762174d2052309279bca4803e3d78debf5be026ee9b2fce3",
+  "commit": "337aebf273d4d218b164a0e06640a37b8b94edc9",
+  "generated": "2026-12-01T22:28:29Z",
   "scans": {
     "source": {
-      "generated": "2026-12-01T21:06:33Z",
-      "commit": "19c0f0f01b026dcacfca98aa0e9f8e33b9a2386b",
+      "generated": "2026-12-01T22:28:23Z",
+      "commit": "337aebf273d4d218b164a0e06640a37b8b94edc9",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "4b4100ebfe0a0eed8cac526c88ab1964ad9c26cf2554eff4518130458d676d26"
+          "sha256": "f2dd36e5fa56e1aafbe96697145920ecbe57cb1d6b019c8a5447aa2405205b79"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "f633070eba10c42cb3f6958a3f2cd76e1a4784db41eba4f43c88b28358303770"
+          "sha256": "2ad3df550a8bb469f917b8d10f1ee4007e194829d8b5fd1abc4800cb80746608"
         }
       }
     },
     "image": {
-      "generated": "2026-12-01T21:06:38Z",
-      "commit": "19c0f0f01b026dcacfca98aa0e9f8e33b9a2386b",
-      "image": "localhost:5000/hello@sha256:f6b5d145f1330b59911555964028880cf40c8b9f0233f445e19e21bae4c282ad",
+      "generated": "2026-12-01T22:28:29Z",
+      "commit": "337aebf273d4d218b164a0e06640a37b8b94edc9",
+      "image": "localhost:5000/hello@sha256:83cdf285658add55762174d2052309279bca4803e3d78debf5be026ee9b2fce3",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "247ef47dc43e83b1be9218700edd24d163a883ff4a83eac78de927619286de04"
+          "sha256": "59c849665f8632dcca27ca657e6012fbb9a2c565a178345a07129039941d9a00"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "3f35bcaa516229332cc6b0416c97f9df7aaa7e4912e4bfbd827c95815863a39b"
+          "sha256": "e638b1ff403ffd937aca401807d74f7007d161af178aa882233a2cfd287ce6f8"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "a5786faea9bd7540b8fc082b2a952f2ce5ee8870d1c97564d67b50291f452849"
+          "sha256": "28a52d0ea29fc76f7196e00dd066dc761de98a0f30cd008be51ed067347f1f7d"
         }
       }
     }
@@ -75,7 +75,7 @@
       "rule": "CKV_DOCKER_7",
       "severity": "high",
       "location": "Dockerfile:4",
-      "message": "Ensure the base image uses a non latest version tag (/runner/work/fe93d24e404745f0/hostexecutor/examples/hello/Dockerfile.FROM)",
+      "message": "Ensure the base image uses a non latest version tag (/runner/work/ec50ba3c074dd8d5/hostexecutor/examples/hello/Dockerfile.FROM)",
       "outcome": "fail"
     },
     {
