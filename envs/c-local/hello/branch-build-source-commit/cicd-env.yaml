@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: hello
+env: branch
+dir: branch-build-source-commit
+namespace: hello-build-source-commit
+branch: build-source-commit
+hosts:
+- hello-build-source-commit.c-local.k.ffwf.net
+image: localhost:5000/hello@sha256:c672cc1788094781d69559eb8db107799dcda32ea0e2b7e73f90968646b181f4
+repo: ffwf/cicd-ref-arch
+commit: 363eca2bb34bc1f09d6b60919b74b7a9fbc443bd
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/3998
+renderedAt: '2026-12-01T16:28:43Z'
