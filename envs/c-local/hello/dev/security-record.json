@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:021ad925afd546fcbd2a0652b7dd6c342919f7ace16b339290f236f7835978c1",
   "commit": "2f4fd382f6d9d58f260d8c50075d08586d9afe4d",
-  "generated": "2026-11-25T05:21:06Z",
+  "generated": "2026-12-01T16:11:11Z",
   "scans": {
     "source": {
       "generated": "2026-11-24T18:05:06Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-11-25T05:21:05Z",
-      "commit": "f5ecd7c40fee829b2acd4ef93649e328f75e6564",
+      "generated": "2026-12-01T16:11:11Z",
+      "commit": "6e09caedf04ee4dd0c2dd02b8ec767ee3f4cbef4",
       "image": "localhost:5000/hello@sha256:021ad925afd546fcbd2a0652b7dd6c342919f7ace16b339290f236f7835978c1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-11-24T06:22:05Z"
+        "grype-db": "2026-12-01T06:28:10Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "8d36880685d0e74886c4ab6b1d7971dc2eb33353ef05f5c84e137bfbe396a69c"
+          "sha256": "66be4a7d06a6c279717c92fdbf0de6a6740534de6d9862b892ae8dd275cfa6c1"
         }
       }
     }
@@ -54,8 +54,8 @@
     "counts": {
       "fail": 6,
       "suppressed": 6,
-      "no-fix-available": 82,
-      "below-threshold": 159
+      "below-threshold": 169,
+      "no-fix-available": 82
     },
     "notes": []
   },
@@ -178,38 +178,6 @@
       "outcome": "fail"
     },
     {
-      "id": "52a12f15cf14",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-19499",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc-bin 2.41-12+deb13u4 (deb): Calling strfmon and strfmon_l in the GNU C Library version 2.38 to 2.44 can write past the end of the caller-supplied output buffer when a conversion uses right-justified width padding.  Exploitation requires an application code path that calls strfmon or strfmon_l wi",
-      "package": "libc-bin",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3c49908103a6",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-19499",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc6 2.41-12+deb13u4 (deb): Calling strfmon and strfmon_l in the GNU C Library version 2.38 to 2.44 can write past the end of the caller-supplied output buffer when a conversion uses right-justified width padding.  Exploitation requires an application code path that calls strfmon or strfmon_l with ",
-      "package": "libc6",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "e64a20e9cbca",
       "category": "vuln",
       "tool": "grype",
@@ -233,6 +201,38 @@
       "severity": "high",
       "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
       "message": "libc6 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+      "package": "libc6",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "52a12f15cf14",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-19499",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc-bin 2.41-12+deb13u4 (deb): Calling strfmon and strfmon_l in the GNU C Library version 2.38 to 2.44 can write past the end of the caller-supplied output buffer when a conversion uses right-justified width padding.  Exploitation requires an application code path that calls strfmon or strfmon_l wi",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3c49908103a6",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-19499",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc6 2.41-12+deb13u4 (deb): Calling strfmon and strfmon_l in the GNU C Library version 2.38 to 2.44 can write past the end of the caller-supplied output buffer when a conversion uses right-justified width padding.  Exploitation requires an application code path that calls strfmon or strfmon_l with ",
       "package": "libc6",
       "version": "2.41-12+deb13u4",
       "fix_state": "fixed",
