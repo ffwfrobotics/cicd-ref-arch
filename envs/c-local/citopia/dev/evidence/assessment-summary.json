@@ -5,7 +5,7 @@
  "env": "dev",
  "commit": "3175c83daac1f5d6b9caff16c7d991781415c417",
  "image": "localhost:5000/citopia@sha256:e34f2e310fde037aec78b96d1e1847c9286b0b28421e84de9626400d6ce81f3b",
- "generated": "2026-12-01T21:42:51Z",
+ "generated": "2026-12-02T05:18:11Z",
  "counts": {
   "satisfied": 32,
   "not-satisfied": 8
@@ -187,7 +187,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-01T06:28:10Z (15 h old)"
+     "found": "grype database built 2026-12-01T06:28:10Z (23 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-01T06:28:10Z (15 h old)"
+     "found": "grype database built 2026-12-01T06:28:10Z (23 h old)"
     }
    ]
   },
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-01T06:28:10Z (15 h old)"
+     "found": "grype database built 2026-12-01T06:28:10Z (23 h old)"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/0b71f4b182bd8880/hostexecutor/.cicd/oscal/platform.yaml"
+   "path": "/runner/work/1a0ec6e08a6b7b14/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/0b71f4b182bd8880/hostexecutor/.cicd/oscal/instance.yaml"
+   "path": "/runner/work/1a0ec6e08a6b7b14/hostexecutor/oscal/instance.yaml"
   }
  ]
 }

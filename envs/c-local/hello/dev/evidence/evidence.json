@@ -1,84 +1,84 @@
 {
  "schema": "evidence/v1",
  "repo": "ffwf/cicd-compliance",
- "tag": "c-local/hello/dev/909d10bd08a61cc9",
- "release": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/tag/c-local/hello/dev/909d10bd08a61cc9",
- "created": "2026-12-01T22:28:30Z",
+ "tag": "c-local/hello/dev/ccf741d2d0056a82",
+ "release": "https://forge.goblincorps.com/ffwf/cicd-compliance/releases/tag/c-local/hello/dev/ccf741d2d0056a82",
+ "created": "2026-12-02T05:20:27Z",
  "meta": {
   "image": "localhost:5000/hello@sha256:83cdf285658add55762174d2052309279bca4803e3d78debf5be026ee9b2fce3",
   "commit": "337aebf273d4d218b164a0e06640a37b8b94edc9",
-  "run": "https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4170"
+  "reassessed": "2026-12-02T05:20:26+00:00"
  },
  "files": {
   "assessment-results.json": {
-   "sha256": "7e19b67ff287c1c20d1cb1a1554d1c5ef9f4ac8baf99cc1d1c304d1f47f8a4b8",
+   "sha256": "c2b49b71eb4e2a8ace65c791d8c064745d69f38e80497a41c98d5d633d6d5092",
    "bytes": 46543,
-   "url": "https://forge.goblincorps.com/attachments/24ee04b5-8e91-4826-b3ce-d4a87a7ea0e4"
+   "url": "https://forge.goblincorps.com/attachments/6e48ddb2-2a07-4e24-87e7-6d75799b8aae"
   },
   "checkov.json": {
    "sha256": "2ad3df550a8bb469f917b8d10f1ee4007e194829d8b5fd1abc4800cb80746608",
    "bytes": 12801,
-   "url": "https://forge.goblincorps.com/attachments/849158ab-2e76-4794-b34b-adf9d0a36bb4"
+   "url": "https://forge.goblincorps.com/attachments/848cf3d1-5f23-4c91-8a6d-063524ab9403"
   },
   "ci-result-security.json": {
-   "sha256": "e50f17cb30b832b6d2ccadb898dd2264baa1edfce785da93470f72f62b2cb58b",
-   "bytes": 3652,
-   "url": "https://forge.goblincorps.com/attachments/a2d72632-63a7-4843-bba0-d6dc6ae6401c"
+   "sha256": "2fa17f4db304c85682dedbc830e0dacfcfa66e6b0afd97d03e82eb7311f21448",
+   "bytes": 3642,
+   "url": "https://forge.goblincorps.com/attachments/9ec87dc1-f0f8-4079-8748-f11ef4d104bb"
   },
   "ci-result-test.json": {
    "sha256": "e00f2cb5bf08af446fed0129314e155e6cf3cf23a247e2d6127b437d511d87a3",
    "bytes": 1058,
-   "url": "https://forge.goblincorps.com/attachments/be77824e-2fc2-496d-b270-2552f0ea8747"
+   "url": "https://forge.goblincorps.com/attachments/00c1fe9c-3c36-4cb3-b81b-35a89035aae4"
   },
   "findings-image.json": {
    "sha256": "c39f85d11184b92ba628aee1a7fa1a572c7487a7348749539cb5ea52310453a8",
    "bytes": 176809,
-   "url": "https://forge.goblincorps.com/attachments/5f566207-e836-4c72-8440-9a205d00006d"
+   "url": "https://forge.goblincorps.com/attachments/83dfe8ac-6427-48c4-93de-77582ed2fdb9"
   },
   "findings-source.json": {
    "sha256": "432ee92562c6aaa300a4c04cb76e620dd0eddc9c7b26ccaec70cdf364ba77a71",
    "bytes": 2698,
-   "url": "https://forge.goblincorps.com/attachments/59f2aedc-feb7-4a03-9ec9-eea7bbf20956"
+   "url": "https://forge.goblincorps.com/attachments/24fe81a4-adc2-4332-b555-10e6f00114c0"
   },
   "gitleaks.json": {
    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
    "bytes": 3,
-   "url": "https://forge.goblincorps.com/attachments/ce1e93ba-5fa2-4907-8202-0f0cce8eebc9"
+   "url": "https://forge.goblincorps.com/attachments/7d1d851f-d849-477c-ab68-b456daa34e0e"
   },
   "grype.json": {
    "sha256": "28a52d0ea29fc76f7196e00dd066dc761de98a0f30cd008be51ed067347f1f7d",
    "bytes": 1242019,
-   "url": "https://forge.goblincorps.com/attachments/45c278d1-05e6-4242-aad5-cb8fcdc88feb"
+   "url": "https://forge.goblincorps.com/attachments/bbb27012-e71e-4f98-9949-27e04dca4893"
   },
   "opengrep.sarif": {
    "sha256": "f2dd36e5fa56e1aafbe96697145920ecbe57cb1d6b019c8a5447aa2405205b79",
    "bytes": 4587,
-   "url": "https://forge.goblincorps.com/attachments/1ca3d890-71b6-42ed-8290-a64735d1c0d5"
+   "url": "https://forge.goblincorps.com/attachments/b4da1dfc-5974-48a6-a0a0-85b69096eb03"
   },
   "sbom.cdx.json": {
    "sha256": "59c849665f8632dcca27ca657e6012fbb9a2c565a178345a07129039941d9a00",
    "bytes": 949116,
-   "url": "https://forge.goblincorps.com/attachments/517925fb-fb15-41db-85a8-af7c94e4d291"
+   "url": "https://forge.goblincorps.com/attachments/f835d1ed-ded2-48ef-8273-41f0c7f1ba05"
   },
   "sbom.spdx.json": {
    "sha256": "e638b1ff403ffd937aca401807d74f7007d161af178aa882233a2cfd287ce6f8",
    "bytes": 2295152,
-   "url": "https://forge.goblincorps.com/attachments/650832b5-10a4-4c87-b1a0-2310466cbe74"
+   "url": "https://forge.goblincorps.com/attachments/093b50ea-006d-401f-8fb6-11f3c1779f91"
   },
   "scan.log": {
    "sha256": "2b7bde78ff03b7101e262b313d3f31a723c8067689edfaaf786a0a309029f472",
    "bytes": 1217,
-   "url": "https://forge.goblincorps.com/attachments/a5c53a39-df08-4a3f-85ee-50b669fd79c7"
+   "url": "https://forge.goblincorps.com/attachments/5e75686b-a00d-4e8f-bc3f-ed1a3955b460"
   },
   "security.json": {
-   "sha256": "4511e29ef60e272c37c25df9190b34724c6f6e36d84698b5e27c3a1f68f867ff",
-   "bytes": 190662,
-   "url": "https://forge.goblincorps.com/attachments/7c62652e-cbbe-4d23-ad8a-70d46fd2964d"
+   "sha256": "cbfc9044dfa858a6bc184bc9d27580f1fadbab6e5cd24dc089b225c24143d46d",
+   "bytes": 190363,
+   "url": "https://forge.goblincorps.com/attachments/325f670e-1462-44f2-80dc-b9046b683743"
   },
   "signature.json": {
    "sha256": "b36ea4e747a9fe903fb3755fccd90d1e46dbf2003479ec1fbd55e9c6683a226d",
    "bytes": 200,
-   "url": "https://forge.goblincorps.com/attachments/12175afd-a159-4aa8-aba5-acf17c3ff045"
+   "url": "https://forge.goblincorps.com/attachments/7ecec332-9dfe-4d81-839e-6dacfd1a75bc"
   }
  }
 }
