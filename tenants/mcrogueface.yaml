@@ -1,0 +1,19 @@
+# Prebuilt image forge.goblincorps.com/ffwf-iac/mcrogueface-web:master (and one tag per branch of john/McRogueFace), deployed from ffwf-iac/mcrogueface (docs/enrollment.md)
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Tenant
+metadata:
+  name: mcrogueface
+spec:
+  kind: App
+  tenant: ffwf
+  mode: prebuilt
+  repo: ffwf-iac/mcrogueface
+  path: .
+  image:
+    update: follow
+    branches:
+      repo: john/McRogueFace
+  clusters:
+  - c-local
+  enrolled: '2026-12-03'
+  requestedBy: john
