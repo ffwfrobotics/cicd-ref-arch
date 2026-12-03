@@ -1,0 +1,197 @@
+{
+  "schema": "security-findings/v1",
+  "app": "citopia",
+  "image": "localhost:5000/citopia@sha256:a68264acdcaa6d095a76394c1837729ca44c4dc58ad01a860f6f6a8ab2edb3ac",
+  "commit": "f842b7b8ac26234a1cb1b12ee9b8eabe61ab0384",
+  "generated": "2026-12-03T02:00:52Z",
+  "scans": {
+    "source": {
+      "generated": "2026-12-03T01:59:04Z",
+      "commit": "f842b7b8ac26234a1cb1b12ee9b8eabe61ab0384",
+      "image": null,
+      "tools": {
+        "gitleaks": "8.30.1",
+        "opengrep": "1.33.1",
+        "checkov": "3.4.6"
+      },
+      "evidence": {
+        "gitleaks": {
+          "file": "gitleaks.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "opengrep": {
+          "file": "opengrep.sarif",
+          "sha256": "007bb6c5fd7f58706fa8bda3865b541b99f896938be09a584e7cfa55035dca67"
+        },
+        "checkov": {
+          "file": "checkov.json",
+          "sha256": "ba5166227000dd5290ca4da43df295d9496b11c78eab9b6c6ee3f9daf74e5154"
+        }
+      }
+    },
+    "image": {
+      "generated": "2026-12-03T02:00:52Z",
+      "commit": "f842b7b8ac26234a1cb1b12ee9b8eabe61ab0384",
+      "image": "localhost:5000/citopia@sha256:a68264acdcaa6d095a76394c1837729ca44c4dc58ad01a860f6f6a8ab2edb3ac",
+      "tools": {
+        "syft": "16.1.13",
+        "grype": "6",
+        "grype-db": "2026-12-02T06:27:14Z"
+      },
+      "evidence": {
+        "sbom-cyclonedx": {
+          "file": "sbom.cdx.json",
+          "sha256": "d93c4fe10b214b93ad52b2c288db5a080f324379958608b19061616b192d57b8"
+        },
+        "sbom-spdx": {
+          "file": "sbom.spdx.json",
+          "sha256": "e65b1624076b7ea32840590f2fb2ec1b60bdfb12b0a7569f30b46dd018620a4d"
+        },
+        "grype": {
+          "file": "grype.json",
+          "sha256": "9032c7a418644d5f589942b579f68f788d7f943acefe819f2ba1e3f27d3d7d14"
+        }
+      }
+    }
+  },
+  "gate": {
+    "env": "branch",
+    "mode": "report",
+    "status": "warn",
+    "blocking": 0,
+    "counts": {
+      "suppressed": 7,
+      "fail": 2,
+      "below-threshold": 334,
+      "no-fix-available": 91
+    },
+    "notes": []
+  },
+  "findings": [
+    {
+      "id": "fe93e4bc9eb6",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_2",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/a0211eb4f6346acc/hostexecutor/app/src/Dockerfile.)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "Kubernetes probes replace a Dockerfile HEALTHCHECK; the app contract requires a readiness probe",
+        "expires": ""
+      }
+    },
+    {
+      "id": "7eb87b3dcb7d",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_3",
+      "severity": "high",
+      "location": "src/Dockerfile:1",
+      "message": "Ensure that a user for the container has been created (/runner/work/a0211eb4f6346acc/hostexecutor/app/src/Dockerfile.)",
+      "outcome": "fail"
+    },
+    {
+      "id": "b9b77e041ed9",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_21",
+      "severity": "high",
+      "location": "build/app.yaml:1",
+      "message": "The default namespace should not be used (ConfigMap.default.citopia-seed-script-kkbfcfct46)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform sets the namespace when it renders the environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "1c9015c94daf",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_21",
+      "severity": "high",
+      "location": "build/app.yaml:287",
+      "message": "The default namespace should not be used (Service.default.citopia)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform sets the namespace when it renders the environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "fa8cb6ede765",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_11",
+      "severity": "high",
+      "location": "build/app.yaml:311",
+      "message": "CPU limits should be set (Deployment.default.citopia)",
+      "outcome": "fail"
+    },
+    {
+      "id": "f065d80f893d",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_43",
+      "severity": "high",
+      "location": "build/app.yaml:311",
+      "message": "Image should use digest (Deployment.default.citopia)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform pins the image by digest when it renders the environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "365969726aa0",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_14",
+      "severity": "high",
+      "location": "build/app.yaml:311",
+      "message": "Image Tag should be fixed - not latest or blank (Deployment.default.citopia)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform pins the image by digest when it renders the environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "186cae64638b",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_21",
+      "severity": "high",
+      "location": "build/app.yaml:311",
+      "message": "The default namespace should not be used (Deployment.default.citopia)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform sets the namespace when it renders the environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "0fad6bc48504",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV2_K8S_6",
+      "severity": "high",
+      "location": "build/app.yaml:311",
+      "message": "Minimize the admission of pods which lack an associated NetworkPolicy (Pod.default.citopia.app-citopia)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "the platform renders a default-deny NetworkPolicy for every environment",
+        "expires": ""
+      }
+    }
+  ]
+}

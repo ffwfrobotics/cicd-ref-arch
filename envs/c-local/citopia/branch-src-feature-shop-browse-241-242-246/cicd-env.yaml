@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-shop-browse-241-242-246
+namespace: citopia-src-feature-shop-browse-241-242-246
+branch: src/feature-shop-browse-241-242-246
+hosts:
+- citopia-src-feature-shop-browse-241-242-246.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:a68264acdcaa6d095a76394c1837729ca44c4dc58ad01a860f6f6a8ab2edb3ac
+repo: ffwf-iac/citopia
+commit: 440816a78f8d22150fb77a6a762a0ac8844f464f
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4516
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: 3b472c441e6640befba082ecc94c5c5d8f7f83d6
+renderedAt: '2026-12-03T02:01:09Z'
