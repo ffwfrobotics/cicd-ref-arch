@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-contests-239-240
+namespace: citopia-src-feature-contests-239-240
+branch: src/feature-contests-239-240
+hosts:
+- citopia-src-feature-contests-239-240.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d
+repo: ffwf-iac/citopia
+commit: 36de3d1a51913808c6ed67c787f5ffe89f9a9d8c
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4522
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: 3049e016c4fa504df9041e61803423d9b2a8caeb
+renderedAt: '2026-12-03T02:06:41Z'
