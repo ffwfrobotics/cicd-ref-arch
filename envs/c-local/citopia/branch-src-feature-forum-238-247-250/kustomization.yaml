@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: citopia-src-feature-forum-238-247-250
+labels:
+- pairs:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-forum-238-247-250
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/citopia
+  digest: sha256:0151368f2a9bdd408758784636f04da78c8882eb0f2835f556e11aee40ede50a

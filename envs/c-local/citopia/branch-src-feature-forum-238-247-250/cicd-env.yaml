@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-forum-238-247-250
+namespace: citopia-src-feature-forum-238-247-250
+branch: src/feature-forum-238-247-250
+hosts:
+- citopia-src-feature-forum-238-247-250.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:0151368f2a9bdd408758784636f04da78c8882eb0f2835f556e11aee40ede50a
+repo: ffwf-iac/citopia
+commit: 545adbbd7c1dab9767d9e62dd36194503689899a
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4517
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: ae53a170fc55e997c43a9eab26b086c8e15ac79c
+renderedAt: '2026-12-03T02:07:05Z'

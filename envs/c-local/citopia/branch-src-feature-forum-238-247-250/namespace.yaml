@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: citopia-src-feature-forum-238-247-250
+  labels:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-forum-238-247-250
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
