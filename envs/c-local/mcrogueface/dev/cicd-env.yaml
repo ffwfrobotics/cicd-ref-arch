@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: mcrogueface
+env: dev
+dir: dev
+namespace: mcrogueface-dev
+branch: main
+hosts:
+- mcrogueface-dev.c-local.k.ffwf.net
+image: localhost:5000/mcrogueface@sha256:921077257c803b82fc95bc15f82716983fc5bdf994b2e010ec06d0cc89eb8cb3
+repo: ffwf-iac/mcrogueface
+commit: c5afcbb1aee29ac74ef1876bf47300342ff82f0f
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4780
+renderedAt: '2026-12-03T22:17:29Z'
