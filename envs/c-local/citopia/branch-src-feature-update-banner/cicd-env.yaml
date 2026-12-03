@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-update-banner
+namespace: citopia-src-feature-update-banner
+branch: src/feature-update-banner
+hosts:
+- citopia-src-feature-update-banner.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:f210bd54cc850c226cce479f8aa5837fcded53a10a771ac1f4aac7b1447a838b
+repo: ffwf-iac/citopia
+commit: 45eb8170db774ad2c6c75c0e11c3a8a93422843d
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4503
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: df9af05568e0f99cbe16deeb83205ac8cb48e1bd
+renderedAt: '2026-12-03T01:40:18Z'
