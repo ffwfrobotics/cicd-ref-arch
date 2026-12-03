@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-shop-tryon-233-251-252
+namespace: citopia-src-feature-shop-tryon-233-251-252
+branch: src/feature-shop-tryon-233-251-252
+hosts:
+- citopia-src-feature-shop-tryon-233-251-252.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:514c5f9907c423ec464683f34b636112c9b0854be1b08929cafa1b1f04c20112
+repo: ffwf-iac/citopia
+commit: 9724fcde197e02be079ec4de21b5536196c7fe7d
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4520
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: 3cfdf52e7bc3661791ed7ec67056ea64f870466a
+renderedAt: '2026-12-03T02:06:06Z'
