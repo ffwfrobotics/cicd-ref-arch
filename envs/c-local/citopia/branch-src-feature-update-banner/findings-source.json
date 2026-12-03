@@ -1,7 +1,7 @@
 {
   "schema": "security-findings/v1",
   "scope": "source",
-  "generated": "2026-12-03T01:38:46Z",
+  "generated": "2026-12-03T01:44:27Z",
   "commit": "ccd9f643cd77ea7e458e8d7dd44993dad30da718",
   "image": null,
   "tools": {
@@ -16,11 +16,11 @@
     },
     "opengrep": {
       "file": "opengrep.sarif",
-      "sha256": "e65aa35c47502724f0e98242d97420281feb20dabeb4b0df3f567dd67ba9ecc6"
+      "sha256": "dd0c4a9c0423eb4d2b194b82c783a41cc2520906a7906fbb2452bf8a9378a92a"
     },
     "checkov": {
       "file": "checkov.json",
-      "sha256": "509aba8089160af3ea502d74db64d1e8866f0e7d346f78d47d34b5bed6335baf"
+      "sha256": "31ea3a6e2e2f896a3218e71b21c2bbf540994caa4d37317a052b076561b8fb5c"
     }
   },
   "findings": [
@@ -31,7 +31,7 @@
       "rule": "CKV_DOCKER_2",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/6a1676919c0703c9/hostexecutor/app/src/Dockerfile.)"
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/2142c31b7c0cabdd/hostexecutor/app/src/Dockerfile.)"
     },
     {
       "id": "7eb87b3dcb7d",
@@ -40,7 +40,7 @@
       "rule": "CKV_DOCKER_3",
       "severity": "high",
       "location": "src/Dockerfile:1",
-      "message": "Ensure that a user for the container has been created (/runner/work/6a1676919c0703c9/hostexecutor/app/src/Dockerfile.)"
+      "message": "Ensure that a user for the container has been created (/runner/work/2142c31b7c0cabdd/hostexecutor/app/src/Dockerfile.)"
     },
     {
       "id": "b9b77e041ed9",
