@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-02T05:18:00Z",
+  "generated": "2026-12-03T05:19:48Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-02T05:18:00Z",
-      "commit": "66d6ab6a0cdcfb7dd9995de802cb83b9f105bc94",
+      "generated": "2026-12-03T05:19:48Z",
+      "commit": "2961bc19a883b7a801c626b68501cf857b1836f5",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-01T06:28:10Z"
+        "grype-db": "2026-12-02T06:27:14Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "8f04f4862a139d8f6ac56321d83f7f531bf2e4c2c9517e2834617a2c2fac144f"
+          "sha256": "be79f4da1ae79fa15ff6dde6a3c51b66c6186a6c1929c4c2fcdbc799220bc9a9"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 112,
       "suppressed": 7,
-      "below-threshold": 496,
+      "below-threshold": 498,
       "no-fix-available": 111
     },
     "notes": []
@@ -245,66 +245,34 @@
       "outcome": "fail"
     },
     {
-      "id": "0b38a0d38b36",
+      "id": "49a2b4e1dcfb",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2024-26130",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Starting in version 38.0.0 and prior to version 42.0.4, if `pkcs12.serialize_key_and_certificates` is called with both a certificate whose public key did not match th",
-      "package": "cryptography",
-      "version": "38.0.4",
+      "rule": "CVE-2026-112403",
+      "severity": "critical",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count after scaling is requested, and an 8",
+      "package": "pillow",
+      "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
-        "42.0.4"
+        "13.0.0"
       ],
       "outcome": "fail"
     },
     {
-      "id": "0b38a0d38b36",
+      "id": "d789c93c8b74",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2024-26130",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Starting in version 38.0.0 and prior to version 42.0.4, if `pkcs12.serialize_key_and_certificates` is called with both a certificate whose public key did not match th",
-      "package": "cryptography",
-      "version": "38.0.4",
+      "rule": "GHSA-8g5g-8vmr-9782",
+      "severity": "critical",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow in ImagingJpegDecode",
+      "package": "pillow",
+      "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
-        "42.0.4"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3c79a4702a40",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-6vqw-3v5j-54x4",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.4"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3c79a4702a40",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-6vqw-3v5j-54x4",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.4"
+        "13.0.0"
       ],
       "outcome": "fail"
     },
@@ -357,38 +325,6 @@
       "outcome": "fail"
     },
     {
-      "id": "c8813f2e1755",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-3ww4-gg4f-jr7f",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "c8813f2e1755",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-3ww4-gg4f-jr7f",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "d5a312bdc6c7",
       "category": "vuln",
       "tool": "grype",
@@ -405,38 +341,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3ba590b852b8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2023-50782",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3ba590b852b8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2023-50782",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "e4e4d76c32c6",
       "category": "vuln",
       "tool": "grype",
@@ -449,6 +353,102 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c8813f2e1755",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-3ww4-gg4f-jr7f",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c8813f2e1755",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-3ww4-gg4f-jr7f",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fae45ab87098",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-49083",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Calling `load_pem_pkcs7_certificates` or `load_der_pkcs7_certificates` could lead to a NULL-pointer dereference and segfault. Exploitation of this vulnerability poses",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "41.0.6"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fae45ab87098",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-49083",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Calling `load_pem_pkcs7_certificates` or `load_der_pkcs7_certificates` could lead to a NULL-pointer dereference and segfault. Exploitation of this vulnerability poses",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "41.0.6"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3ba590b852b8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-50782",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3ba590b852b8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-50782",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
       ],
       "outcome": "fail"
     },
@@ -485,34 +485,130 @@
       "outcome": "fail"
     },
     {
-      "id": "fae45ab87098",
+      "id": "c4bda77601ec",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2023-49083",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Calling `load_pem_pkcs7_certificates` or `load_der_pkcs7_certificates` could lead to a NULL-pointer dereference and segfault. Exploitation of this vulnerability poses",
-      "package": "cryptography",
-      "version": "38.0.4",
+      "rule": "CVE-2026-112398",
+      "severity": "critical",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as ",
+      "package": "pillow",
+      "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
-        "41.0.6"
+        "13.0.0"
       ],
       "outcome": "fail"
     },
     {
-      "id": "fae45ab87098",
+      "id": "e93e9eb80ecb",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2023-49083",
+      "rule": "GHSA-5x8w-8jj5-q52h",
+      "severity": "critical",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "0b38a0d38b36",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2024-26130",
       "severity": "high",
       "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Calling `load_pem_pkcs7_certificates` or `load_der_pkcs7_certificates` could lead to a NULL-pointer dereference and segfault. Exploitation of this vulnerability poses",
+      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Starting in version 38.0.0 and prior to version 42.0.4, if `pkcs12.serialize_key_and_certificates` is called with both a certificate whose public key did not match th",
       "package": "cryptography",
       "version": "38.0.4",
       "fix_state": "fixed",
       "fixed_in": [
-        "41.0.6"
+        "42.0.4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "0b38a0d38b36",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2024-26130",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. Starting in version 38.0.0 and prior to version 42.0.4, if `pkcs12.serialize_key_and_certificates` is called with both a certificate whose public key did not match th",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3c79a4702a40",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-6vqw-3v5j-54x4",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3c79a4702a40",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-6vqw-3v5j-54x4",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "5ae1b06b7927",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-2xpw-w6gg-jr37",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.6.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "80ee0af407fd",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-gm62-xv2j-4w53",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.6.0"
       ],
       "outcome": "fail"
     },
@@ -533,29 +629,13 @@
       "outcome": "fail"
     },
     {
-      "id": "49a2b4e1dcfb",
+      "id": "69f1532d88c2",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112403",
+      "rule": "CVE-2026-112902",
       "severity": "critical",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count after scaling is requested, and an 8",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "d789c93c8b74",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-8g5g-8vmr-9782",
-      "severity": "critical",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow in ImagingJpegDecode",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. In versions through 12.3.0, the libtiff TIFF encoder can pass arguments to \u00a0TIFFSetField()\u00a0 that do not match libtiff\u2019s definition of the corresponding tag. When an application saves attacker-controlled image metadata through this encoder, ",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -597,102 +677,6 @@
       "outcome": "fail"
     },
     {
-      "id": "c4bda77601ec",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112398",
-      "severity": "critical",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as ",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "e93e9eb80ecb",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-5x8w-8jj5-q52h",
-      "severity": "critical",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "5ae1b06b7927",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-2xpw-w6gg-jr37",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.6.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "80ee0af407fd",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-gm62-xv2j-4w53",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.6.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "bde239d273bc",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-xqr8-7jwr-rhp7",
-      "severity": "high",
-      "location": "pkg:pypi/certifi@2022.9.24",
-      "message": "certifi 2022.9.24 (python): Removal of e-Tugra root certificate",
-      "package": "certifi",
-      "version": "2022.9.24",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2023.7.22"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "69f1532d88c2",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112902",
-      "severity": "critical",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. In versions through 12.3.0, the libtiff TIFF encoder can pass arguments to \u00a0TIFFSetField()\u00a0 that do not match libtiff\u2019s definition of the corresponding tag. When an application saves attacker-controlled image metadata through this encoder, ",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "2aa299b960ba",
       "category": "vuln",
       "tool": "grype",
@@ -709,29 +693,61 @@
       "outcome": "fail"
     },
     {
-      "id": "971013b9a6dd",
+      "id": "cedc0a95ed3d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-vjc4-5qp5-m44j",
+      "rule": "CVE-2026-112396",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 11.3.0 until 13.0.0, Pillow has a heap use-after-free when libtiff rejects a tag while encoding TIFF data to an in-memory buffer. When an application saves attacker-influenced TIFF tags to BytesIO, libtiff can reject a tag during encod",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
-        "12.3.0"
+        "13.0.0"
       ],
       "outcome": "fail"
     },
     {
-      "id": "a20d938010de",
+      "id": "330f9a055ce0",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-5xm2-6676-qcp9",
+      "rule": "GHSA-c6hw-5grf-ff96",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+      "message": "pillow 11.3.0 (python): Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "52ee4ab9c146",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112404",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow's TIFF tile and RGBA decode paths can read beyond row data produced by libtiff. In _decodeTile and the RGBA unpacker path, when Pillow and libtiff interpret duplicated PhotometricInterpretation or BitsPerSamp",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fc6bc25084e8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-7mwm-ghpf-9vrm",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -757,13 +773,61 @@
       "outcome": "fail"
     },
     {
-      "id": "cedc0a95ed3d",
+      "id": "33c51ab6e6a8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112396",
+      "rule": "GHSA-jg86-v3jv-hrpm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 11.3.0 until 13.0.0, Pillow has a heap use-after-free when libtiff rejects a tag while encoding TIFF data to an in-memory buffer. When an application saves attacker-influenced TIFF tags to BytesIO, libtiff can reject a tag during encod",
+      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "81dd5419f497",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-p4wg-p73j-c528",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "321620cec59c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112401",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.4.0 until 13.0.0, Pillow performs quadratic copying while parsing GIF comments. GifImageFile._seek() repeatedly appends immutable bytes for comment sub-blocks and multiple comment extensions, and frame zero is parsed during Image.ope",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "15d847baa8b9",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-mrfp-p49p-3hf2",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -805,13 +869,61 @@
       "outcome": "fail"
     },
     {
-      "id": "0c3f01243eaf",
+      "id": "13021a53106d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112399",
+      "rule": "GHSA-f2g6-542v-9j58",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
+      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a20d938010de",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-5xm2-6676-qcp9",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "7f2aead3a3d3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-96640",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, PdfParser.linearize_page_tree() in src/PIL/PdfParser.py treats a PDF /Pages graph as a tree without tracking duplicate indirect references. When Image.save(..., format=\"PDF\", append=True) processes an attacker-contr",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "256d3f58ff82",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112402",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -828,6 +940,38 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "8dd405ba39c2",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112894",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "193efbfa386f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112895",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -869,422 +1013,6 @@
       "outcome": "fail"
     },
     {
-      "id": "4433c2f9af0c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-6r8x-57c9-28j4",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3f75374ae884",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-59200",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "636cf6c49be3",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-jjj6-mw9f-p565",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "9769a34ef73b",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-96778",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.4.0 until 13.0.0, ImagingJpegEncode() in src/libImaging/JpegEncode.c can call jpeg_write_marker() for a JPEG COM comment when an ICC profile has exactly filled the 65536-byte encoder buffer. libjpeg writes one byte before checking th",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "f7896bfda5fa",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-45hq-cxwh-f6vc",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via font loading",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "bde9af326890",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-5x94-69rx-g8h2",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "2735ceabf066",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-8v84-f9pq-wr9x",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via PCF font loading",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "715dd8ce8a9a",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-phj9-mv4w-65pm",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "33c51ab6e6a8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-jg86-v3jv-hrpm",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "fc6bc25084e8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-7mwm-ghpf-9vrm",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "81dd5419f497",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-p4wg-p73j-c528",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "330f9a055ce0",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-c6hw-5grf-ff96",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "15d847baa8b9",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-mrfp-p49p-3hf2",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "5d8edd79eabf",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112901",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's XBM header parser is vulnerable to regular-expression denial of service. In XbmImageFile._open, when an application calls Image.open() on a small crafted XBM file, XbmImagePlugin applies a backtracking expression t",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "321620cec59c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112401",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.4.0 until 13.0.0, Pillow performs quadratic copying while parsing GIF comments. GifImageFile._seek() repeatedly appends immutable bytes for comment sub-blocks and multiple comment extensions, and frame zero is parsed during Image.ope",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "6f2470d6561c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-g7cr-3p24-7wf7",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "52ee4ab9c146",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112404",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow's TIFF tile and RGBA decode paths can read beyond row data produced by libtiff. In _decodeTile and the RGBA unpacker path, when Pillow and libtiff interpret duplicated PhotometricInterpretation or BitsPerSamp",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "13021a53106d",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-f2g6-542v-9j58",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "7f2aead3a3d3",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-96640",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, PdfParser.linearize_page_tree() in src/PIL/PdfParser.py treats a PDF /Pages graph as a tree without tracking duplicate indirect references. When Image.save(..., format=\"PDF\", append=True) processes an attacker-contr",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "8dd405ba39c2",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112894",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "256d3f58ff82",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112402",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "193efbfa386f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112895",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "7df3669d56af",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-59197",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 12.3.0, Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size because ImageFilter.RankFilter.filter() calls image.expand(size // 2, size // 2) before rank-filter size ",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "a1b43ce42e59",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-xj96-63gp-2gmr",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "41d4ab4e02d0",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112891",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow performs quadratic copying when saving a GIF with a long comment. _get_global_header() repeatedly copies portions of comment data while assembling the global header, including comments retained from an untrus",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "77110495fb99",
       "category": "vuln",
       "tool": "grype",
@@ -1301,29 +1029,13 @@
       "outcome": "fail"
     },
     {
-      "id": "6e0d79191560",
+      "id": "0c3f01243eaf",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112395",
+      "rule": "CVE-2026-112399",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.2.0 until 13.0.0, Pillow's tiled-TIFF decoder can read past the tile buffer while copying four-byte pixels. In _decodeTile, libtiff can return a tile allocation smaller than the required row stride multiplied by the tile length, and ",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3a4b54a68f7e",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-58r4-6rv3-gfh8",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Out-of-bounds access in _imagingmorph on a zero-width image",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1349,18 +1061,34 @@
       "outcome": "fail"
     },
     {
-      "id": "02028a7d0a82",
+      "id": "3a4b54a68f7e",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-128066",
+      "rule": "GHSA-58r4-6rv3-gfh8",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 1.0 through 12.3.0, ImageFileDirectory_v2.load() in src/PIL/TiffImagePlugin.py retains a separate bytes object for each out-of-line IFD tag value without limiting the total data read or preventing distinct tags from referencing the sam",
+      "message": "pillow 11.3.0 (python): Pillow: Out-of-bounds access in _imagingmorph on a zero-width image",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "bde239d273bc",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-xqr8-7jwr-rhp7",
+      "severity": "high",
+      "location": "pkg:pypi/certifi@2022.9.24",
+      "message": "certifi 2022.9.24 (python): Removal of e-Tugra root certificate",
+      "package": "certifi",
+      "version": "2022.9.24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2023.7.22"
       ],
       "outcome": "fail"
     },
@@ -1381,22 +1109,6 @@
       "outcome": "fail"
     },
     {
-      "id": "e605aa3c01c0",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-cfh3-3jmp-rvhc",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow affected by out-of-bounds write when loading PSD images",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.1.1"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "13bb0b2be849",
       "category": "vuln",
       "tool": "grype",
@@ -1404,38 +1116,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow's PdfParser.get_value() can recurse without a limit while reading nested PDF objects. The parser follows attacker-controlled arrays and dictionaries when an existing PDF is opened for append. An attacker can ",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "56ec3a77537f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-128067",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 2.3.0 through 12.3.0, Pillow applications that save compressed TIFF images through libtiff can pass attacker-controlled image geometry tags to the encoder while allocating its row buffer from the actual image dimensions. The affected T",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "5e2507c86dcd",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-xcvg-w56q-r89m",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1509,18 +1189,34 @@
       "outcome": "fail"
     },
     {
-      "id": "5fd5e5ab08ae",
+      "id": "41d4ab4e02d0",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-25990",
+      "rule": "CVE-2026-112891",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 10.3.0 to before 12.1.1, an out-of-bounds write may be triggered when loading a specially crafted PSD image. This vulnerability is fixed in 12.1.1.",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow performs quadratic copying when saving a GIF with a long comment. _get_global_header() repeatedly copies portions of comment data while assembling the global header, including comments retained from an untrus",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
-        "12.1.1"
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "02028a7d0a82",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-128066",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 1.0 through 12.3.0, ImageFileDirectory_v2.load() in src/PIL/TiffImagePlugin.py retains a separate bytes object for each out-of-line IFD tag value without limiting the total data read or preventing distinct tags from referencing the sam",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
       ],
       "outcome": "fail"
     },
@@ -1541,6 +1237,22 @@
       "outcome": "fail"
     },
     {
+      "id": "f7896bfda5fa",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-45hq-cxwh-f6vc",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via font loading",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "bbd5dd1e0d83",
       "category": "vuln",
       "tool": "grype",
@@ -1557,6 +1269,70 @@
       "outcome": "fail"
     },
     {
+      "id": "5d8edd79eabf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112901",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow's XBM header parser is vulnerable to regular-expression denial of service. In XbmImageFile._open, when an application calls Image.open() on a small crafted XBM file, XbmImagePlugin applies a backtracking expression t",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "715dd8ce8a9a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-phj9-mv4w-65pm",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ef17e3cacef6",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-q45j-58j2-45rg",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "9769a34ef73b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-96778",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.4.0 until 13.0.0, ImagingJpegEncode() in src/libImaging/JpegEncode.c can call jpeg_write_marker() for a JPEG COM comment when an ICC profile has exactly filled the 65536-byte encoder buffer. libjpeg writes one byte before checking th",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "33964ac42f29",
       "category": "vuln",
       "tool": "grype",
@@ -1564,6 +1340,54 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6e0d79191560",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112395",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.2.0 until 13.0.0, Pillow's tiled-TIFF decoder can read past the tile buffer while copying four-byte pixels. In _decodeTile, libtiff can return a tile allocation smaller than the required row stride multiplied by the tile length, and ",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "56ec3a77537f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-128067",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 2.3.0 through 12.3.0, Pillow applications that save compressed TIFF images through libtiff can pass attacker-controlled image geometry tags to the encoder while allocating its row buffer from the actual image dimensions. The affected T",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "5e2507c86dcd",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-xcvg-w56q-r89m",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1653,13 +1477,13 @@
       "outcome": "fail"
     },
     {
-      "id": "f64f7ab4a73e",
+      "id": "6f2470d6561c",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-96644",
+      "rule": "GHSA-g7cr-3p24-7wf7",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0 on Windows, src/PIL/WmfImagePlugin.py passes unchecked 32-bit WMF or EMF dimensions to the native drawwmf handler in src/display.c. The handler sizes a DIB allocation from 16-bit-truncated bcWidth and bcHeight fields but cop",
+      "message": "pillow 11.3.0 (python): Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1701,6 +1525,70 @@
       "outcome": "fail"
     },
     {
+      "id": "7df3669d56af",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-59197",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 12.3.0, Pillow's public rank-filter API can trigger a native heap out-of-bounds write when given a very large odd filter size because ImageFilter.RankFilter.filter() calls image.expand(size // 2, size // 2) before rank-filter size ",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a1b43ce42e59",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-xj96-63gp-2gmr",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "f64f7ab4a73e",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-96644",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0 on Windows, src/PIL/WmfImagePlugin.py passes unchecked 32-bit WMF or EMF dimensions to the native drawwmf handler in src/display.c. The handler sizes a DIB allocation from 16-bit-truncated bcWidth and bcHeight fields but cop",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e605aa3c01c0",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-cfh3-3jmp-rvhc",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow affected by out-of-bounds write when loading PSD images",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.1.1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "e9eb297448f8",
       "category": "vuln",
       "tool": "grype",
@@ -1717,18 +1605,194 @@
       "outcome": "fail"
     },
     {
-      "id": "ef17e3cacef6",
+      "id": "bde9af326890",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-q45j-58j2-45rg",
+      "rule": "GHSA-5x94-69rx-g8h2",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips",
+      "message": "pillow 11.3.0 (python): Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "971013b9a6dd",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-vjc4-5qp5-m44j",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "5fd5e5ab08ae",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-25990",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 10.3.0 to before 12.1.1, an out-of-bounds write may be triggered when loading a specially crafted PSD image. This vulnerability is fixed in 12.1.1.",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.1.1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2735ceabf066",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-8v84-f9pq-wr9x",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` \u2014 bomb protection bypass via PCF font loading",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e45b63b9cb84",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-r6ph-v2qm-q3c2",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "46.0.5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e45b63b9cb84",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-r6ph-v2qm-q3c2",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "46.0.5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3f75374ae884",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-59200",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "4433c2f9af0c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-6r8x-57c9-28j4",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "636cf6c49be3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-jjj6-mw9f-p565",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "92b97d06e9e1",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-3j72-p6qg-6xp7",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: TarIO negative size field causes infinite CPU-spin loop",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ee0d0b9533db",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-qccp-gfcp-xxvc",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.7.0"
       ],
       "outcome": "fail"
     },
@@ -1761,70 +1825,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "92b97d06e9e1",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-3j72-p6qg-6xp7",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: TarIO negative size field causes infinite CPU-spin loop",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "e45b63b9cb84",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-r6ph-v2qm-q3c2",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "46.0.5"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "e45b63b9cb84",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-r6ph-v2qm-q3c2",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): cryptography Vulnerable to a Subgroup Attack Due to Missing Subgroup Validation for SECT Curves",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "46.0.5"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "ee0d0b9533db",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-qccp-gfcp-xxvc",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.7.0"
       ],
       "outcome": "fail"
     },

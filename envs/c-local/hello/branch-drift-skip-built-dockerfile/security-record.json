@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:11d0e4b8d21483e33d52b63bd7942dc97f00a48482ffbc8dbc788f090bdb3a8d",
   "commit": "d10cf59763d8265b40cee086d9290998b44c67a1",
-  "generated": "2026-12-02T05:20:16Z",
+  "generated": "2026-12-03T05:22:44Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T20:57:39Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-02T05:20:16Z",
-      "commit": "66d6ab6a0cdcfb7dd9995de802cb83b9f105bc94",
+      "generated": "2026-12-03T05:22:44Z",
+      "commit": "2961bc19a883b7a801c626b68501cf857b1836f5",
       "image": "localhost:5000/hello@sha256:11d0e4b8d21483e33d52b63bd7942dc97f00a48482ffbc8dbc788f090bdb3a8d",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-01T06:28:10Z"
+        "grype-db": "2026-12-02T06:27:14Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "36ea1c25f9c6c1664db05a0fea12aef46f0ce66496386c311858b036534ff37b"
+          "sha256": "53a92527de506e48f61a5d256a080257e3ae0ae213b38a445652a8fd64f94989"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 6,
       "suppressed": 6,
-      "below-threshold": 169,
+      "below-threshold": 172,
       "no-fix-available": 82
     },
     "notes": []
@@ -178,38 +178,6 @@
       "outcome": "fail"
     },
     {
-      "id": "e64a20e9cbca",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-5435",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc-bin 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
-      "package": "libc-bin",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3bc164f1f08e",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-5435",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc6 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
-      "package": "libc6",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "52a12f15cf14",
       "category": "vuln",
       "tool": "grype",
@@ -233,6 +201,38 @@
       "severity": "high",
       "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
       "message": "libc6 2.41-12+deb13u4 (deb): Calling strfmon and strfmon_l in the GNU C Library version 2.38 to 2.44 can write past the end of the caller-supplied output buffer when a conversion uses right-justified width padding.  Exploitation requires an application code path that calls strfmon or strfmon_l with ",
+      "package": "libc6",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e64a20e9cbca",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5435",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc-bin 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3bc164f1f08e",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5435",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc6 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
       "package": "libc6",
       "version": "2.41-12+deb13u4",
       "fix_state": "fixed",
