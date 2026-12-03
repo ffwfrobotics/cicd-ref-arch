@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: citopia-src-feature-wardrobe-cleanup-226-244-245-249
+  labels:
+    cicd.ffwf.net/app: citopia
+    cicd.ffwf.net/env: branch-src-feature-wardrobe-cleanup-226-244-245-249
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted

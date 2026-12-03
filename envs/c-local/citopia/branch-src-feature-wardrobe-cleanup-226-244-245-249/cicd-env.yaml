@@ -1,0 +1,18 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: citopia
+env: branch
+dir: branch-src-feature-wardrobe-cleanup-226-244-245-249
+namespace: citopia-src-feature-wardrobe-cleanup-226-244-245-249
+branch: src/feature-wardrobe-cleanup-226-244-245-249
+hosts:
+- citopia-src-feature-wardrobe-cleanup-226-244-245-249.c-local.k.ffwf.net
+image: localhost:5000/citopia@sha256:d42bf5d587adfb4f8ae9d175bf727e3276382ac67415a4a8ad6a5ce0180a09cd
+repo: ffwf-iac/citopia
+commit: 626ded9fa970abb5bc057f69dff1ed5219333765
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/4521
+sources:
+- path: src
+  repo: Citopia/citopia
+  commit: 49775dcf97cbfb55710394e6cf2312be5363c31c
+renderedAt: '2026-12-03T02:05:40Z'
