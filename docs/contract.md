@@ -29,7 +29,7 @@ The `intake` step (`tools/intake.py`) checks each pushed commit before anything 
 | Check | Rule | What | When it doesn't hold |
 |---|---|---|---|
 | `cicd-yaml` | 1 | cicd.yaml exists and names the enrolled app | assumed: default used. No cicd.yaml: defaults used. Commit the generated one (in the run log) and adjust it |
-| `tests` | 1 | spec.test.run is set | warn. No test command: set spec.test.run in cicd.yaml |
+| `tests` | 1 | spec.test.run is set (or, for a prebuilt image, spec.test.import) | warn. No test command: set spec.test.run in cicd.yaml |
 | `deploy-base` | 2 | the deploy path holds a kustomization.yaml | assumed: default used. No deploy base: one Deployment and Service generated. Commit them (in the run log) to change them |
 | `no-namespace` | 2 | no metadata.namespace in the base | warn. Remove metadata.namespace: each environment sets its own |
 | `source-drift` | 2 | wrapped: the source's own deploy/, cicd.yaml and Dockerfile are as they were when it was wrapped. Not watched: a source Dockerfile the IaC root builds from (spec.build.dockerfile, e.g. src/Dockerfile): that is the developers' container definition, used, not ignored | warn. The source changed files the IaC root owns (they are ignored): check whether the IaC root needs the change, then refresh .wrap/source-files.json |

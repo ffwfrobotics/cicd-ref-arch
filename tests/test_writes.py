@@ -14,8 +14,8 @@ import cicd  # noqa: E402
 # Every place the platform writes to a forge, by file, and where it writes. A new write site changes a
 # count here and fails this test until it is added: say which repo it writes and why that repo is CI/CD's.
 WRITES = {
-    "tools/cicd.py": (12, "dispatches on the platform repo; bump and check-images push and open PRs on the IaC "
-                          "root, after writable()"),
+    "tools/cicd.py": (14, "dispatches on the platform repo; bump and check-images push and open PRs on the IaC "
+                          "root, and check-images makes and removes its src/<slug> branches, after writable()"),
     "tools/wrap.py": (6, "creates and pushes the IaC repo in the IaC org; webhooks only where writable()"),
     "tools/stack.py": (2, "deploy keys on a stack's repos, only where writable()"),
     "tools/evidence.py": (4, "releases and assets on the evidence repo (cicd-cluster.yaml evidence)"),

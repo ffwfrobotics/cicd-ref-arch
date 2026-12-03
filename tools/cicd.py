@@ -32,6 +32,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -1014,6 +1015,16 @@ def tenant_spec(t: dict) -> dict:
         spec["image"] = {"update": "follow", **(spec.get("image") or {})}
         if spec["image"]["update"] not in UPDATES:
             raise ValueError(f"{name}: image update must be follow or pin")
+        br = spec["image"].get("branches")
+        if br is not None:      # one image tag per branch of a source repo (docs/enrollment.md, Prebuilt images)
+            if not isinstance(br, dict) or not br.get("repo") or "/" not in str(br["repo"]):
+                raise ValueError(f"{name}: image.branches needs repo: <owner>/<repo>, the repo whose branches the tags follow")
+            br = {"tag": "{slug}", **br}
+            if "{slug}" not in br["tag"]:
+                raise ValueError(f"{name}: image.branches.tag must contain {{slug}}")
+            spec["image"]["branches"] = br
+    elif (spec.get("image") or {}).get("branches"):
+        raise ValueError(f"{name}: image.branches is for prebuilt apps")
     seen = set()
     for x in spec["sources"]:
         for k in ("path", "repo"):
@@ -1146,24 +1157,104 @@ def bump(root: Path, args) -> str:
     return f"PR #{pr['number']}: {path} -> {args.sha[:7]} into {target}"
 
 
-def set_image_digest(text: str, digest: str) -> str:
-    """cicd.yaml with spec.image.digest replaced, everything else (comments too) as it was."""
-    m = re.search(r"(?m)^(\s*)image:\s*(\{.*\}|$)", text)
+def set_image_fields(text: str, **fields: str) -> str:
+    """cicd.yaml with the given spec.image fields (digest, tag) replaced, everything else (comments too) as it was."""
+    m = re.search(r"(?m)^(\s*)image:[ \t]*(\{.*\}|$)", text)
     if not m:
         raise ValueError("no spec.image in cicd.yaml")
+    # a tag like 123 or 1.0 would read back as a number: quote anything that isn't a digest
+    fields = {k: (v if re.fullmatch(r"sha256:[0-9a-f]+", v) else json.dumps(v)) for k, v in fields.items()}
     if m.group(2):          # flow style: image: {repository: x, tag: y, digest: sha256:...}
-        line = re.sub(r"digest:\s*[\w:]+", f"digest: {digest}", m.group(0))
+        line = m.group(0)
+        for k, v in fields.items():
+            line, n = re.subn(rf"\b{k}:\s*[^,}}]+", f"{k}: {v}", line)
+            if not n:
+                raise ValueError(f"spec.image has no {k}")
         return text[:m.start()] + line + text[m.end():]
-    rest = text[m.end():]
-    n = re.search(r"(?m)^(\s+)digest:\s*\S+", rest)
-    if not n:
-        raise ValueError("spec.image has no digest line")
-    return text[:m.end()] + rest[:n.start()] + f"{n.group(1)}digest: {digest}" + rest[n.end():]
+    indent = len(m.group(1))
+    head, rest = text[:m.end()], text[m.end():]
+    # the image block: the lines after `image:` that are indented deeper than it
+    end = re.search(rf"(?m)^(?!\s{{{indent + 1},}}\S|\s*$)", rest[1:])
+    block, tail = (rest[:end.start() + 1], rest[end.start() + 1:]) if end else (rest, "")
+    for k, v in fields.items():
+        block, n = re.subn(rf"(?m)^(\s+){k}:[ \t]*\S.*$", lambda x: f"{x.group(1)}{k}: {v}", block, count=1)
+        if not n:
+            raise ValueError(f"spec.image has no {k} line")
+    return head + block + tail
+
+
+def set_image_digest(text: str, digest: str) -> str:
+    """cicd.yaml with spec.image.digest replaced, everything else (comments too) as it was."""
+    return set_image_fields(text, digest=digest)
+
+
+def tag_slug(branch: str) -> str:
+    """The image tag a source branch is pushed as (image.branches.tag's {slug}): lowercase, every run of
+    other characters one "-", no "-" at either end, at most 63 characters, "x" if nothing is left. The source's CI computes the
+    same; the environment's host is then slugged again by the platform's own rule (branch_slug)."""
+    return re.sub(r"[^a-z0-9]+", "-", branch.lower()).strip("-")[:63].rstrip("-") or "x"
+
+
+_REGISTRY_CONFIG: dict[str, str] = {}
+
+
+def crane_env(server: str, repository: str) -> dict:
+    """crane's environment for an image: the bot's credentials for this forge's own registry (images under
+    a private owner need them), and no credentials for any other registry."""
+    env = dict(os.environ)
+    host = urllib.parse.urlparse(server).hostname if server else None
+    if not (host and repository.split("/", 1)[0] == host and os.environ.get("FORGEJO_TOKEN") and os.environ.get("BOT")):
+        return env
+    if host not in _REGISTRY_CONFIG:
+        import atexit
+        import base64
+        import tempfile
+        d = tempfile.mkdtemp(prefix="crane-")
+        atexit.register(shutil.rmtree, d, True)
+        auth = base64.b64encode(f"{os.environ['BOT']}:{os.environ['FORGEJO_TOKEN']}".encode()).decode()
+        cfg = Path(d) / "config.json"
+        cfg.touch(mode=0o600)
+        cfg.write_text(json.dumps({"auths": {host: {"auth": auth}}}))
+        _REGISTRY_CONFIG[host] = d
+    env["DOCKER_CONFIG"] = _REGISTRY_CONFIG[host]
+    return env
+
+
+def crane(server: str, repository: str, *a: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["crane", *a], capture_output=True, text=True, env=crane_env(server, repository))
+
+
+def image_source(server: str, repository: str, digest: str) -> dict:
+    """The commit an image says it was built from (OCI labels org.opencontainers.image.revision and .source)."""
+    r = crane(server, repository, "config", "--insecure", f"{repository}@{digest}")
+    try:
+        labels = (json.loads(r.stdout).get("config") or {}).get("Labels") or {}
+    except ValueError:
+        labels = {}
+    rev = labels.get("org.opencontainers.image.revision") or ""
+    return {"commit": rev if re.fullmatch(r"[0-9a-f]{40}", rev) else None,
+            "source": labels.get("org.opencontainers.image.source")}
+
+
+def image_message(img: dict, tag: str, now: str, previous: str | None, src: dict, source_repo: str | None,
+                  source_branch: str | None) -> str:
+    lines = [f"image {tag} is now {now[:19]}", "", f"Image-Repo: {img['repository']}", f"Image-Tag: {tag}",
+             f"Image-Digest: {now}", f"Previous-Digest: {previous}"]
+    if source_repo:
+        lines.append(f"Source-Repo: {source_repo}")
+    if source_branch:
+        lines.append(f"Source-Branch: {source_branch}")
+    if src.get("commit"):
+        lines.append(f"Source-Commit: {src['commit']}")
+    return "\n".join(lines)
 
 
 def check_images(root: Path, args) -> list[str]:
     """Prebuilt apps (docs/enrollment.md): when the tag spec.image follows points at a new digest, write it into
-    the IaC root's cicd.yaml: a commit (follow) or a PR (pin, one per app, updated). That push then deploys."""
+    the IaC root's cicd.yaml: a commit (follow) or a PR (pin, one per app, updated). That push then deploys.
+    With image.branches, each branch of the source repo is followed too: its tag goes to the IaC branch
+    src/<slug> (made from the dev branch), which deploys as that branch's environment; a source branch
+    that is gone takes its IaC branch with it."""
     token = os.environ["FORGEJO_TOKEN"]
     done = []
     for name, t in sorted(load_tenants(root).items()):
@@ -1191,41 +1282,119 @@ def check_images(root: Path, args) -> list[str]:
         img = (yaml.safe_load(text).get("spec") or {}).get("image") or {}
         if not (img.get("repository") and img.get("tag")):
             continue
-        r = subprocess.run(["crane", "digest", "--insecure", f"{img['repository']}:{img['tag']}"], capture_output=True, text=True)
+        br = spec["image"].get("branches")
+        done += follow_dev(args.server, token, name, spec, img, text, f["sha"], dev, path, br)
+        if br:
+            done += follow_branches(args.server, token, name, spec, img, text, dev, path, br)
+    return done
+
+
+def follow_dev(server, token, name, spec, img, text, file_sha, dev, path, br) -> list[str]:
+    import base64
+    r = crane(server, img["repository"], "digest", "--insecure", f"{img['repository']}:{img['tag']}")
+    now = r.stdout.strip()
+    if r.returncode != 0 or not now.startswith("sha256:"):
+        return [f"{name}: cannot resolve {img['repository']}:{img['tag']}: {r.stderr.strip()[-120:]}"]
+    if now == img.get("digest"):
+        return []
+    src = image_source(server, img["repository"], now)
+    msg = image_message(img, img["tag"], now, img.get("digest"), src, (br or {}).get("repo") or src.get("source"),
+                        None)
+    new = set_image_digest(text, now)
+    body = {"content": base64.b64encode(new.encode()).decode(), "message": msg, "sha": file_sha,
+            "author": {"name": "cicd-bot", "email": "cicd-bot@noreply.invalid"}}
+    if spec["image"]["update"] == "follow":
+        code, out = api("PUT", server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "branch": dev})
+        return [f"{name}: {dev} -> {now[:19]}" + ("" if code in (200, 201) else f" failed ({code} {out})")]
+    head = "bump/image"
+    code, b = api("GET", server, f"/repos/{spec['repo']}/contents/{path}?ref={head}", token)
+    if code == 200:
+        code, out = api("PUT", server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "sha": b["sha"], "branch": head})
+    else:
+        code, out = api("PUT", server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "branch": dev, "new_branch": head})
+    if code not in (200, 201):
+        return [f"{name}: could not write {head} ({code} {out})"]
+    code, prs = api("GET", server, f"/repos/{spec['repo']}/pulls?state=open&limit=50", token)
+    pr = next((p for p in (prs if code == 200 else []) if p["head"]["ref"] == head), None)
+    title = f"image {img['tag']} -> {now[:19]}"
+    if pr:
+        api("PATCH", server, f"/repos/{spec['repo']}/pulls/{pr['number']}", token, {"title": title, "body": msg})
+        return [f"{name}: PR #{pr['number']} updated"]
+    code, pr = api("POST", server, f"/repos/{spec['repo']}/pulls", token, {"head": head, "base": dev, "title": title, "body": msg})
+    return [f"{name}: PR #{pr['number'] if code in (200, 201) else '?'} opened"]
+
+
+def branch_names(server: str, repo: str, token: str) -> list[str] | None:
+    """Every branch of a repo, or None if it can't be read."""
+    out, page = [], 1
+    while True:
+        code, bs = api("GET", server, f"/repos/{repo}/branches?limit=50&page={page}", token)
+        if code != 200 or not isinstance(bs, list):
+            return None
+        out += [b["name"] for b in bs]
+        if len(bs) < 50:
+            return out
+        page += 1
+
+
+def follow_branches(server, token, name, spec, img, text, dev, path, br) -> list[str]:
+    """image.branches: each source branch's tag deploys from the IaC branch src/<slug>. Each move is one commit
+    on top of the dev branch (force-pushed: the branch is generated), so a branch environment always runs the
+    dev branch's deploy settings with its own image. Branches always follow, whatever image.update says."""
+    done = []
+    sources = branch_names(server, br["repo"], token)
+    if sources is None:
+        return [f"{name}: cannot list the branches of {br['repo']}: the platform bot needs read access to it"]
+    iac = branch_names(server, spec["repo"], token)
+    if iac is None:
+        return [f"{name}: cannot list the branches of {spec['repo']}"]
+    wanted = {}
+    for b in sources:
+        tag = br["tag"].replace("{slug}", tag_slug(b))
+        if tag and tag != img["tag"]:
+            wanted["src/" + slug(b, 40)] = (b, tag)
+    work = None
+    for target, (b, tag) in sorted(wanted.items()):
+        r = crane(server, img["repository"], "digest", "--insecure", f"{img['repository']}:{tag}")
         now = r.stdout.strip()
         if r.returncode != 0 or not now.startswith("sha256:"):
-            done.append(f"{name}: cannot resolve {img['repository']}:{img['tag']}: {r.stderr.strip()[-120:]}")
-            continue
-        if now == img.get("digest"):
-            continue
-        new = set_image_digest(text, now)
-        msg = (f"image {img['tag']} is now {now[:19]}\n\nImage-Repo: {img['repository']}\nImage-Tag: {img['tag']}\n"
-               f"Image-Digest: {now}\nPrevious-Digest: {img.get('digest')}")
-        body = {"content": base64.b64encode(new.encode()).decode(), "message": msg, "sha": f["sha"],
-                "author": {"name": "cicd-bot", "email": "cicd-bot@noreply.invalid"}}
-        if spec["image"]["update"] == "follow":
-            code, out = api("PUT", args.server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "branch": dev})
-            done.append(f"{name}: {dev} -> {now[:19]}" + ("" if code in (200, 201) else f" failed ({code} {out})"))
-            continue
-        head = "bump/image"
-        code, b = api("GET", args.server, f"/repos/{spec['repo']}/contents/{path}?ref={head}", token)
-        if code == 200:
-            code, out = api("PUT", args.server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "sha": b["sha"], "branch": head})
-        else:
-            code, out = api("PUT", args.server, f"/repos/{spec['repo']}/contents/{path}", token, {**body, "branch": dev, "new_branch": head})
-        if code not in (200, 201):
-            done.append(f"{name}: could not write {head} ({code} {out})")
-            continue
-        code, prs = api("GET", args.server, f"/repos/{spec['repo']}/pulls?state=open&limit=50", token)
-        pr = next((p for p in (prs if code == 200 else []) if p["head"]["ref"] == head), None)
-        title = f"image {img['tag']} -> {now[:19]}"
-        if pr:
-            api("PATCH", args.server, f"/repos/{spec['repo']}/pulls/{pr['number']}", token, {"title": title, "body": msg})
-            done.append(f"{name}: PR #{pr['number']} updated")
-        else:
-            code, pr = api("POST", args.server, f"/repos/{spec['repo']}/pulls", token, {"head": head, "base": dev, "title": title, "body": msg})
-            done.append(f"{name}: PR #{pr['number'] if code in (200, 201) else '?'} opened")
+            continue            # no image for this branch (yet): its CI hasn't pushed one
+        previous = None
+        if target in iac:
+            code, f = api("GET", server, f"/repos/{spec['repo']}/contents/{path}?ref={target}", token)
+            if code == 200:
+                import base64
+                previous = ((yaml.safe_load(base64.b64decode(f["content"]).decode()).get("spec") or {}).get("image") or {}).get("digest")
+            if previous == now:
+                continue
+        if work is None:
+            work = iac_clone(server, token, spec["repo"])
+        git = lambda *a, check=True: subprocess.run(["git", "-C", str(work), *a], capture_output=True, text=True, check=check)  # noqa: E731
+        git("checkout", "-q", "-B", target, f"origin/{dev}")
+        (work / path).write_text(set_image_fields(text, tag=tag, digest=now))
+        src = image_source(server, img["repository"], now)
+        git("commit", "-q", "-a", "-m", image_message(img, tag, now, previous, src, br["repo"], b))
+        r = git("push", "-q", "-f", "origin", f"HEAD:refs/heads/{target}", check=False)
+        done.append(f"{name}: {target} -> {now[:19]} (branch {b})" + ("" if r.returncode == 0 else f" failed: {r.stderr.strip()[-200:]}"))
+    for target in sorted(x for x in iac if x.startswith("src/") and x not in wanted):
+        code, out = api("DELETE", server, f"/repos/{spec['repo']}/branches/{urllib.parse.quote(target, safe='')}", token)
+        done.append(f"{name}: removed {target} (its source branch is gone)" + ("" if code in (200, 204) else f" failed ({code} {out})"))
+    if work is not None:
+        shutil.rmtree(work, ignore_errors=True)
     return done
+
+
+def iac_clone(server: str, token: str, repo: str) -> Path:
+    import base64
+    import tempfile
+    user = os.environ.get("BOT", "cicd-bot")
+    auth = "AUTHORIZATION: basic " + base64.b64encode(f"{user}:{token}".encode()).decode()
+    work = Path(tempfile.mkdtemp(prefix="images-", dir=os.environ.get("RUNNER_TEMP")))
+    subprocess.run(["git", "-c", f"http.extraHeader={auth}", "clone", "-q", "--no-recurse-submodules", "--depth", "1",
+                    f"{server.rstrip('/')}/{repo}.git", str(work)], check=True, capture_output=True)
+    for k, v in (("user.name", "cicd-bot"), ("user.email", "cicd-bot@noreply.invalid"), ("http.extraHeader", auth)):
+        subprocess.run(["git", "-C", str(work), "config", k, v], check=True)
+    return work
 
 
 BUILD_SCHEMA = "cicd-build/v1"

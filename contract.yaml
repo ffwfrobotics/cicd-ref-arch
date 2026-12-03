@@ -18,7 +18,7 @@ rules:
     hint: "No cicd.yaml: defaults used. Commit the generated one (in the run log) and adjust it"
     fill: true
   - id: tests
-    what: "spec.test.run is set"
+    what: "spec.test.run is set (or, for a prebuilt image, spec.test.import)"
     hint: "No test command: set spec.test.run in cicd.yaml"
 - n: 2
   rule: "**`deploy/` is a kustomize base** with no namespace, no hostnames, no cluster names."

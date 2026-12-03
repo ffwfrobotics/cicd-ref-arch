@@ -337,3 +337,145 @@ class Prebuilt(unittest.TestCase):
         by = {r["check"]: r["state"] for r in results} if results and "check" in results[0] else {r["id"]: r["state"] for r in results}
         self.assertEqual((by["dockerfile"], by["base-pinned"]), ("ok", "ok"))
         self.assertTrue(intake.runnable(results))
+
+
+class PrebuiltBranches(unittest.TestCase):
+    """image.branches: one image tag per source branch, deployed from the IaC branch src/<slug>."""
+    CFG = ("# keep me\nkind: App\nmetadata: {name: x}\nspec:\n  image:\n    repository: forge.example/ffwf-iac/x-web\n"
+           "    tag: master\n    digest: sha256:" + "0" * 64 + "\n  service: {name: x, port: 8080}\n")
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        work = self.tmp / "iac-work"
+        work.mkdir()
+        git(work, "init", "-q", "-b", "main")
+        (work / "cicd.yaml").write_text(self.CFG)
+        git(work, "add", "cicd.yaml")
+        git(work, "commit", "-qm", "prebuilt")
+        self.bare = self.tmp / "forge/ffwf-iac/x.git"
+        subprocess.run(["git", "clone", "-q", "--bare", str(work), str(self.bare)], check=True)
+        self.root = self.tmp / "root"
+        (self.root / "tenants").mkdir(parents=True)
+        (self.root / "tenants/_writable.yaml").write_text("owners: [ffwf-iac]\n")
+        (self.root / "tenants/x.yaml").write_text(yaml.safe_dump({"metadata": {"name": "x"}, "spec": {
+            "tenant": "t", "mode": "prebuilt", "repo": "ffwf-iac/x", "status": "approved",
+            "image": {"update": "follow", "branches": {"repo": "john/src"}}}}))
+        self.source_branches = ["master", "feat/Big_Thing"]
+        self.tags = {"master": "sha256:" + "0" * 64, "feat-big-thing": "sha256:" + "1" * 64}
+        self.deleted = []
+        self.real = cicd.api, cicd.crane
+        cicd.api, cicd.crane = self.api, self.crane
+        os.environ["FORGEJO_TOKEN"] = "t"
+        os.environ["RUNNER_TEMP"] = str(self.tmp)
+
+    def tearDown(self):
+        cicd.api, cicd.crane = self.real
+        del os.environ["FORGEJO_TOKEN"], os.environ["RUNNER_TEMP"]
+
+    def iac_branches(self):
+        out = git(self.bare, "for-each-ref", "--format=%(refname:short)", "refs/heads")
+        return out.split("\n") if out else []
+
+    def api(self, method, server, path, token, body=None):
+        import base64
+        if path == "/repos/ffwf-iac/x":
+            return 200, {"default_branch": "main"}
+        if path.startswith("/repos/john/src/branches"):
+            return 200, [{"name": b} for b in self.source_branches]
+        if path.startswith("/repos/ffwf-iac/x/branches?"):
+            return 200, [{"name": b} for b in self.iac_branches()]
+        if method == "DELETE" and path.startswith("/repos/ffwf-iac/x/branches/"):
+            import urllib.parse
+            b = urllib.parse.unquote(path.rsplit("/", 1)[1])
+            git(self.bare, "branch", "-D", b)
+            self.deleted.append(b)
+            return 204, None
+        if method == "GET" and path.startswith("/repos/ffwf-iac/x/contents/cicd.yaml?ref="):
+            ref = path.split("ref=", 1)[1]
+            text = git(self.bare, "show", f"{ref}:cicd.yaml") + "\n"
+            return 200, {"content": base64.b64encode(text.encode()).decode(), "sha": "s"}
+        return 404, "unexpected"
+
+    def crane(self, server, repository, *a):
+        ref = a[-1]
+        if a[0] == "digest":
+            tag = ref.rsplit(":", 1)[1]
+            d = self.tags.get(tag)
+            return subprocess.CompletedProcess(a, 0 if d else 1, (d or "") + "\n", "" if d else "MANIFEST_UNKNOWN")
+        if a[0] == "config":
+            rev = ("c" * 40) if ref.endswith("1" * 64) else ("d" * 40)
+            return subprocess.CompletedProcess(a, 0, '{"config": {"Labels": {"org.opencontainers.image.revision": "%s"}}}' % rev, "")
+        raise AssertionError(a)
+
+    def run_check(self):
+        class A:
+            server = str(self.tmp / "forge")
+        return cicd.check_images(self.root, A)
+
+    def test_tag_slug(self):
+        self.assertEqual(cicd.tag_slug("feat/Big_Thing"), "feat-big-thing")
+        self.assertEqual(cicd.tag_slug("--/--"), "x")
+        self.assertEqual(len(cicd.tag_slug("a" * 70)), 63)
+        self.assertEqual(cicd.tag_slug("123"), "123")
+        self.assertFalse(cicd.tag_slug("a" * 62 + "/b").endswith("-"))
+
+    def test_spec(self):
+        s = cicd.tenant_spec(tenant(mode="prebuilt", image={"branches": {"repo": "john/src"}}))
+        self.assertEqual(s["image"]["branches"], {"repo": "john/src", "tag": "{slug}"})
+        for bad in ({"branches": {}}, {"branches": {"repo": "x"}}, {"branches": {"repo": "o/x", "tag": "fixed"}}):
+            with self.assertRaises(ValueError):
+                cicd.tenant_spec(tenant(mode="prebuilt", image=bad))
+        with self.assertRaises(ValueError):
+            cicd.tenant_spec(tenant(mode="wrapped", image={"branches": {"repo": "o/x"}}))
+
+    def test_set_image_fields(self):
+        out = cicd.set_image_fields(self.CFG, tag="feat-x", digest="sha256:" + "e" * 64)
+        img = yaml.safe_load(out)["spec"]["image"]
+        self.assertEqual((img["tag"], img["digest"]), ("feat-x", "sha256:" + "e" * 64))
+        self.assertIn("# keep me", out)
+        self.assertEqual(yaml.safe_load(out)["spec"]["service"], {"name": "x", "port": 8080})
+        flow = "spec:\n  image: {repository: r/x, tag: '1', digest: sha256:aaa}\n  tag: other\n"
+        out = cicd.set_image_fields(flow, tag="2")
+        self.assertEqual(yaml.safe_load(out)["spec"]["image"]["tag"], "2")
+        self.assertEqual(yaml.safe_load(out)["spec"]["tag"], "other")
+        block = "spec:\n  image:\n    repository: r\n    digest: sha256:a\n  test:\n    tag: keep\n"
+        with self.assertRaises(ValueError):             # no tag line inside the image block: never edits another block
+            cicd.set_image_fields(block, tag="2")
+
+    def test_branch_tag_becomes_its_iac_branch(self):
+        out = self.run_check()
+        self.assertIn("src/feat-big-thing", self.iac_branches())
+        img = yaml.safe_load(git(self.bare, "show", "src/feat-big-thing:cicd.yaml"))["spec"]["image"]
+        self.assertEqual((img["tag"], img["digest"]), ("feat-big-thing", self.tags["feat-big-thing"]))
+        msg = git(self.bare, "log", "-1", "--format=%B", "src/feat-big-thing")
+        for t in ("Source-Repo: john/src", "Source-Branch: feat/Big_Thing", f"Source-Commit: {'c' * 40}", "Image-Tag: feat-big-thing"):
+            self.assertIn(t, msg)
+        self.assertEqual(git(self.bare, "rev-parse", "src/feat-big-thing~1"), git(self.bare, "rev-parse", "main"))
+        self.assertTrue(any("src/feat-big-thing" in x for x in out), out)
+        self.assertEqual(self.run_check(), [])                                 # nothing moved: nothing written
+
+    def test_moved_tag_rebuilds_on_dev_and_gone_branch_is_removed(self):
+        self.run_check()
+        self.tags["feat-big-thing"] = "sha256:" + "2" * 64
+        self.run_check()
+        img = yaml.safe_load(git(self.bare, "show", "src/feat-big-thing:cicd.yaml"))["spec"]["image"]
+        self.assertEqual(img["digest"], "sha256:" + "2" * 64)
+        self.assertIn("Previous-Digest: sha256:" + "1" * 64, git(self.bare, "log", "-1", "--format=%B", "src/feat-big-thing"))
+        self.assertEqual(git(self.bare, "rev-list", "--count", "main..src/feat-big-thing"), "1")
+        self.source_branches = ["master"]
+        self.run_check()
+        self.assertEqual(self.deleted, ["src/feat-big-thing"])
+
+    def test_branch_without_an_image_waits(self):
+        self.source_branches.append("wip")
+        self.run_check()
+        self.assertNotIn("src/wip", self.iac_branches())
+
+    def test_unreadable_source_removes_nothing(self):
+        self.run_check()
+        real = self.api
+        self.api_override = lambda *a, **k: (404, "no") if a[2].startswith("/repos/john/src/") else real(*a, **k)
+        cicd.api = self.api_override
+        out = self.run_check()
+        self.assertIn("src/feat-big-thing", self.iac_branches())
+        self.assertTrue(any("needs read access" in x for x in out), out)

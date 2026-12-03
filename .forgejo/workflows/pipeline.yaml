@@ -137,7 +137,7 @@ jobs:
     - name: contract defaults
       run: python3 .cicd/tools/intake.py check "app/${{ needs.route.outputs.path }}" --app "${{ inputs.app }}" --dev-branch "${{ needs.route.outputs.dev_branch }}" --fill --quiet
     - uses: ./.cicd/actions/test
-      with: {app: "app/${{ needs.route.outputs.path }}"}
+      with: {app: "app/${{ needs.route.outputs.path }}", token: "${{ secrets.CICD_BOT_TOKEN }}", user: "${{ vars.CICD_BOT_USER }}"}
     - if: always()
       uses: actions/upload-artifact@v3
       with: {name: ci-result-test, path: ci-result/}
@@ -164,7 +164,7 @@ jobs:
       with: {name: ci-result-test, path: build/ci-result-test}
     - id: build
       uses: ./.cicd/actions/build
-      with: {app: "${{ env.APP }}", cluster: "${{ env.CLUSTER }}"}
+      with: {app: "${{ env.APP }}", cluster: "${{ env.CLUSTER }}", token: "${{ secrets.CICD_BOT_TOKEN }}", user: "${{ vars.CICD_BOT_USER }}"}
     - id: security
       uses: ./.cicd/actions/security
       with: {app: "${{ env.APP }}", env: "${{ needs.route.outputs.env }}", cluster: "${{ env.CLUSTER }}", image: "${{ steps.build.outputs.image }}",

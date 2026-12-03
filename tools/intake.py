@@ -185,7 +185,8 @@ def check(app_dir: Path, app: str, dev_branch: str, fill: bool) -> tuple[list[di
         cfg_path.write_text(text)
         filled.append(("cicd.yaml", text))
     spec = cfg.get("spec") or {}
-    put("tests", "ok" if ((spec.get("test") or {}).get("run") or "").strip() else "warn", file=cfg_path)
+    test = spec.get("test") or {}
+    put("tests", "ok" if (test.get("run") or "").strip() or test.get("import") else "warn", file=cfg_path)
 
     # 9. something to build (checked before the base: its EXPOSE sets the generated port)
     b = spec.get("build") or {}

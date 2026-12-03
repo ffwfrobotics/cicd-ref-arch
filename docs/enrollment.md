@@ -66,9 +66,50 @@ The tenant record says `mode: prebuilt` and `image: {update: follow | pin}`. Eve
 - **follow:** a commit on the IaC root's dev branch;
 - **pin:** a PR from `bump/image`, one per app, updated while it is open.
 
-The commit carries `Image-Repo`, `Image-Tag`, `Image-Digest` and `Previous-Digest` trailers. That push then deploys like any other.
+The commit carries `Image-Repo`, `Image-Tag`, `Image-Digest` and `Previous-Digest` trailers, and `Source-Commit` when the image names the commit it was built from (the OCI label `org.opencontainers.image.revision`). That push then deploys like any other.
 
 `tools/wrap.py --mode prebuilt --image <repository>:<tag>` creates the IaC repo. The digest, port and user are read from the image's config (`crane`).
+
+**Images in this forge's registry** are read with the platform bot's credentials, so an image under a private owner works if the bot can read it (for example, an org the bot is a member of). The credentials are only ever sent to this forge's registry.
+
+### One image per branch
+
+When the app's own CI pushes an image tag per branch, each branch can get its own environment:
+
+```yaml
+spec:
+  mode: prebuilt
+  image:
+    update: follow                  # the dev branch: spec.image.tag in cicd.yaml (e.g. master)
+    branches:
+      repo: john/McRogueFace        # the repo whose branches have tags; the bot needs read on it
+      tag: "{slug}"                 # the tag of each branch (default "{slug}")
+```
+
+`{slug}` is the branch name lowercased, each run of other characters one `-`, no `-` at either end, at most 63 characters, `x` if nothing is left (`cicd.py tag_slug`). The source's CI must compute the same.
+
+Every 5 minutes, `check-images` lists the source repo's branches. For each whose tag exists (other than the dev branch's tag), the IaC branch `src/<slug>` is made from the dev branch, with that tag's digest in `cicd.yaml`. It deploys as that branch's environment, `<app>-src-<slug>.<cluster>.<zone>`, as for a wrapped app's source branches. Each time the tag moves, the IaC branch is made again from the dev branch, one commit on top, force-pushed (it is generated), so a branch environment runs the dev branch's deploy settings with its own image. The commit carries `Source-Repo`, `Source-Branch` and `Source-Commit`. A branch with no image yet is skipped until its CI pushes one. When a source branch is gone, its IaC branch is deleted, and the environment with it. If the source repo can't be read, nothing is removed. Branches always follow, whatever `update` says, and they count toward the tenant's branch limit.
+
+`tools/wrap.py --mode prebuilt --branches <owner>/<repo>` writes `image.branches`.
+
+### Test results from the image's own CI
+
+A prebuilt app's tests ran where it was built. Instead of running them again, the pipeline's test step can import them (`tools/test_import.py`):
+
+```yaml
+spec:
+  test:
+    import: {package: ffwf-iac/mcrogueface-ci, wait: 900}
+```
+
+The image's `org.opencontainers.image.revision` label names its commit. The results are a generic package on this forge, one version per commit (the full sha), which the image's CI uploads:
+
+| File | What |
+|---|---|
+| `summary.json` | `{"commit", "branch", "run_url", "jobs": {"<job>": <exit code>}}`, uploaded last |
+| `<job>.xml` | JUnit XML, one per job (optional) |
+
+The step waits up to `wait` seconds for `summary.json`, then fails if it never appears, if the image has no revision label, or if any job's exit code isn't 0. The test record (ci-result/v1) counts the tests from the JUnit files and carries `imported`: the package, the source commit, its run URL and each job's exit code. Push the tag after the results are uploaded, so the import never waits. `tools/wrap.py --mode prebuilt --results <owner>/<name>` writes `spec.test.import`.
 
 ## Build-only
 

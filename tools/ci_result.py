@@ -3,8 +3,9 @@
 
   ci_result.py test --log test.log --rc 0 --started 2026-11-19T12:00:00Z --duration 12
 
-Counts come from JUnit XML when the step leaves one (--junit), else from unittest/pytest output
-in the log. Agents read this record; nobody should need to parse a log to find what failed.
+Counts come from JUnit XML when the step leaves some (--junit: a file, or a directory of them), else
+from unittest/pytest output in the log. --imported names imported.json (tools/test_import.py): the
+results are another CI's, for the commit the image was built from, and the record says so. Agents read this record; nobody should need to parse a log to find what failed.
 """
 import argparse
 import json
@@ -64,9 +65,26 @@ def main():
     ap.add_argument("--started", required=True)
     ap.add_argument("--duration", type=int, required=True)
     ap.add_argument("--junit")
+    ap.add_argument("--imported")
     a = ap.parse_args()
     text = open(a.log, errors="replace").read()
-    summary, failures = from_junit(a.junit) if a.junit and os.path.exists(a.junit) else from_log(text)
+    xmls = []
+    if a.junit and os.path.isdir(a.junit):
+        xmls = sorted(os.path.join(a.junit, f) for f in os.listdir(a.junit) if f.endswith(".xml"))
+    elif a.junit and os.path.exists(a.junit):
+        xmls = [a.junit]
+    if xmls:
+        summary, failures = {"total": 0, "passed": 0, "failed": 0, "skipped": 0}, []
+        for x in xmls:
+            try:
+                s1, f1 = from_junit(x)
+            except ET.ParseError as e:
+                print(f"ci_result: {x}: {e}", file=sys.stderr)
+                continue
+            summary = {k: summary[k] + s1[k] for k in summary}
+            failures += f1
+    else:
+        summary, failures = from_log(text)
     env = os.environ
     server = env.get("GITHUB_SERVER_URL", "")
     repo = env.get("GITHUB_REPOSITORY", "")
@@ -81,6 +99,8 @@ def main():
         "log_tail": "\n".join(text.splitlines()[-40:]),
         "run_url": f"{server}/{repo}/actions/runs/{env.get('GITHUB_RUN_NUMBER', '')}" if server else None,
     }
+    if a.imported and os.path.exists(a.imported):
+        rec["imported"] = json.load(open(a.imported))      # whose results these are: repo, commit, run_url, jobs
     json.dump(rec, sys.stdout, indent=2)
     print()
 

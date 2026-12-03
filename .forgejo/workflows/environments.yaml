@@ -56,6 +56,7 @@ jobs:
       if: always()
       env:
         FORGEJO_TOKEN: ${{ secrets.CICD_BOT_TOKEN }}
+        BOT: ${{ vars.CICD_BOT_USER }}
       run: python3 tools/cicd.py check-images --server '${{ github.server_url }}'
     - name: dispatch missed pushes
       if: always()

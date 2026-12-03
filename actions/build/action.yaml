@@ -12,6 +12,9 @@ inputs:
   target-image: {description: "build-only: the image name (<app>-<target>)", default: ""}
   target-context: {description: "build-only: the build context", default: "."}
   target-dockerfile: {description: "build-only: the Dockerfile", default: "Dockerfile"}
+  # prebuilt images in this forge's own registry (an owner that isn't public needs them); never sent elsewhere
+  token: {description: "the platform bot's token, for prebuilt images on this forge", default: ""}
+  user: {description: "the platform bot's user", default: ""}
 outputs:
   digest: {description: "sha256:...", value: "${{ steps.build.outputs.digest }}"}
   image: {description: "<pull registry>/<app>@sha256:... (what the cluster runs)", value: "${{ steps.build.outputs.image }}"}
@@ -25,6 +28,8 @@ runs:
       TARGET_IMAGE: ${{ inputs.target-image }}
       TARGET_CONTEXT: ${{ inputs.target-context }}
       TARGET_DOCKERFILE: ${{ inputs.target-dockerfile }}
+      REG_TOKEN: ${{ inputs.token }}
+      REG_USER: ${{ inputs.user }}
     run: |
       set -eu
       root=$GITHUB_WORKSPACE; app="$root/${{ inputs.app }}"; out="$root/${{ inputs.out }}"; mkdir -p "$out"
@@ -62,10 +67,16 @@ runs:
       if [ -n "$PREBUILT" ]; then
         # prebuilt (docs/enrollment.md): the image exists; copy it here by digest (unchanged), and pull it
         # as an OCI archive so the SBOM and the scans see exactly what runs
+        forge=$(echo '${{ github.server_url }}' | sed -E 's#^[a-z]+://##; s#/.*##')
+        if [ -n "$REG_TOKEN" ] && [ "${PREBUILT%%/*}" = "$forge" ]; then
+          export DOCKER_CONFIG=$(mktemp -d)        # the bot's login, for this forge's registry only
+          printf '%s' "$REG_TOKEN" | crane auth login "$forge" -u "$REG_USER" --password-stdin >/dev/null
+        fi
         crane copy --insecure "$PREBUILT" "$PUSH/$NAME:$sha7"
         rm -rf "$out/oci"; crane pull --insecure --format=oci --platform linux/amd64 "$PREBUILT" "$out/oci"
         tar -C "$out/oci" -cf "$out/image.oci.tar" oci-layout index.json blobs     # no "./" entry: syft refuses it
         jq -n --arg d "${PREBUILT##*@}" --arg src "$PREBUILT" '{"containerimage.digest": $d, prebuilt: $src}' > "$out/build-metadata.json"
+        [ -z "${DOCKER_CONFIG:-}" ] || rm -rf "$DOCKER_CONFIG"
       else
         buildctl --addr "$BUILDKIT" build --frontend dockerfile.v0 \
           --local context="$app/$CONTEXT" --local dockerfile="$app/$(dirname "$DOCKERFILE")" \

@@ -5,6 +5,9 @@ description: >
 inputs:
   app: {description: path to the app's directory (holds cicd.yaml), required: true}
   out: {description: where to write the result record, default: ci-result}
+  # spec.test.import (prebuilt apps, tools/test_import.py): read the image's own CI results with the bot's credentials
+  token: {description: "the platform bot's token (spec.test.import only)", default: ""}
+  user: {description: "the platform bot's user (spec.test.import only)", default: ""}
 runs:
   using: composite
   steps:
@@ -12,13 +15,22 @@ runs:
     run: |
       set -u
       cd '${{ inputs.app }}'
+      tools="$(cd '${{ github.action_path }}/../..' && pwd)/tools"
+      out="$GITHUB_WORKSPACE/${{ inputs.out }}"; mkdir -p "$out"
       cmd=$(python3 -c "import yaml;print(((yaml.safe_load(open('cicd.yaml'))['spec'].get('test') or {}).get('run') or '').strip())")
-      [ -n "$cmd" ] || { echo '::warning::no test command: spec.test.run is not set in cicd.yaml'; cmd='echo "no tests (spec.test.run is not set)"'; }
-      mkdir -p "$GITHUB_WORKSPACE/${{ inputs.out }}"
-      start=$(date -u +%Y-%m-%dT%H:%M:%SZ); t0=$(date +%s)
-      set +e; bash -c "$cmd" 2>&1 | tee "$GITHUB_WORKSPACE/${{ inputs.out }}/test.log"; rc=${PIPESTATUS[0]}; set -e
-      python3 "$(cd '${{ github.action_path }}/../..' && pwd)/tools/ci_result.py" test \
-        --log "$GITHUB_WORKSPACE/${{ inputs.out }}/test.log" --rc "$rc" --started "$start" \
-        --duration $(( $(date +%s) - t0 )) > "$GITHUB_WORKSPACE/${{ inputs.out }}/test.json"
-      cat "$GITHUB_WORKSPACE/${{ inputs.out }}/test.json"
+      imp=$(python3 -c "import yaml;print('yes' if (yaml.safe_load(open('cicd.yaml'))['spec'].get('test') or {}).get('import') else '')")
+      start=$(date -u +%Y-%m-%dT%H:%M:%SZ); t0=$(date +%s); extra=()
+      if [ -n "$imp" ]; then
+        # another CI's results for the image's commit (prebuilt apps): imported, not run here
+        set +e; FORGEJO_TOKEN='${{ inputs.token }}' BOT='${{ inputs.user }}' python3 "$tools/test_import.py" . \
+          --server '${{ github.server_url }}' --out "$out" 2>&1 | tee "$out/test.log"; rc=${PIPESTATUS[0]}; set -e
+        extra=(--junit "$out/junit" --imported "$out/imported.json")
+      else
+        [ -n "$cmd" ] || { echo '::warning::no test command: spec.test.run is not set in cicd.yaml'; cmd='echo "no tests (spec.test.run is not set)"'; }
+        set +e; bash -c "$cmd" 2>&1 | tee "$out/test.log"; rc=${PIPESTATUS[0]}; set -e
+      fi
+      python3 "$tools/ci_result.py" test \
+        --log "$out/test.log" --rc "$rc" --started "$start" \
+        --duration $(( $(date +%s) - t0 )) "${extra[@]}" > "$out/test.json"
+      cat "$out/test.json"
       exit "$rc"
