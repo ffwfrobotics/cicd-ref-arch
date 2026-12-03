@@ -2,12 +2,12 @@
   "schema": "security-findings/v1",
   "app": "mcrogueface",
   "image": "localhost:5000/mcrogueface@sha256:921077257c803b82fc95bc15f82716983fc5bdf994b2e010ec06d0cc89eb8cb3",
-  "commit": "fa93ad3b01b5d31a5692bc5df8d9284e9d09c246",
-  "generated": "2026-12-03T22:17:07Z",
+  "commit": "61add991c0a22fa225b76de145eb334f4645fde1",
+  "generated": "2026-12-03T22:26:18Z",
   "scans": {
     "source": {
-      "generated": "2026-12-03T22:14:47Z",
-      "commit": "fa93ad3b01b5d31a5692bc5df8d9284e9d09c246",
+      "generated": "2026-12-03T22:24:31Z",
+      "commit": "61add991c0a22fa225b76de145eb334f4645fde1",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,17 +21,17 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "d6b1d46682bd796bf2b5466ff9ff3239133a2156f729610cc4e3ecad2a562339"
+          "sha256": "736b0163627876eb7b9bc997c6910981b2d4bee43edd4a905c73b25945400777"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "81357e1d9a2180f492171c010aa234535a199782a821ec40258cc1df3bd8a5f7"
+          "sha256": "e23ca7a0963342206b4f9b19d2bc2370d6e12535f3ad8133c1c2893970152493"
         }
       }
     },
     "image": {
-      "generated": "2026-12-03T22:17:07Z",
-      "commit": "fa93ad3b01b5d31a5692bc5df8d9284e9d09c246",
+      "generated": "2026-12-03T22:26:18Z",
+      "commit": "61add991c0a22fa225b76de145eb334f4645fde1",
       "image": "localhost:5000/mcrogueface@sha256:921077257c803b82fc95bc15f82716983fc5bdf994b2e010ec06d0cc89eb8cb3",
       "tools": {
         "syft": "16.1.13",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "85d8ff6cc960a4f0f0232ad1511d672b3c86109e25369f40753a3ff076954c37"
+          "sha256": "a5cccd37cce1527d3c45ec781df20655ec7c5f2c7df95f80d48ead261406aad4"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "deb924c646e99b3fde60a676e18341f61e76b0cfefa286f750b5c58f0be9a937"
+          "sha256": "f261ba1fd249e795f9a412eb7ceae046f0a6027b7ed72a25f79b3c2b81ffab72"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "db583935b46010b64e75a5b48086d7570e8cfc7a5e828abe48f3bf50b14689ab"
+          "sha256": "0e62863907a5e0f639907a8fb0b7083a4000d5e72900dcb7e8e3e9a6801ae31a"
         }
       }
     }
