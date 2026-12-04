@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: mcrogueface
+env: branch
+dir: branch-src-feat-texture-pixels
+namespace: mcrogueface-src-feat-texture-pixels
+branch: src/feat-texture-pixels
+hosts:
+- mcrogueface-src-feat-texture-pixels.c-local.k.ffwf.net
+image: localhost:5000/mcrogueface@sha256:f7e88cc59cd41848a1baea58baeea426ed03ca9bd3228393c6a22150e5b43da0
+repo: ffwf-iac/mcrogueface
+commit: 9d4818f4a1c8b2105e0ce868ce3c46406f04de39
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/5181
+renderedAt: '2026-12-04T23:18:55Z'
