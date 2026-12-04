@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "dashboard",
-  "image": "localhost:5000/dashboard@sha256:5d08093510344c6d4cac839b5fe31498578e1a419c230bd0e0e23563c1b36c50",
-  "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-04T22:21:06Z",
+  "image": "localhost:5000/dashboard@sha256:c405561ace2c53dc1f19094923db7543a4359bd13626bc4f9f8c9c61f6a11750",
+  "commit": "60af7c60ea9032b4aeb2fc90283be267593ad06a",
+  "generated": "2026-12-04T22:57:16Z",
   "scans": {
     "source": {
-      "generated": "2026-12-04T22:19:25Z",
-      "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
+      "generated": "2026-12-04T22:54:29Z",
+      "commit": "60af7c60ea9032b4aeb2fc90283be267593ad06a",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "ac1fad645f007cf83ca45542d32160e8fa0f1bd7382b4ec5bf730bf6b0e24337"
+          "sha256": "1a8746d39044eca86ab99328d734ef964167eb9173e2776b6a8d3d9db1d3073c"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "91672ce122a3d90ee0f5cf2c5b36ced26d3922e6d1982389deee06f4173e61c5"
+          "sha256": "6d4692339bc95cb0ff97e9de9bdb7d85888f273abd0f9ab2ad7d34db68b53f4e"
         }
       }
     },
     "image": {
-      "generated": "2026-12-04T22:21:06Z",
-      "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-      "image": "localhost:5000/dashboard@sha256:5d08093510344c6d4cac839b5fe31498578e1a419c230bd0e0e23563c1b36c50",
+      "generated": "2026-12-04T22:57:16Z",
+      "commit": "60af7c60ea9032b4aeb2fc90283be267593ad06a",
+      "image": "localhost:5000/dashboard@sha256:c405561ace2c53dc1f19094923db7543a4359bd13626bc4f9f8c9c61f6a11750",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "53090c8164d2259444f536bead1d642634b1c233d786a11e69461ec54a085a35"
+          "sha256": "b56e6ffa7e128322de6458e511f78ca0832fabc91835079edca5c157d4cb73bc"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "9280755aa52740feb0cc1472faf55ee50d8c0adeefcf5ff0e870fa30c7fdeab8"
+          "sha256": "7b69ce5dad8cb69eec2bf40beecdf07b270fb98802a86437b76280db4b048aba"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "e1e81ccfed84f4a4122ca66819bb668fd234ad1cc8850e354536ebac41d6f107"
+          "sha256": "7e734861855192b7f7152957f13fc0753e7d5fe999ef45137648b80de8a00c72"
         }
       }
     }
@@ -67,36 +67,6 @@
     "notes": []
   },
   "findings": [
-    {
-      "id": "6e1f7b8c45af",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_7",
-      "severity": "high",
-      "location": "Dockerfile:7",
-      "message": "Ensure the base image uses a non latest version tag (/runner/work/2081fa2404735399/hostexecutor/app/Dockerfile.FROM)",
-      "outcome": "suppressed",
-      "suppressed": {
-        "by": "ignore (app)",
-        "reason": "false positive: FROM ${BUILD} and ${BASE} are ARGs pinned by digest, which checkov cannot resolve",
-        "expires": "2027-05-19"
-      }
-    },
-    {
-      "id": "a50e12c4d749",
-      "category": "config",
-      "tool": "checkov",
-      "rule": "CKV_DOCKER_2",
-      "severity": "high",
-      "location": "Dockerfile:1",
-      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/2081fa2404735399/hostexecutor/app/Dockerfile.)",
-      "outcome": "suppressed",
-      "suppressed": {
-        "by": "ignore (platform)",
-        "reason": "Kubernetes probes replace a Dockerfile HEALTHCHECK; the app contract requires a readiness probe",
-        "expires": ""
-      }
-    },
     {
       "id": "b9b77e041ed9",
       "category": "config",
@@ -184,6 +154,36 @@
       "suppressed": {
         "by": "ignore (platform)",
         "reason": "the platform renders a default-deny NetworkPolicy for every environment",
+        "expires": ""
+      }
+    },
+    {
+      "id": "6e1f7b8c45af",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_7",
+      "severity": "high",
+      "location": "Dockerfile:7",
+      "message": "Ensure the base image uses a non latest version tag (/runner/work/08c9ebc895de5ad3/hostexecutor/app/Dockerfile.FROM)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (app)",
+        "reason": "false positive: FROM ${BUILD} and ${BASE} are ARGs pinned by digest, which checkov cannot resolve",
+        "expires": "2027-05-19"
+      }
+    },
+    {
+      "id": "a50e12c4d749",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_DOCKER_2",
+      "severity": "high",
+      "location": "Dockerfile:1",
+      "message": "Ensure that HEALTHCHECK instructions have been added to container images (/runner/work/08c9ebc895de5ad3/hostexecutor/app/Dockerfile.)",
+      "outcome": "suppressed",
+      "suppressed": {
+        "by": "ignore (platform)",
+        "reason": "Kubernetes probes replace a Dockerfile HEALTHCHECK; the app contract requires a readiness probe",
         "expires": ""
       }
     },
