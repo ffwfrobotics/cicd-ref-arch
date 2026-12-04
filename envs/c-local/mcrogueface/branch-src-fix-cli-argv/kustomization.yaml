@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mcrogueface-src-fix-cli-argv
+labels:
+- pairs:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-fix-cli-argv
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/mcrogueface
+  digest: sha256:4bcdcd4956e85adebf73db26b62bd413d7aebb6222bcf5bbca224e450320ff53
