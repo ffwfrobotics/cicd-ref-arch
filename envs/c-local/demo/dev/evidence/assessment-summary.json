@@ -5,10 +5,10 @@
  "env": "dev",
  "commit": "7692958684566252f39a302d82b0bb62f294d985",
  "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
- "generated": "2026-12-03T05:21:07Z",
+ "generated": "2026-12-04T05:21:17Z",
  "counts": {
-  "satisfied": 38,
-  "not-satisfied": 2
+  "satisfied": 34,
+  "not-satisfied": 6
  },
  "coverage": {
   "automated": 31,
@@ -199,7 +199,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-02T06:27:14Z (23 h old)"
+     "found": "grype database built 2026-12-03T06:27:31Z (23 h old)"
     }
    ]
   },
@@ -215,7 +215,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-02T06:27:14Z (23 h old)"
+     "found": "grype database built 2026-12-03T06:27:31Z (23 h old)"
     }
    ]
   },
@@ -257,7 +257,7 @@
     {
      "selector": "gate",
      "holds": true,
-     "found": "gate pass in dev (report)"
+     "found": "gate warn in dev (report)"
     }
    ]
   },
@@ -315,7 +315,7 @@
     {
      "selector": "gate",
      "holds": true,
-     "found": "gate pass in dev (report)"
+     "found": "gate warn in dev (report)"
     }
    ]
   },
@@ -325,13 +325,13 @@
    "objective": "legitimate vulnerabilities are remediated [ra-05_odp.03] in accordance with an organizational assessment of risk;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "A vulnerability with a fix blocks prod until it is fixed or recorded as not affecting the app.",
    "evidence": [
     {
      "selector": "findings:category=vuln",
-     "holds": true,
-     "found": "no vuln findings at or above the prod threshold"
+     "holds": false,
+     "found": "18 vuln findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     },
     {
      "selector": "findings:category=external",
@@ -368,7 +368,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-02T06:27:14Z (23 h old)"
+     "found": "grype database built 2026-12-03T06:27:31Z (23 h old)"
     }
    ]
   },
@@ -405,7 +405,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: pass (37/37 checks passed)"
+     "found": "security ran: warn (86/104 checks passed)"
     }
    ]
   },
@@ -446,7 +446,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: pass (37/37 checks passed)"
+     "found": "security ran: warn (86/104 checks passed)"
     }
    ]
   },
@@ -467,7 +467,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: pass (37/37 checks passed)"
+     "found": "security ran: warn (86/104 checks passed)"
     }
    ]
   },
@@ -488,7 +488,7 @@
     {
      "selector": "gate",
      "holds": true,
-     "found": "gate pass in dev (report)"
+     "found": "gate warn in dev (report)"
     }
    ]
   },
@@ -504,7 +504,7 @@
     {
      "selector": "gate",
      "holds": true,
-     "found": "gate pass in dev (report)"
+     "found": "gate warn in dev (report)"
     }
    ]
   },
@@ -514,13 +514,13 @@
    "objective": "the developer of the system, system component, or system service is required at all post-design stages of the system development life cycle to correct flaws identified during testing and evaluation.",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "Findings at or above the threshold block prod until corrected.",
    "evidence": [
     {
      "selector": "findings:category=all",
-     "holds": true,
-     "found": "no findings at or above the prod threshold"
+     "holds": false,
+     "found": "18 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     }
    ]
   },
@@ -562,12 +562,12 @@
     {
      "selector": "gate",
      "holds": true,
-     "found": "gate pass in dev (report)"
+     "found": "gate warn in dev (report)"
     },
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: pass (37/37 checks passed)"
+     "found": "security ran: warn (86/104 checks passed)"
     }
    ]
   },
@@ -577,13 +577,13 @@
    "objective": "system flaws are corrected;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "Flaws that block prod are corrected before promotion.",
    "evidence": [
     {
      "selector": "findings:category=all",
-     "holds": true,
-     "found": "no findings at or above the prod threshold"
+     "holds": false,
+     "found": "18 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     }
    ]
   },
@@ -645,13 +645,13 @@
    "objective": "security-relevant software updates are installed within [si-02_odp] of the release of the updates;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "Security updates with a fix block prod until installed (rebuilt and promoted).",
    "evidence": [
     {
      "selector": "findings:category=vuln",
-     "holds": true,
-     "found": "no vuln findings at or above the prod threshold"
+     "holds": false,
+     "found": "18 vuln findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     }
    ]
   },
@@ -707,17 +707,17 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/7e7e520fd503e194/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/24cda27c0a6eaff6/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/7e7e520fd503e194/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/24cda27c0a6eaff6/hostexecutor/oscal/instance.yaml"
   },
   {
    "layer": "sysadmin",
    "component": "demo-owner",
-   "path": "/runner/work/7e7e520fd503e194/hostexecutor/.compliance/apps/demo/component.yaml"
+   "path": "/runner/work/24cda27c0a6eaff6/hostexecutor/.compliance/apps/demo/component.yaml"
   }
  ]
 }

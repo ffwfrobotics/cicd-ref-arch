@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:a68264acdcaa6d095a76394c1837729ca44c4dc58ad01a860f6f6a8ab2edb3ac",
   "commit": "440816a78f8d22150fb77a6a762a0ac8844f464f",
-  "generated": "2026-12-03T05:19:59Z",
+  "generated": "2026-12-04T05:20:03Z",
   "scans": {
     "source": {
       "generated": "2026-12-03T01:59:04Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-03T05:19:59Z",
-      "commit": "2961bc19a883b7a801c626b68501cf857b1836f5",
+      "generated": "2026-12-04T05:20:03Z",
+      "commit": "f011c732b53d21f11c449c9d06ce81f82af21b6b",
       "image": "localhost:5000/citopia@sha256:a68264acdcaa6d095a76394c1837729ca44c4dc58ad01a860f6f6a8ab2edb3ac",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-02T06:27:14Z"
+        "grype-db": "2026-12-03T06:27:31Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "efd7cfffde9ce35255286732c998c62efcbfc831b3adaf61807e8bf6bcffb2af"
+          "sha256": "0574e6b2fc19bbe0203a2d5dac6fafc144d917e7757dce42d332a9d6e5d38405"
         }
       }
     }
@@ -54,8 +54,8 @@
     "counts": {
       "suppressed": 7,
       "fail": 2,
-      "below-threshold": 334,
-      "no-fix-available": 91
+      "below-threshold": 332,
+      "no-fix-available": 83
     },
     "notes": []
   },
