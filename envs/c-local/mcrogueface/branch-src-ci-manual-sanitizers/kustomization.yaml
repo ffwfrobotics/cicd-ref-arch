@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mcrogueface-src-ci-manual-sanitizers
+labels:
+- pairs:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-ci-manual-sanitizers
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/mcrogueface
+  digest: sha256:68657b2c025d88c6a76963d04a0754a3f88a046713747fca8f536b172ccb1a94

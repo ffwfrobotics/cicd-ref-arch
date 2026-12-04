@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: mcrogueface
+env: branch
+dir: branch-src-ci-manual-sanitizers
+namespace: mcrogueface-src-ci-manual-sanitizers
+branch: src/ci-manual-sanitizers
+hosts:
+- mcrogueface-src-ci-manual-sanitizers.c-local.k.ffwf.net
+image: localhost:5000/mcrogueface@sha256:68657b2c025d88c6a76963d04a0754a3f88a046713747fca8f536b172ccb1a94
+repo: ffwf-iac/mcrogueface
+commit: b6eb3b23919c8a02ae045e8a193a5cabd0d5b7ef
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/5027
+renderedAt: '2026-12-04T13:20:17Z'
