@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: hello-build-source-commit
-  labels:
-    cicd.ffwf.net/app: hello
-    cicd.ffwf.net/env: branch-build-source-commit
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/warn: restricted
