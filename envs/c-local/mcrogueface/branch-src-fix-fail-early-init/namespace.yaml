@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mcrogueface-src-fix-fail-early-init
+  labels:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-fix-fail-early-init
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
