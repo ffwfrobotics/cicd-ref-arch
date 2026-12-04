@@ -3,10 +3,10 @@
   "app": "mcrogueface",
   "image": "localhost:5000/mcrogueface@sha256:96ca55435cc00492b5448f319c72587aa9cbbea2e2dfb67b123210b80a346aa6",
   "commit": "1e38606c6799d4ce20cb75a082dad8d3fd39ace2",
-  "generated": "2026-12-04T07:17:51Z",
+  "generated": "2026-12-04T07:18:12Z",
   "scans": {
     "source": {
-      "generated": "2026-12-04T07:15:20Z",
+      "generated": "2026-12-04T07:15:30Z",
       "commit": "1e38606c6799d4ce20cb75a082dad8d3fd39ace2",
       "image": null,
       "tools": {
@@ -21,16 +21,16 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "610d3e02342c3ad8c4d47a01f9078e92be00029181fe23606647b29ddadbe9f5"
+          "sha256": "38bfca8971629b483cddf34152753bb06caaee649433023dcbac27142d375882"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "21b81dc733fc98e5d0f29a519f0a81049964c56fd2825f6080e9bd8d5675c490"
+          "sha256": "aefd41ebe61d9ab5de8327d1e5470e385d4bacad6f883a629bb2c593cb13cea7"
         }
       }
     },
     "image": {
-      "generated": "2026-12-04T07:17:51Z",
+      "generated": "2026-12-04T07:18:12Z",
       "commit": "1e38606c6799d4ce20cb75a082dad8d3fd39ace2",
       "image": "localhost:5000/mcrogueface@sha256:96ca55435cc00492b5448f319c72587aa9cbbea2e2dfb67b123210b80a346aa6",
       "tools": {
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "8961e7d08a2c2d1ee7fdd6d746c26373a7a9f6c81c5fba62fab16292cf80d848"
+          "sha256": "2f1b2d2024bb943005bc1521a5e8e6601625e537d59a65cdae2b7465b07d48a5"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "d8cc9bc99f678f588f29842c89cc435c2caae62e28a84f774fee722ec110c217"
+          "sha256": "7f6af58ca64489887a5b02b2d874a18e10048c051e4c1ca7e88148b177250f45"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "3f7f85794951050e390098750ceba2598811dd603c068a1e5066ab84702d04a0"
+          "sha256": "c63c439f55b7754e6ba1ab71f719d87b179770396ae2a0b586555ccd30b4656d"
         }
       }
     }
