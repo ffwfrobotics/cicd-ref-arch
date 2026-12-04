@@ -1,0 +1,91 @@
+{
+  "schema": "security-findings/v1",
+  "scope": "source",
+  "generated": "2026-12-04T04:22:57Z",
+  "commit": "3917df1f873b656ed4a6293d0bab6d59b4e348f4",
+  "image": null,
+  "tools": {
+    "gitleaks": "8.30.1",
+    "opengrep": "1.33.1",
+    "checkov": "3.4.6"
+  },
+  "evidence": {
+    "gitleaks": {
+      "file": "gitleaks.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "opengrep": {
+      "file": "opengrep.sarif",
+      "sha256": "cdf7e2b9b78a4761063f7e50f4da35ffc153650fd2053db860ec2978f9073e6d"
+    },
+    "checkov": {
+      "file": "checkov.json",
+      "sha256": "bd50f49061acd3c62cd85609972d7ab91aaba1c1fb2c42f73b8b17bad2f5145f"
+    }
+  },
+  "findings": [
+    {
+      "id": "b9b77e041ed9",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_21",
+      "severity": "high",
+      "location": "build/app.yaml:1",
+      "message": "The default namespace should not be used (Service.default.mcrogueface)"
+    },
+    {
+      "id": "52a7b84f5cda",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_11",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "CPU limits should be set (Deployment.default.mcrogueface)"
+    },
+    {
+      "id": "9a99e240c143",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_43",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "Image should use digest (Deployment.default.mcrogueface)"
+    },
+    {
+      "id": "7e8ec5347796",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_40",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "Containers should run as a high UID to avoid host conflict (Deployment.default.mcrogueface)"
+    },
+    {
+      "id": "cbf3f491bc56",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_14",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "Image Tag should be fixed - not latest or blank (Deployment.default.mcrogueface)"
+    },
+    {
+      "id": "5a34b7c50fd9",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV_K8S_21",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "The default namespace should not be used (Deployment.default.mcrogueface)"
+    },
+    {
+      "id": "e6cbf5b0a8ee",
+      "category": "config",
+      "tool": "checkov",
+      "rule": "CKV2_K8S_6",
+      "severity": "high",
+      "location": "build/app.yaml:13",
+      "message": "Minimize the admission of pods which lack an associated NetworkPolicy (Pod.default.mcrogueface.app-mcrogueface)"
+    }
+  ]
+}
