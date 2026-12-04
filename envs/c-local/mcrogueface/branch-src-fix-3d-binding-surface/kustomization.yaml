@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mcrogueface-src-fix-3d-binding-surface
+labels:
+- pairs:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-fix-3d-binding-surface
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/mcrogueface
+  digest: sha256:a6589998c9155c2a4605afb68abc2591b41ee89e7ec9d8c48281f20c3addd953
