@@ -252,6 +252,29 @@ class Routing(unittest.TestCase):
         cicd.manage(self.root, A)
         self.assertFalse((self.root / "envs/c-local/hello/branch-feat-a").exists())
 
+    def test_unenroll_takes_everything(self):
+        for d in ("dev", "prod", "branch-feat-a"):
+            self.env("hello", d)
+        self.env("other", "dev")
+        (self.root / "envs/c-nested/hello/dev").mkdir(parents=True)
+        (self.root / "envs/c-nested/hello/dev/kustomization.yaml").write_text("{}")
+        for pid, app in (("hello-prod-20261201T000000Z", "hello"), ("other-prod-20261201T000000Z", "other")):
+            (self.root / f"promotions/pending/{pid}").mkdir(parents=True)
+            (self.root / f"promotions/pending/{pid}/promotion.yaml").write_text(f"app: {app}\n")
+        done = cicd.unenroll(self.root, "hello")
+        self.assertEqual(len(done), 4)
+        self.assertFalse((self.root / "tenants/hello.yaml").exists())
+        self.assertFalse((self.root / "envs/c-local/hello").exists())
+        self.assertFalse((self.root / "envs/c-nested/hello").exists())
+        self.assertFalse((self.root / "promotions/pending/hello-prod-20261201T000000Z").exists())
+        self.assertTrue((self.root / "promotions/pending/other-prod-20261201T000000Z").exists())
+        self.assertTrue((self.root / "tenants/other.yaml").exists())
+        index = yaml.safe_load((self.root / "envs/c-local/kustomization.yaml").read_text())
+        self.assertEqual(index["resources"], ["other/dev"])
+        self.assertEqual(cicd.unenroll(self.root, "hello"), [])      # idempotent
+        with self.assertRaises(SystemExit):
+            cicd.unenroll(self.root, "../tenants")
+
 
 class Tenants(unittest.TestCase):
     def setUp(self):

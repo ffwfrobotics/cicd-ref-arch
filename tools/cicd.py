@@ -1436,11 +1436,11 @@ def approved(t: dict) -> bool:
     return (t.get("spec") or {}).get("status", "approved") == "approved"
 
 
-DEFAULT_BRANCH_LIMIT = 16
+DEFAULT_BRANCH_LIMIT = 256
 
 
 def branch_limit(root: Path, tenant: str) -> int:
-    """Branch environments a tenant may have in CI/CD at once (tenants/_limits.yaml, default 16)."""
+    """Branch environments a tenant may have in CI/CD at once (tenants/_limits.yaml, default 256)."""
     p = root / "tenants" / "_limits.yaml"
     limits = (load_yaml(p) or {}) if p.exists() else {}
     return int((limits.get(tenant) or {}).get("branchLimit", limits.get("default", DEFAULT_BRANCH_LIMIT)))
@@ -1515,6 +1515,32 @@ def manage(root: Path, args) -> str:
     return f"{args.action} {name} {args.branch} by {args.by}"
 
 
+def unenroll(root: Path, name: str) -> list[str]:
+    """Take an app out of CI/CD: its tenant record, every environment it has on every cluster (dev, prod,
+    branches, pauses) and its approved promotions still waiting. Flux then removes what ran. Evidence
+    published to the forge, done promotions and the app's repos are kept. Idempotent: run it again to
+    clear an environment that a run already in flight wrote back. Returns what it removed."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", name):     # never _limits, _writable or a path
+        sys.exit(f"bad app name {name!r}")
+    done = []
+    t = root / "tenants" / f"{name}.yaml"
+    if t.exists():
+        t.unlink()
+        done.append(f"tenants/{name}.yaml")
+    for base in sorted((root / "envs").glob("*/")):
+        d = base / name
+        if d.is_dir():
+            envs = sorted(x.name for x in d.iterdir() if x.is_dir())
+            shutil.rmtree(d)
+            build_index(root, base.name)
+            done.append(f"envs/{base.name}/{name}/" + (f" ({', '.join(envs)})" if envs else ""))
+    for pr in sorted((root / "promotions" / "pending").glob("*/promotion.yaml")):
+        if (load_yaml(pr) or {}).get("app") == name:
+            shutil.rmtree(pr.parent)
+            done.append(f"promotions/pending/{pr.parent.name}")
+    return done
+
+
 def check_tenant(root: Path, app: dict, repo: str, cluster: str):
     """An app deploys only if an admin enrolled it (tenants/<app>.yaml) from this repo, on this cluster.
     This stops one repo from claiming another app's name; it is not a sandbox."""
@@ -1559,6 +1585,9 @@ def main():
     mg.add_argument("--branch", required=True)
     mg.add_argument("--cluster", required=True)
     mg.add_argument("--by", required=True, help="who asked (the user who dispatched it)")
+
+    ue = sub.add_parser("unenroll", help="take an app out of CI/CD: tenant record, all environments, waiting promotions")
+    ue.add_argument("app")
 
     r = sub.add_parser("render")
     r.add_argument("app")
@@ -1705,6 +1734,9 @@ def main():
             write(out / "app-prod.yaml", prod_text)
         build_index(root, args.cluster)
         print(out)
+    elif args.cmd == "unenroll":
+        done = unenroll(root, args.app)
+        print("\n".join(f"removed {x}" for x in done) if done else f"{args.app}: nothing to remove (not enrolled)")
     elif args.cmd == "index":
         print(build_index(root, args.cluster))
     elif args.cmd == "request-promotion":

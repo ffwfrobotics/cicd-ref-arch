@@ -26,6 +26,8 @@ WRITES = {
                                             "cicd/stack status only when writable"),
     ".forgejo/workflows/assess.yaml": (1, "the platform repo"),
     ".forgejo/workflows/enroll.yaml": (2, "the tenant record and first run, on the platform repo"),
+    ".forgejo/workflows/unenroll.yaml": (5, "the unenroll commit, and closing promote/* PRs and their branches, on "
+                                            "the platform repo; the webhook and archive on the IaC repo only where writable()"),
     ".forgejo/workflows/environments.yaml": (1, "the platform repo"),
     "actions/deploy-env/action.yaml": (1, "the platform repo"),
     "actions/manage-env/action.yaml": (1, "the platform repo"),

@@ -112,11 +112,22 @@ The dashboard checks that you have write on the app repo, then dispatches the pl
 | `remove-env` (branch) | Removes the environment now. The next push brings it back. |
 | `request-promotion` | Opens the promotion PR, with you as the requester. Someone else approves it. |
 
-**Tenant limit.** At most **16 branch environments per tenant** are in CI/CD at once (`tenants/_limits.yaml`).
+**Tenant limit.** At most **256 branch environments per tenant** are in CI/CD at once (`tenants/_limits.yaml`).
 - A push to a branch with no environment, while the tenant is at its limit, is routed out: no tests, no build, no deploy. The run says why, and the branch waits for a free slot.
 - The dev branch, and branches that already have an environment, always go through.
 - Branches themselves are unlimited.
 - The limit is checked when a push is routed, so pushes that arrive together can briefly exceed it.
+
+## Unenrolling
+
+A platform admin (write on this repo) takes an app out of CI/CD from its dashboard page: **Unenroll**, confirmed by typing the app's name. The dashboard dispatches `.forgejo/workflows/unenroll.yaml` with their login, and the bot:
+- removes `tenants/<app>.yaml`, `envs/<every cluster>/<app>/` (dev, prod, every branch environment and its pauses) and the app's approved promotions still waiting (`tools/cicd.py unenroll`), in one commit naming who asked and why. Flux then removes the namespaces;
+- closes the app's open promotion PRs;
+- on an IaC repo CI/CD owns (`tenants/_writable.yaml`, e.g. `ffwf-iac/<app>` of a wrapped app): removes the dashboard's webhook and, if asked, archives the repo.
+
+Kept: evidence published to the forge, done promotions, the developers' repos (untouched; their pushes are ignored once the record is gone) and git history. To re-enroll, revert the unenroll commit, or enroll again. A wrapped app enrolled again needs its old IaC repo deleted first: wrapping only fills an empty repo.
+
+A run already in flight for the app can write its environment back after the unenroll. Run unenroll again to clear it: it is idempotent.
 
 ## Secrets at push
 

@@ -1,0 +1,80 @@
+# Unenroll an app (docs/enroll.md, Unenrolling), for whoever the dashboard says asked: it checked they
+# are a platform admin (write on this repo). The bot does the work:
+# - tools/cicd.py unenroll: tenants/<app>.yaml, envs/<every cluster>/<app>/ (dev, prod, every branch,
+#   pauses) and the app's approved promotions still waiting; Flux then removes what ran;
+# - closes the app's open promotion PRs;
+# - on the IaC repo, if CI/CD owns it (tenants/_writable.yaml): removes the dashboard's webhook and, if
+#   asked, archives the repo. A developer's repos are never changed: pushes to them are ignored once
+#   the record is gone.
+# Kept: evidence published to the forge, done promotions, and git history (re-enroll by reverting the commit).
+name: unenroll
+on:
+  workflow_dispatch:
+    inputs:
+      app: {description: "the enrolled app (tenants/<app>.yaml)", required: true}
+      actor: {description: "who asked (recorded in the commit)", required: true}
+      reason: {description: "why", default: ""}
+      archive: {description: "archive the IaC repo too, if CI/CD owns it: true | false", default: "false"}
+
+concurrency: {group: "unenroll-${{ inputs.app }}"}
+
+jobs:
+  unenroll:
+    runs-on: cicd
+    steps:
+    - uses: actions/checkout@v4
+      with: {fetch-depth: 0, persist-credentials: false}
+    - uses: ./actions/setup
+    - env:
+        FORGEJO_TOKEN: ${{ secrets.CICD_BOT_TOKEN }}
+        BOT: ${{ vars.CICD_BOT_USER }}
+        APP: ${{ inputs.app }}
+        ACTOR: ${{ inputs.actor }}
+        REASON: ${{ inputs.reason }}
+        ARCHIVE: ${{ inputs.archive }}
+        SERVER: ${{ github.server_url }}
+        STATE_REPO: ${{ github.repository }}
+      run: |
+        set -eu
+        [[ "$APP" =~ ^[a-z0-9][a-z0-9-]{0,62}$ ]] || { echo "::error::bad app name"; exit 1; }
+        case "$ARCHIVE" in true|false) ;; *) echo "::error::archive is true or false"; exit 1 ;; esac
+        [ -f "tenants/$APP.yaml" ] || { echo "::error::$APP is not enrolled (no tenants/$APP.yaml)"; exit 1; }
+        iac=$(python3 tools/cicd.py --root . tenant "$APP" --github-output | sed -n 's/^repo=//p')
+        owned=$(python3 -c 'import sys; sys.path.insert(0, "tools"); import cicd, pathlib; print(str(cicd.writable(pathlib.Path("."), sys.argv[1])).lower())' "$iac")
+        auth="AUTHORIZATION: basic $(printf '%s:%s' "$BOT" "$FORGEJO_TOKEN" | base64 -w0)"
+        api() { curl -fsS -H "Authorization: token $FORGEJO_TOKEN" -H 'Content-Type: application/json' "$@"; }
+        git config user.name cicd-bot; git config user.email cicd-bot@noreply.invalid
+
+        # 1. the record and every environment, committed with who asked; retried on a moving master
+        for attempt in 1 2 3 4 5; do
+          python3 tools/cicd.py --root . unenroll "$APP" | tee "$RUNNER_TEMP/unenroll.txt"
+          git add -A -- tenants envs promotions
+          git diff --cached --quiet && { echo "nothing left to remove"; break; }
+          git commit -q -m "unenroll $APP" -m "$(cat "$RUNNER_TEMP/unenroll.txt")" -m "Reason: ${REASON:-none given}" \
+            -m "Requested-by: $ACTOR" -m "Authorized-by: cicd-dashboard"
+          git -c http.extraHeader="$auth" push -q origin HEAD:master && break
+          [ "$attempt" = 5 ] && exit 1
+          git reset -q --hard HEAD~1; git -c http.extraHeader="$auth" pull -q --rebase origin master; sleep $((attempt * 3))
+        done
+
+        # 2. its open promotion PRs (head promote/<app>-<env>-<time>): closed, their branches deleted
+        api "$SERVER/api/v1/repos/$STATE_REPO/pulls?state=open&limit=50" \
+          | jq -r --arg a "$APP" '.[] | select(.head.ref | test("^promote/" + $a + "-[a-z0-9]+-[0-9]{8}T[0-9]{6}Z$")) | "\(.number) \(.head.ref)"' \
+          | while read -r n ref; do
+              api -X PATCH -d '{"state": "closed"}' "$SERVER/api/v1/repos/$STATE_REPO/pulls/$n" >/dev/null && echo "closed promotion PR #$n"
+              api -X DELETE "$SERVER/api/v1/repos/$STATE_REPO/branches/${ref//\//%2F}" >/dev/null || true
+            done
+
+        # 3. the IaC repo: only one CI/CD owns, never the platform repo itself
+        if [ "$iac" = "$STATE_REPO" ]; then
+          echo "$APP lives in the platform repo: no repo of its own to change"
+        elif [ "$owned" != true ]; then
+          echo "$iac is a developer's repo: left as it is (its webhook is the owner's; the dashboard ignores it now)"
+        else
+          api "$SERVER/api/v1/repos/$iac/hooks" | jq -r '.[] | select(.config.url | test("/hooks/forge$")) | .id' \
+            | while read -r id; do api -X DELETE "$SERVER/api/v1/repos/$iac/hooks/$id" >/dev/null && echo "removed webhook $id on $iac"; done
+          if [ "$ARCHIVE" = true ]; then
+            api -X PATCH -d '{"archived": true}' "$SERVER/api/v1/repos/$iac" >/dev/null && echo "archived $iac"
+          fi
+        fi
+        echo "::notice::unenrolled $APP for $ACTOR: Flux removes its environments at its next sync"
