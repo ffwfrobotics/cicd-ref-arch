@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-04T05:19:52Z",
+  "generated": "2026-12-05T05:19:49Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-04T05:19:52Z",
-      "commit": "f011c732b53d21f11c449c9d06ce81f82af21b6b",
+      "generated": "2026-12-05T05:19:49Z",
+      "commit": "bf2ebe26bfee400878955af989c3ab2e4d587567",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-03T06:27:31Z"
+        "grype-db": "2026-12-04T06:21:49Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "3387958313b167decc974af3208d8f34a71cc0e39b9bdbaddd4ab659eb1daabe"
+          "sha256": "68e4fc1016a2e2586959c14036c4afd58c9d902252e89af35af5b72ef85c9128"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 112,
       "suppressed": 7,
-      "below-threshold": 498,
+      "below-threshold": 496,
       "no-fix-available": 105
     },
     "notes": []
@@ -741,22 +741,6 @@
       "outcome": "fail"
     },
     {
-      "id": "fc6bc25084e8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-7mwm-ghpf-9vrm",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "33c51ab6e6a8",
       "category": "vuln",
       "tool": "grype",
@@ -780,6 +764,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fc6bc25084e8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-7mwm-ghpf-9vrm",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -869,22 +869,6 @@
       "outcome": "fail"
     },
     {
-      "id": "13021a53106d",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-f2g6-542v-9j58",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "a20d938010de",
       "category": "vuln",
       "tool": "grype",
@@ -901,13 +885,13 @@
       "outcome": "fail"
     },
     {
-      "id": "7f2aead3a3d3",
+      "id": "13021a53106d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-96640",
+      "rule": "GHSA-f2g6-542v-9j58",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, PdfParser.linearize_page_tree() in src/PIL/PdfParser.py treats a PDF /Pages graph as a tree without tracking duplicate indirect references. When Image.save(..., format=\"PDF\", append=True) processes an attacker-contr",
+      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -917,13 +901,13 @@
       "outcome": "fail"
     },
     {
-      "id": "256d3f58ff82",
+      "id": "7f2aead3a3d3",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112402",
+      "rule": "CVE-2026-96640",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, PdfParser.linearize_page_tree() in src/PIL/PdfParser.py treats a PDF /Pages graph as a tree without tracking duplicate indirect references. When Image.save(..., format=\"PDF\", append=True) processes an attacker-contr",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -956,6 +940,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "256d3f58ff82",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112402",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1013,13 +1013,13 @@
       "outcome": "fail"
     },
     {
-      "id": "77110495fb99",
+      "id": "0c3f01243eaf",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112406",
+      "rule": "CVE-2026-112399",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1029,13 +1029,13 @@
       "outcome": "fail"
     },
     {
-      "id": "0c3f01243eaf",
+      "id": "77110495fb99",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112399",
+      "rule": "CVE-2026-112406",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1701,38 +1701,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3f75374ae884",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-59200",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "636cf6c49be3",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-jjj6-mw9f-p565",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "4433c2f9af0c",
       "category": "vuln",
       "tool": "grype",
@@ -1756,6 +1724,38 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3f75374ae884",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-59200",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "636cf6c49be3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-jjj6-mw9f-p565",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",

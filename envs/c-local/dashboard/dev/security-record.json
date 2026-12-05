@@ -2,8 +2,8 @@
   "schema": "security-findings/v1",
   "app": "dashboard",
   "image": "localhost:5000/dashboard@sha256:09c94ac711e9ec8ef50367f0ffa975fa490ac35c4c8ee24322be88e1063add44",
-  "commit": "5eab8328a57c1218de2cfcd1eeb35075376dae74",
-  "generated": "2026-12-05T02:20:59Z",
+  "commit": "eac0cbaaeacaa6e876bcd2f96abc77d709175607",
+  "generated": "2026-12-05T05:20:54Z",
   "scans": {
     "source": {
       "generated": "2026-12-05T02:17:13Z",
@@ -30,26 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-05T02:20:59Z",
-      "commit": "5eab8328a57c1218de2cfcd1eeb35075376dae74",
+      "generated": "2026-12-05T05:20:53Z",
+      "commit": "bf2ebe26bfee400878955af989c3ab2e4d587567",
       "image": "localhost:5000/dashboard@sha256:09c94ac711e9ec8ef50367f0ffa975fa490ac35c4c8ee24322be88e1063add44",
       "tools": {
-        "syft": "16.1.13",
+        "syft": "(SBOM kept from the build)",
         "grype": "6",
         "grype-db": "2026-12-04T06:21:49Z"
       },
       "evidence": {
-        "sbom-cyclonedx": {
-          "file": "sbom.cdx.json",
-          "sha256": "3c398694edc76de89445edef77e3aba1fe068bcd50a90a71f231df813187c58a"
-        },
-        "sbom-spdx": {
-          "file": "sbom.spdx.json",
-          "sha256": "b42630dbd903ae82dad6f55f6254bcf3ca920e3de61622bc13028f514897e06d"
-        },
         "grype": {
           "file": "grype.json",
-          "sha256": "141065d53287d13f010c15093c9cff4b1bcd834c8c0e89a9373cff98d8f92106"
+          "sha256": "ab2190748dc8cc065369ff01544da1f46706a5e5d6da1092e2cd32edb5948763"
         }
       }
     }
@@ -65,6 +57,7 @@
     },
     "notes": []
   },
+  "external": [],
   "findings": [
     {
       "id": "6e1f7b8c45af",
