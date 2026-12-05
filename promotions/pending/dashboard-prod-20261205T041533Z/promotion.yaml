@@ -1,0 +1,12 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Promotion
+id: dashboard-prod-20261205T041533Z
+app: dashboard
+cluster: c-local
+from: dev
+to: prod
+image: localhost:5000/dashboard@sha256:09c94ac711e9ec8ef50367f0ffa975fa490ac35c4c8ee24322be88e1063add44
+commit: eac0cbaaeacaa6e876bcd2f96abc77d709175607
+notBefore: '2026-12-05T04:15:33Z'
+requestedBy: vice
+reason: ''
