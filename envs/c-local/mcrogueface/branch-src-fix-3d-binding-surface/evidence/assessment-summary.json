@@ -3,9 +3,9 @@
  "kind": "self-assessment",
  "app": "mcrogueface",
  "env": "branch",
- "commit": "85dd6dc8adbab457f1a86defe9dacafd61d4b714",
- "image": "localhost:5000/mcrogueface@sha256:e6da20b1dc1d531302ae77b78253604e6887acd223567f84ff93b933ee69fd4d",
- "generated": "2026-12-06T05:24:45Z",
+ "commit": "1c2159c823ca1352b29c35da4a49eed7d8a37465",
+ "image": "localhost:5000/mcrogueface@sha256:c7207f182693785f02889fc0e578c010fcf513e50da46c722cea020d93dc5046",
+ "generated": "2026-12-06T18:27:57Z",
  "counts": {
   "satisfied": 30,
   "not-satisfied": 10
@@ -45,7 +45,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 85dd6dc8adba, image pinned by digest"
+     "found": "commit 1c2159c823ca, image pinned by digest"
     }
    ]
   },
@@ -81,7 +81,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 85dd6dc8adba, image pinned by digest"
+     "found": "commit 1c2159c823ca, image pinned by digest"
     },
     {
      "selector": "manifests",
@@ -187,7 +187,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-06T06:20:04Z (12 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-06T06:20:04Z (12 h old)"
     }
    ]
   },
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-06T06:20:04Z (12 h old)"
     }
    ]
   },
@@ -659,7 +659,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 85dd6dc8adba, image pinned by digest"
+     "found": "commit 1c2159c823ca, image pinned by digest"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/59c94cf388c273e3/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/ca94a0bcfcba7611/hostexecutor/.cicd/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/59c94cf388c273e3/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/ca94a0bcfcba7611/hostexecutor/.cicd/oscal/instance.yaml"
   }
  ]
 }
