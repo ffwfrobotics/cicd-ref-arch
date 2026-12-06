@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mcrogueface-src-merge-0-5-0-wave1
+  labels:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-merge-0-5-0-wave1
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
