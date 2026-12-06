@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-05T05:22:38Z",
+  "generated": "2026-12-06T05:23:36Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-05T05:22:38Z",
-      "commit": "bf2ebe26bfee400878955af989c3ab2e4d587567",
+      "generated": "2026-12-06T05:23:36Z",
+      "commit": "122cd5bd25777a82b3a1e144380ee52d17c03231",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-04T06:21:49Z"
+        "grype-db": "2026-12-05T06:20:24Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "79c0481845045aff66b0e1519a58d2a4a0d769f71bd71217a5d1ffd49e136b83"
+          "sha256": "c15a373bf0de9ae983fa3cc7cdbd8ca9ee29485bff1914d503a2b0ee649770b3"
         }
       }
     }
@@ -53,9 +53,9 @@
     "blocking": 0,
     "counts": {
       "suppressed": 6,
-      "fail": 6,
+      "fail": 33,
       "below-threshold": 172,
-      "no-fix-available": 82
+      "no-fix-available": 55
     },
     "notes": []
   },
@@ -162,6 +162,54 @@
       "outcome": "fail"
     },
     {
+      "id": "8fdf977d63b1",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-124709",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned.  Impact summary",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2aa7a6bd0d84",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-124709",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned.  Impact summary: A",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "90bccdacb5b3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-124709",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's state for the lifetime of the connection if the peer resets the stream before the rejection is signalled, even though the peer's stream credit is returned.  I",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "08c38d34a38c",
       "category": "vuln",
       "tool": "grype",
@@ -174,6 +222,246 @@
       "fix_state": "fixed",
       "fixed_in": [
         "1:1.3.dfsg+really1.3.1-1+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e2816c7324ab",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107494",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.  Impact summary: A malicious remote QUIC peer ca",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "53d7eae58f74",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107494",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.  Impact summary: A malicious remote QUIC peer can t",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ad14bae2dcaa",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107494",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.  Impact summary: A malicious remote",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "b43b8f662b83",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95692",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce length via EVP_CipherInit_ex() may trigger a heap out-of-bounds read. Supplying a longer IV is silently truncated instead of rejected.  Impact summary: An application passing a caller-supplied ",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "7f51975b3bbc",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95692",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce length via EVP_CipherInit_ex() may trigger a heap out-of-bounds read. Supplying a longer IV is silently truncated instead of rejected.  Impact summary: An application passing a caller-supplied IV ",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "b3c7e8191adf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95692",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Setting an AES-GCM-SIV IV shorter than the expected nonce length via EVP_CipherInit_ex() may trigger a heap out-of-bounds read. Supplying a longer IV is silently truncated instead of rejected.  Impact summary: An application passing a cal",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ac208099bd76",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107496",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: Encrypting a CMS message to an EC certificate whose group order is 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.  Impact summary: An attacker able to supply the recipient certificate to an application performing CMS encryption ca",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e82b39237eb6",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107496",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Encrypting a CMS message to an EC certificate whose group order is 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.  Impact summary: An attacker able to supply the recipient certificate to an application performing CMS encryption can c",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "7e01c6c053d2",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107496",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Encrypting a CMS message to an EC certificate whose group order is 1 may cause CMS_encrypt() or CMS_encrypt_ex() to loop indefinitely.  Impact summary: An attacker able to supply the recipient certificate to an application performing CMS ",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2269d86dd914",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to a",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "efffd7977dab",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an a",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "d4a6a687816c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c57813f27631",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fd21c5709575",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "bfa2c691574f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
       ],
       "outcome": "fail"
     },
@@ -210,6 +498,102 @@
       "outcome": "fail"
     },
     {
+      "id": "7cc79657a5ba",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95691",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record layer retains a direct pointer into that storage causing use after free.  Impact summary: A malicious QUIC server can cause a heap-use-after-free read in the OpenSSL QUI",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3054b5687d53",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95691",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record layer retains a direct pointer into that storage causing use after free.  Impact summary: A malicious QUIC server can cause a heap-use-after-free read in the OpenSSL QUIC c",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "30e0aeae6e3d",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-95691",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record layer retains a direct pointer into that storage causing use after free.  Impact summary: A malicious QUIC server can cause a heap-use-after-free read in th",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "853dbf10cf6e",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-88823",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is ",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "8983d9c6ab22",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-88823",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one of which is emp",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "9b73d5771682",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-88823",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: The AES-GCM-SIV implementation treats a zero-length Additional Authenticated Data (AAD) update as a reset of all the AAD supplied so far, instead of leaving the AAD unchanged. An application that supplies its AAD in several fragments, one",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "e64a20e9cbca",
       "category": "vuln",
       "tool": "grype",
@@ -238,6 +622,54 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "57f608984b92",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107493",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: When an application passes a stack to PEM_X509_INFO_read_bio_ex() to add entries to, and reading fails, OpenSSL frees every entry in the stack, both the old ones and any new ones, but leaves them in the stack.  Impact summary: An application that pass",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "8d12a8626bae",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107493",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: When an application passes a stack to PEM_X509_INFO_read_bio_ex() to add entries to, and reading fails, OpenSSL frees every entry in the stack, both the old ones and any new ones, but leaves them in the stack.  Impact summary: An application that passes ",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "93cec860d2b8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-107493",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: When an application passes a stack to PEM_X509_INFO_read_bio_ex() to add entries to, and reading fails, OpenSSL frees every entry in the stack, both the old ones and any new ones, but leaves them in the stack.  Impact summary: An applicat",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
       ],
       "outcome": "fail"
     }
