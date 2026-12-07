@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: mcrogueface
+env: branch
+dir: branch-src-feat-texture-resolution
+namespace: mcrogueface-src-feat-texture-resolution
+branch: src/feat-texture-resolution
+hosts:
+- mcrogueface-src-feat-texture-resolution.c-local.k.ffwf.net
+image: localhost:5000/mcrogueface@sha256:eff7dfbcc83a3cabbfd6b79b617a001519788c9cdb87a3d6acf2444f26e39cbe
+repo: ffwf-iac/mcrogueface
+commit: 370061c6836e4e8633f1eca3ff5112a4d274cbde
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/5861
+renderedAt: '2026-12-07T05:10:16Z'
