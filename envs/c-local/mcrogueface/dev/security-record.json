@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "mcrogueface",
-  "image": "localhost:5000/mcrogueface@sha256:204e689c50a5f9d9fd04b019f6276686aa0d92936307e9a6ec42e69301815868",
-  "commit": "d3fb22092aafaa24e52f6af8cd7471a1f74c0791",
-  "generated": "2026-12-07T04:22:23Z",
+  "image": "localhost:5000/mcrogueface@sha256:aeffff538e14543d7e962bdfd1450b7011f6bc2c3d550f7f6dd098dbfd3445ea",
+  "commit": "9c6d3ffe808a4af2c47310956ec7a5bdd95bfab4",
+  "generated": "2026-12-07T05:30:03Z",
   "scans": {
     "source": {
-      "generated": "2026-12-07T04:19:48Z",
-      "commit": "d3fb22092aafaa24e52f6af8cd7471a1f74c0791",
+      "generated": "2026-12-07T05:28:10Z",
+      "commit": "9c6d3ffe808a4af2c47310956ec7a5bdd95bfab4",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,18 +21,18 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "416593c2a08d942fa72288031e1dc9a1d7bf72f377a28a9a385f56cd9dc07e32"
+          "sha256": "bcfc50d5b1a220c281d9220c91fd3db9292361122d0a8bcc540a4879d0c7d81d"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "22eb9d4149929dfc28f7b2d8aa2a7c2d50e509140f79b810ee7d01111cc8c074"
+          "sha256": "3d94f497d0690f10fa5c46fb7aa6e5361e8c8e32e14fb22d1fbff417b125e976"
         }
       }
     },
     "image": {
-      "generated": "2026-12-07T04:22:21Z",
-      "commit": "d3fb22092aafaa24e52f6af8cd7471a1f74c0791",
-      "image": "localhost:5000/mcrogueface@sha256:204e689c50a5f9d9fd04b019f6276686aa0d92936307e9a6ec42e69301815868",
+      "generated": "2026-12-07T05:30:03Z",
+      "commit": "9c6d3ffe808a4af2c47310956ec7a5bdd95bfab4",
+      "image": "localhost:5000/mcrogueface@sha256:aeffff538e14543d7e962bdfd1450b7011f6bc2c3d550f7f6dd098dbfd3445ea",
       "tools": {
         "syft": "16.1.13",
         "grype": "6",
@@ -41,15 +41,15 @@
       "evidence": {
         "sbom-cyclonedx": {
           "file": "sbom.cdx.json",
-          "sha256": "3ccc6f034aec41da12aab3980b1145fab59013fb8755ecf4f45a71d3d2c0a6d7"
+          "sha256": "9d755ce71266fee4cccdab449e9e8fd2cf8411565d72c987a0218ec6dd71491a"
         },
         "sbom-spdx": {
           "file": "sbom.spdx.json",
-          "sha256": "2634a5980b01a47d8d0628844376a372c12e5590a83fac7745fc90f32e697990"
+          "sha256": "0b72cd6453bb34023575796b727b0fd9e9685c92660cfc62bf06f696000c5cdd"
         },
         "grype": {
           "file": "grype.json",
-          "sha256": "e32000377d010d3caa56c542b4e74595b3b6ad0ee72cf4bbbae6419b94e510b1"
+          "sha256": "709c73a3ad5f7311b3f907a34ca8d63e5e0aa849a0e3ddf59705cbffc481ddfd"
         }
       }
     }
