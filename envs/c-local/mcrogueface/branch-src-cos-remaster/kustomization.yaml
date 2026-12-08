@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mcrogueface-src-cos-remaster
+labels:
+- pairs:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-cos-remaster
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/mcrogueface
+  digest: sha256:18e0ab5510a2011d129d3dc499cb9f17fbaa3b41c0d63142258ef23562a46fb0
