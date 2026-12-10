@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d",
   "commit": "36de3d1a51913808c6ed67c787f5ffe89f9a9d8c",
-  "generated": "2026-12-06T05:19:41Z",
+  "generated": "2026-12-10T05:19:16Z",
   "scans": {
     "source": {
       "generated": "2026-12-03T02:04:13Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-06T05:19:41Z",
-      "commit": "122cd5bd25777a82b3a1e144380ee52d17c03231",
+      "generated": "2026-12-10T05:19:16Z",
+      "commit": "fd78655c290be0d56670bcdba2614b60d354f0e1",
       "image": "localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-05T06:20:24Z"
+        "grype-db": "2026-12-09T06:24:53Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "a29805d3d2adb0d375f5ea33e1fb5e1a7fe5d2d53ecbcd39649f20134bacbba9"
+          "sha256": "aa3dd50e022915464b910644298e0d67e57d4053476725db0449424bc22bba28"
         }
       }
     }
@@ -53,9 +53,9 @@
     "blocking": 0,
     "counts": {
       "suppressed": 7,
-      "fail": 2,
-      "below-threshold": 330,
-      "no-fix-available": 83
+      "fail": 4,
+      "below-threshold": 335,
+      "no-fix-available": 87
     },
     "notes": []
   },
@@ -185,6 +185,38 @@
         "reason": "the platform renders a default-deny NetworkPolicy for every environment",
         "expires": ""
       }
+    },
+    {
+      "id": "552873f3fed5",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&upstream=glibc",
+      "message": "libc-bin 2.36-9+deb12u14 (deb): https://security-tracker.debian.org/tracker/CVE-2026-136270",
+      "package": "libc-bin",
+      "version": "2.36-9+deb12u14",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.36-9+deb12u15"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "eab2088ad62b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&upstream=glibc",
+      "message": "libc6 2.36-9+deb12u14 (deb): https://security-tracker.debian.org/tracker/CVE-2026-136270",
+      "package": "libc6",
+      "version": "2.36-9+deb12u14",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.36-9+deb12u15"
+      ],
+      "outcome": "fail"
     }
   ]
 }

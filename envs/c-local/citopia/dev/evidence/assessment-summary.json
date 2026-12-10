@@ -5,10 +5,10 @@
  "env": "dev",
  "commit": "3175c83daac1f5d6b9caff16c7d991781415c417",
  "image": "localhost:5000/citopia@sha256:e34f2e310fde037aec78b96d1e1847c9286b0b28421e84de9626400d6ce81f3b",
- "generated": "2026-12-06T05:21:14Z",
+ "generated": "2026-12-10T05:20:35Z",
  "counts": {
-  "satisfied": 32,
-  "not-satisfied": 8
+  "satisfied": 30,
+  "not-satisfied": 10
  },
  "coverage": {
   "automated": 31,
@@ -187,7 +187,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
     }
    ]
   },
@@ -313,13 +313,13 @@
    "objective": "legitimate vulnerabilities are remediated [ra-05_odp.03] in accordance with an organizational assessment of risk;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "A vulnerability with a fix blocks prod until it is fixed or recorded as not affecting the app.",
    "evidence": [
     {
      "selector": "findings:category=vuln",
-     "holds": true,
-     "found": "no vuln findings at or above the prod threshold"
+     "holds": false,
+     "found": "2 vuln findings would block prod: CVE-2026-136270"
     },
     {
      "selector": "findings:category=external",
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-05T06:20:24Z (23 h old)"
+     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
     }
    ]
   },
@@ -387,7 +387,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (422/424 checks passed)"
+     "found": "security ran: warn (431/435 checks passed)"
     }
    ]
   },
@@ -428,7 +428,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (422/424 checks passed)"
+     "found": "security ran: warn (431/435 checks passed)"
     }
    ]
   },
@@ -449,7 +449,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (422/424 checks passed)"
+     "found": "security ran: warn (431/435 checks passed)"
     }
    ]
   },
@@ -502,7 +502,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "2 findings would block prod: CKV_DOCKER_3, CKV_K8S_11"
+     "found": "4 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270"
     }
    ]
   },
@@ -549,7 +549,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (422/424 checks passed)"
+     "found": "security ran: warn (431/435 checks passed)"
     }
    ]
   },
@@ -565,7 +565,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "2 findings would block prod: CKV_DOCKER_3, CKV_K8S_11"
+     "found": "4 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270"
     }
    ]
   },
@@ -627,13 +627,13 @@
    "objective": "security-relevant software updates are installed within [si-02_odp] of the release of the updates;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "Security updates with a fix block prod until installed (rebuilt and promoted).",
    "evidence": [
     {
      "selector": "findings:category=vuln",
-     "holds": true,
-     "found": "no vuln findings at or above the prod threshold"
+     "holds": false,
+     "found": "2 vuln findings would block prod: CVE-2026-136270"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/59c94cf388c273e3/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/59c94cf388c273e3/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/instance.yaml"
   }
  ]
 }
