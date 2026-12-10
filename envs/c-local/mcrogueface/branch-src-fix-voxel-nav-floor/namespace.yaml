@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: mcrogueface-src-fix-voxel-nav-floor
-  labels:
-    cicd.ffwf.net/app: mcrogueface
-    cicd.ffwf.net/env: branch-src-fix-voxel-nav-floor
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/warn: restricted

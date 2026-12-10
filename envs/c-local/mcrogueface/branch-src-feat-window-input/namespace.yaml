@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: mcrogueface-src-feat-window-input
-  labels:
-    cicd.ffwf.net/app: mcrogueface
-    cicd.ffwf.net/env: branch-src-feat-window-input
-    pod-security.kubernetes.io/enforce: restricted
-    pod-security.kubernetes.io/warn: restricted
