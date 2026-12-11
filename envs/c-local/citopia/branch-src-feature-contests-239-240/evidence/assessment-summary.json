@@ -5,7 +5,7 @@
  "env": "branch",
  "commit": "36de3d1a51913808c6ed67c787f5ffe89f9a9d8c",
  "image": "localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d",
- "generated": "2026-12-10T05:19:16Z",
+ "generated": "2026-12-11T05:19:16Z",
  "counts": {
   "satisfied": 30,
   "not-satisfied": 10
@@ -187,7 +187,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (23 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (23 h old)"
     }
    ]
   },
@@ -319,7 +319,7 @@
     {
      "selector": "findings:category=vuln",
      "holds": false,
-     "found": "2 vuln findings would block prod: CVE-2026-136270"
+     "found": "18 vuln findings would block prod: CVE-2026-136270, CVE-2026-53613, CVE-2026-53615"
     },
     {
      "selector": "findings:category=external",
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (23 h old)"
     }
    ]
   },
@@ -387,7 +387,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (429/433 checks passed)"
+     "found": "security ran: warn (413/433 checks passed)"
     }
    ]
   },
@@ -428,7 +428,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (429/433 checks passed)"
+     "found": "security ran: warn (413/433 checks passed)"
     }
    ]
   },
@@ -449,7 +449,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (429/433 checks passed)"
+     "found": "security ran: warn (413/433 checks passed)"
     }
    ]
   },
@@ -502,7 +502,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "4 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270"
+     "found": "20 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270, CVE-2026-53613"
     }
    ]
   },
@@ -549,7 +549,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (429/433 checks passed)"
+     "found": "security ran: warn (413/433 checks passed)"
     }
    ]
   },
@@ -565,7 +565,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "4 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270"
+     "found": "20 findings would block prod: CKV_DOCKER_3, CKV_K8S_11, CVE-2026-136270, CVE-2026-53613"
     }
    ]
   },
@@ -633,7 +633,7 @@
     {
      "selector": "findings:category=vuln",
      "holds": false,
-     "found": "2 vuln findings would block prod: CVE-2026-136270"
+     "found": "18 vuln findings would block prod: CVE-2026-136270, CVE-2026-53613, CVE-2026-53615"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/9c44469cb604ccab/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/9c44469cb604ccab/hostexecutor/oscal/instance.yaml"
   }
  ]
 }

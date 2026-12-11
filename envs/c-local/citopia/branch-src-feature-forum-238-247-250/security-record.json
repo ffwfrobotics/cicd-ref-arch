@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:0151368f2a9bdd408758784636f04da78c8882eb0f2835f556e11aee40ede50a",
   "commit": "545adbbd7c1dab9767d9e62dd36194503689899a",
-  "generated": "2026-12-10T05:19:25Z",
+  "generated": "2026-12-11T05:19:26Z",
   "scans": {
     "source": {
       "generated": "2026-12-03T02:04:09Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-10T05:19:25Z",
-      "commit": "fd78655c290be0d56670bcdba2614b60d354f0e1",
+      "generated": "2026-12-11T05:19:26Z",
+      "commit": "68946888c0d3e260da8995ebf5f54110c90ff4d9",
       "image": "localhost:5000/citopia@sha256:0151368f2a9bdd408758784636f04da78c8882eb0f2835f556e11aee40ede50a",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-09T06:24:53Z"
+        "grype-db": "2026-12-10T06:26:23Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "66af2d580d94a9b54b105ebb535f2e7519864d0ab82009425d8579c311a7e479"
+          "sha256": "41a6881810e94a9efc4f12b474762fb6d24927cf9095f5c0a371eeb1f088aaf4"
         }
       }
     }
@@ -53,9 +53,9 @@
     "blocking": 0,
     "counts": {
       "suppressed": 7,
-      "fail": 4,
+      "fail": 20,
       "below-threshold": 335,
-      "no-fix-available": 87
+      "no-fix-available": 71
     },
     "notes": []
   },
@@ -187,13 +187,269 @@
       }
     },
     {
+      "id": "ea4d4d5fcc24",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux%402.38.1-5%2Bdeb12u3",
+      "message": "bsdutils 1:2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the firs",
+      "package": "bsdutils",
+      "version": "1:2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "70c04a1567d5",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libblkid1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first",
+      "package": "libblkid1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "7a8e81d0c934",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libmount1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first",
+      "package": "libmount1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "5634549af8ff",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libsmartcols1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the f",
+      "package": "libsmartcols1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cf1929e4099a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libuuid1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first ",
+      "package": "libuuid1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "b127e7facb1f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "mount 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first two",
+      "package": "mount",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "93d50f7f2246",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "message": "util-linux 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the firs",
+      "package": "util-linux",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a35536f8a288",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53615",
+      "severity": "high",
+      "location": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "util-linux-extra 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to th",
+      "package": "util-linux-extra",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "78b6fb946591",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/bsdutils@1%3A2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux%402.38.1-5%2Bdeb12u3",
+      "message": "bsdutils 1:2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the m",
+      "package": "bsdutils",
+      "version": "1:2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "756f7547f4e3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libblkid1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mo",
+      "package": "libblkid1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2690d5d37c0a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libmount1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mo",
+      "package": "libmount1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "8ce767d17979",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libsmartcols1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before th",
+      "package": "libsmartcols1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c556e8a48b8d",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "libuuid1 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mou",
+      "package": "libuuid1",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "1bd227793fb3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "mount 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount ",
+      "package": "mount",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "43b9ed87f920",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15",
+      "message": "util-linux 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the m",
+      "package": "util-linux",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "b62f616a2d76",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-53613",
+      "severity": "high",
+      "location": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u3?arch=amd64&distro=debian-12.15&upstream=util-linux",
+      "message": "util-linux-extra 2.38.1-5+deb12u3 (deb): util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before",
+      "package": "util-linux-extra",
+      "version": "2.38.1-5+deb12u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "552873f3fed5",
       "category": "vuln",
       "tool": "grype",
       "rule": "CVE-2026-136270",
       "severity": "high",
       "location": "pkg:deb/debian/libc-bin@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&upstream=glibc",
-      "message": "libc-bin 2.36-9+deb12u14 (deb): https://security-tracker.debian.org/tracker/CVE-2026-136270",
+      "message": "libc-bin 2.36-9+deb12u14 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The att",
       "package": "libc-bin",
       "version": "2.36-9+deb12u14",
       "fix_state": "fixed",
@@ -209,7 +465,7 @@
       "rule": "CVE-2026-136270",
       "severity": "high",
       "location": "pkg:deb/debian/libc6@2.36-9%2Bdeb12u14?arch=amd64&distro=debian-12.15&upstream=glibc",
-      "message": "libc6 2.36-9+deb12u14 (deb): https://security-tracker.debian.org/tracker/CVE-2026-136270",
+      "message": "libc6 2.36-9+deb12u14 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The attack",
       "package": "libc6",
       "version": "2.36-9+deb12u14",
       "fix_state": "fixed",
