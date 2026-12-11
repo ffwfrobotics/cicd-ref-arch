@@ -3,9 +3,9 @@
  "kind": "self-assessment",
  "app": "mcrogueface",
  "env": "dev",
- "commit": "f950d6b9db5f44c64c989bc60a1fc5222f2b4e32",
- "image": "localhost:5000/mcrogueface@sha256:30337c96bf8bedac30f0e90b9859ae34e1c93fdd332490256dddcd0bf7bf997e",
- "generated": "2026-12-10T05:23:22Z",
+ "commit": "974c86168f7c57b0a1049046971958d5f3af4bd2",
+ "image": "localhost:5000/mcrogueface@sha256:b64771b64ded44a9986698f5f3fecbf6d343c1a9d0fee4d0508341fb4dfe05da",
+ "generated": "2026-12-11T00:09:16Z",
  "counts": {
   "satisfied": 30,
   "not-satisfied": 10
@@ -45,7 +45,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit f950d6b9db5f, image pinned by digest"
+     "found": "commit 974c86168f7c, image pinned by digest"
     }
    ]
   },
@@ -81,7 +81,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit f950d6b9db5f, image pinned by digest"
+     "found": "commit 974c86168f7c, image pinned by digest"
     },
     {
      "selector": "manifests",
@@ -187,7 +187,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (18 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (18 h old)"
     }
    ]
   },
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-09T06:24:53Z (23 h old)"
+     "found": "grype database built 2026-12-10T06:26:23Z (18 h old)"
     }
    ]
   },
@@ -423,7 +423,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2003/2032 checks passed)"
+     "found": "test ran: pass (2013/2042 checks passed)"
     },
     {
      "selector": "ci-result:job=security",
@@ -444,7 +444,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2003/2032 checks passed)"
+     "found": "test ran: pass (2013/2042 checks passed)"
     },
     {
      "selector": "ci-result:job=security",
@@ -465,7 +465,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2003/2032 checks passed)"
+     "found": "test ran: pass (2013/2042 checks passed)"
     },
     {
      "selector": "gate",
@@ -581,7 +581,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2003/2032 checks passed)"
+     "found": "test ran: pass (2013/2042 checks passed)"
     }
    ]
   },
@@ -597,7 +597,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2003/2032 checks passed)"
+     "found": "test ran: pass (2013/2042 checks passed)"
     }
    ]
   },
@@ -659,7 +659,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit f950d6b9db5f, image pinned by digest"
+     "found": "commit 974c86168f7c, image pinned by digest"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/879b8a67dd362592/hostexecutor/.cicd/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/e94c6606b8178b6f/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/879b8a67dd362592/hostexecutor/.cicd/oscal/instance.yaml"
   }
  ]
 }
