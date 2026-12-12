@@ -3,7 +3,7 @@
   "app": "fxp",
   "image": "localhost:5000/fxp@sha256:ff0d40bef84cc890013ac9ba50cc63ac39ad4df3a3d0bd0fb2fafff9233d6444",
   "commit": "f16a92eacd23e378686f94b326d40cebef5f758d",
-  "generated": "2026-12-11T05:22:36Z",
+  "generated": "2026-12-12T05:22:42Z",
   "scans": {
     "source": {
       "generated": "2026-11-21T23:06:46Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-11T05:22:36Z",
-      "commit": "68946888c0d3e260da8995ebf5f54110c90ff4d9",
+      "generated": "2026-12-12T05:22:42Z",
+      "commit": "b8486f240d4992890ca983786bb3b02105b8a024",
       "image": "localhost:5000/fxp@sha256:ff0d40bef84cc890013ac9ba50cc63ac39ad4df3a3d0bd0fb2fafff9233d6444",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-10T06:26:23Z"
+        "grype-db": "2026-12-11T06:24:32Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "48c18238ac88f78dac8f3a8c8a042c6528ef7e2414732c665e816bbba806a128"
+          "sha256": "b0ff4623b6da6ae01c816ebf807012720acb940db0c4179a3b804736752b3a6d"
         }
       }
     }
@@ -1104,38 +1104,6 @@
       "outcome": "fail"
     },
     {
-      "id": "071eece7c20d",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-87861",
-      "severity": "critical",
-      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
-      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
-      "package": "curl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.23.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "0500fe190201",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-87861",
-      "severity": "critical",
-      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
-      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
-      "package": "libcurl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.23.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "a23bab5bc304",
       "category": "vuln",
       "tool": "grype",
@@ -1159,6 +1127,38 @@
       "severity": "critical",
       "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
       "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-86414",
+      "package": "libcurl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.23.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "071eece7c20d",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-87861",
+      "severity": "critical",
+      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
+      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
+      "package": "curl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.23.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "0500fe190201",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-87861",
+      "severity": "critical",
+      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
+      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
       "package": "libcurl",
       "version": "8.17.0-r1",
       "fix_state": "fixed",
@@ -1648,22 +1648,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3aa2d4c22fbf",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-6732",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4",
-      "message": "libxml2 2.13.9-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-6732",
-      "package": "libxml2",
-      "version": "2.13.9-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.13.9-r1"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "0d84d54b8dd2",
       "category": "vuln",
       "tool": "grype",
@@ -1776,6 +1760,38 @@
       "outcome": "fail"
     },
     {
+      "id": "fe581a085758",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5773",
+      "severity": "high",
+      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
+      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-5773",
+      "package": "curl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.20.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "1602d0da8442",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5773",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
+      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-5773",
+      "package": "libcurl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.20.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "413cee536e3c",
       "category": "vuln",
       "tool": "grype",
@@ -1808,34 +1824,18 @@
       "outcome": "fail"
     },
     {
-      "id": "fe581a085758",
+      "id": "3aa2d4c22fbf",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-5773",
+      "rule": "CVE-2026-6732",
       "severity": "high",
-      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
-      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-5773",
-      "package": "curl",
-      "version": "8.17.0-r1",
+      "location": "pkg:apk/alpine/libxml2@2.13.9-r0?arch=x86_64&distro=alpine-3.23.4",
+      "message": "libxml2 2.13.9-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-6732",
+      "package": "libxml2",
+      "version": "2.13.9-r0",
       "fix_state": "fixed",
       "fixed_in": [
-        "8.20.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "1602d0da8442",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-5773",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
-      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-5773",
-      "package": "libcurl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.20.0-r0"
+        "2.13.9-r1"
       ],
       "outcome": "fail"
     },
@@ -3088,38 +3088,6 @@
       "outcome": "fail"
     },
     {
-      "id": "78c67a2ddeee",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-9080",
-      "severity": "high",
-      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
-      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9080",
-      "package": "curl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.22.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "073ac382c680",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-9080",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
-      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9080",
-      "package": "libcurl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.22.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "a0234670384c",
       "category": "vuln",
       "tool": "grype",
@@ -3148,6 +3116,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "8.20.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "78c67a2ddeee",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-9080",
+      "severity": "high",
+      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
+      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9080",
+      "package": "curl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.22.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "073ac382c680",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-9080",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
+      "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9080",
+      "package": "libcurl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.22.0-r0"
       ],
       "outcome": "fail"
     },

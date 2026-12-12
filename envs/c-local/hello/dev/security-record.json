@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-11T05:22:51Z",
+  "generated": "2026-12-12T05:22:57Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-11T05:22:51Z",
-      "commit": "68946888c0d3e260da8995ebf5f54110c90ff4d9",
+      "generated": "2026-12-12T05:22:57Z",
+      "commit": "b8486f240d4992890ca983786bb3b02105b8a024",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-10T06:26:23Z"
+        "grype-db": "2026-12-11T06:24:32Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "e3979b722508ba2452556ac346cc08354bfed1b2729b44db5991990b365ecda7"
+          "sha256": "928883c60d49fcc11b518c6a25dffecab140ec6b71c8950c3431a49a4e3b2b4a"
         }
       }
     }
@@ -54,8 +54,8 @@
     "counts": {
       "suppressed": 6,
       "fail": 37,
-      "below-threshold": 176,
-      "no-fix-available": 57
+      "no-fix-available": 58,
+      "below-threshold": 176
     },
     "notes": []
   },
@@ -658,6 +658,38 @@
       "outcome": "fail"
     },
     {
+      "id": "b352045f1160",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc-bin 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The att",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u6"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ed58b05ef86c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc6 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The attack",
+      "package": "libc6",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "57f608984b92",
       "category": "vuln",
       "tool": "grype",
@@ -702,38 +734,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "b352045f1160",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-136270",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc-bin 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The att",
-      "package": "libc-bin",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u6"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "ed58b05ef86c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-136270",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc6 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The attack",
-      "package": "libc6",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u6"
       ],
       "outcome": "fail"
     }

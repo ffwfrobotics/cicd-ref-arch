@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-11T05:19:46Z",
+  "generated": "2026-12-12T05:19:47Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-11T05:19:46Z",
-      "commit": "68946888c0d3e260da8995ebf5f54110c90ff4d9",
+      "generated": "2026-12-12T05:19:47Z",
+      "commit": "b8486f240d4992890ca983786bb3b02105b8a024",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-10T06:26:23Z"
+        "grype-db": "2026-12-11T06:24:32Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "c0afdb0b7850f47781673fb4e6e709a69de117d402b0d870f09cddfb1a55a1a8"
+          "sha256": "769d5add47c5b3d1fe8da1c8a021076bf5c4ba7ab8d74151608e18178aef2c77"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 130,
       "suppressed": 7,
-      "below-threshold": 503,
+      "below-threshold": 515,
       "no-fix-available": 93
     },
     "notes": []
@@ -1717,38 +1717,6 @@
       "outcome": "fail"
     },
     {
-      "id": "4433c2f9af0c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-6r8x-57c9-28j4",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
@@ -1765,6 +1733,22 @@
       "outcome": "fail"
     },
     {
+      "id": "4433c2f9af0c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-6r8x-57c9-28j4",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "636cf6c49be3",
       "category": "vuln",
       "tool": "grype",
@@ -1772,6 +1756,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
