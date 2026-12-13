@@ -1,0 +1,14 @@
+apiVersion: cicd.ffwf.net/v1alpha1
+kind: Environment
+app: mcrogueface
+env: branch
+dir: branch-src-fix-pybuilddir-unbound
+namespace: mcrogueface-src-fix-pybuilddir-unbound
+branch: src/fix-pybuilddir-unbound
+hosts:
+- mcrogueface-src-fix-pybuilddir-unbound.c-local.k.ffwf.net
+image: localhost:5000/mcrogueface@sha256:fb8f684f99185dcdc1908b03ce5bc66cc8fc88e7715d93f71e69e507b83df9e6
+repo: ffwf-iac/mcrogueface
+commit: 97ac1f76a31775c44df6ac89dff73cf1653c92ad
+runUrl: https://forge.goblincorps.com/ffwf/cicd-ref-arch/actions/runs/7734
+renderedAt: '2026-12-13T14:55:27Z'
