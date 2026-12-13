@@ -3,9 +3,9 @@
  "kind": "self-assessment",
  "app": "mcrogueface",
  "env": "dev",
- "commit": "974c86168f7c57b0a1049046971958d5f3af4bd2",
- "image": "localhost:5000/mcrogueface@sha256:b64771b64ded44a9986698f5f3fecbf6d343c1a9d0fee4d0508341fb4dfe05da",
- "generated": "2026-12-13T05:23:54Z",
+ "commit": "adcfc91407e962ca78ae806c0b074a276d1a1a40",
+ "image": "localhost:5000/mcrogueface@sha256:b2c222ee8617bfc232f1d3d09e062633f382a07355e7a42d2cd9fae9f4e68536",
+ "generated": "2026-12-13T16:34:34Z",
  "counts": {
   "satisfied": 30,
   "not-satisfied": 10
@@ -45,7 +45,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 974c86168f7c, image pinned by digest"
+     "found": "commit adcfc91407e9, image pinned by digest"
     }
    ]
   },
@@ -81,7 +81,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 974c86168f7c, image pinned by digest"
+     "found": "commit adcfc91407e9, image pinned by digest"
     },
     {
      "selector": "manifests",
@@ -102,7 +102,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -118,7 +118,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -134,7 +134,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -150,7 +150,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -166,7 +166,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -182,12 +182,12 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     },
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-12T06:22:59Z (23 h old)"
+     "found": "grype database built 2026-12-13T06:22:24Z (10 h old)"
     }
    ]
   },
@@ -203,7 +203,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-12T06:22:59Z (23 h old)"
+     "found": "grype database built 2026-12-13T06:22:24Z (10 h old)"
     }
    ]
   },
@@ -266,7 +266,7 @@
     {
      "selector": "sbom",
      "holds": true,
-     "found": "SBOM with 1308 components"
+     "found": "SBOM with 724 components"
     }
    ]
   },
@@ -319,7 +319,7 @@
     {
      "selector": "findings:category=vuln",
      "holds": false,
-     "found": "204 vuln findings would block prod: CVE-2026-102633, CVE-2026-103111, CVE-2026-10536, CVE-2026-107493"
+     "found": "31 vuln findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-107891"
     },
     {
      "selector": "findings:category=external",
@@ -356,7 +356,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-12T06:22:59Z (23 h old)"
+     "found": "grype database built 2026-12-13T06:22:24Z (10 h old)"
     }
    ]
   },
@@ -387,7 +387,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (121/327 checks passed)"
+     "found": "security ran: warn (28/61 checks passed)"
     }
    ]
   },
@@ -423,12 +423,12 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2013/2042 checks passed)"
+     "found": "test ran: pass (2100/2114 checks passed)"
     },
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (121/327 checks passed)"
+     "found": "security ran: warn (28/61 checks passed)"
     }
    ]
   },
@@ -444,12 +444,12 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2013/2042 checks passed)"
+     "found": "test ran: pass (2100/2114 checks passed)"
     },
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (121/327 checks passed)"
+     "found": "security ran: warn (28/61 checks passed)"
     }
    ]
   },
@@ -465,7 +465,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2013/2042 checks passed)"
+     "found": "test ran: pass (2100/2114 checks passed)"
     },
     {
      "selector": "gate",
@@ -502,7 +502,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "206 findings would block prod: CKV_K8S_11, CKV_K8S_40, CVE-2026-102633, CVE-2026-103111"
+     "found": "33 findings would block prod: CKV_K8S_11, CKV_K8S_40, CVE-2026-107493, CVE-2026-107494"
     }
    ]
   },
@@ -549,7 +549,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: warn (121/327 checks passed)"
+     "found": "security ran: warn (28/61 checks passed)"
     }
    ]
   },
@@ -565,7 +565,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "206 findings would block prod: CKV_K8S_11, CKV_K8S_40, CVE-2026-102633, CVE-2026-103111"
+     "found": "33 findings would block prod: CKV_K8S_11, CKV_K8S_40, CVE-2026-107493, CVE-2026-107494"
     }
    ]
   },
@@ -581,7 +581,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2013/2042 checks passed)"
+     "found": "test ran: pass (2100/2114 checks passed)"
     }
    ]
   },
@@ -597,7 +597,7 @@
     {
      "selector": "ci-result:job=test",
      "holds": true,
-     "found": "test ran: pass (2013/2042 checks passed)"
+     "found": "test ran: pass (2100/2114 checks passed)"
     }
    ]
   },
@@ -633,7 +633,7 @@
     {
      "selector": "findings:category=vuln",
      "holds": false,
-     "found": "204 vuln findings would block prod: CVE-2026-102633, CVE-2026-103111, CVE-2026-10536, CVE-2026-107493"
+     "found": "31 vuln findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-107891"
     }
    ]
   },
@@ -659,7 +659,7 @@
     {
      "selector": "config-control",
      "holds": true,
-     "found": "commit 974c86168f7c, image pinned by digest"
+     "found": "commit adcfc91407e9, image pinned by digest"
     }
    ]
   },
@@ -689,12 +689,12 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/b16e57355447498b/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/60932bbd29fd8c11/hostexecutor/.cicd/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/b16e57355447498b/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/60932bbd29fd8c11/hostexecutor/.cicd/oscal/instance.yaml"
   }
  ]
 }
