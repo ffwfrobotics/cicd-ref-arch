@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: mcrogueface-src-docs-fov-ldtk-doc-truth
+labels:
+- pairs:
+    cicd.ffwf.net/app: mcrogueface
+    cicd.ffwf.net/env: branch-src-docs-fov-ldtk-doc-truth
+  includeSelectors: false
+resources:
+- namespace.yaml
+- app.yaml
+- platform.yaml
+images:
+- name: app-image
+  newName: localhost:5000/mcrogueface
+  digest: sha256:ba140ca8db22e89515083589c8505e4271fc8e87bfbd6138ae98c9754f6faee3
