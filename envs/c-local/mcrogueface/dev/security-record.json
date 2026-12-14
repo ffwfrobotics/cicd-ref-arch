@@ -1,13 +1,13 @@
 {
   "schema": "security-findings/v1",
   "app": "mcrogueface",
-  "image": "localhost:5000/mcrogueface@sha256:0bb53530d1bd964846cc45b839a071eceade5fd39bf5e09f5c05cdaa006de060",
-  "commit": "85b966d4f05acd859ba7f3cf4ac4e08bef041c07",
-  "generated": "2026-12-14T05:23:37Z",
+  "image": "localhost:5000/mcrogueface@sha256:48b9ebb5acc1f2b58347a10e7e35705dffc5be79f05bd5f0fb199b5a03a4f4c4",
+  "commit": "72ad8a1ad82e9beffda25fe6d29125e49fb670b9",
+  "generated": "2026-12-14T16:38:44Z",
   "scans": {
     "source": {
-      "generated": "2026-12-13T21:38:33Z",
-      "commit": "f64dca381b3def5020bd316642481b04a0317bf2",
+      "generated": "2026-12-14T16:37:29Z",
+      "commit": "72ad8a1ad82e9beffda25fe6d29125e49fb670b9",
       "image": null,
       "tools": {
         "gitleaks": "8.30.1",
@@ -21,27 +21,35 @@
         },
         "opengrep": {
           "file": "opengrep.sarif",
-          "sha256": "b5fd3a15ada470662ba8b0bbd8c453ff9bf3a2b61f20aa9cf7d2eb63a594803f"
+          "sha256": "9b54f9bbe90ab057f284367a6044161445a8fa43685152895c07905ac8655e44"
         },
         "checkov": {
           "file": "checkov.json",
-          "sha256": "6ffbd6e1998e6fb4423bfa0d4c1552d4047251fff02a28e58e095a16af638447"
+          "sha256": "0c7f9a1903bb703cac4b8eba49fc5c8a2b3a805c4fbadcd0fe221a366078c116"
         }
       }
     },
     "image": {
-      "generated": "2026-12-14T05:23:37Z",
-      "commit": "76527618ce7d0d57d463fa90232f201483f74b0e",
-      "image": "localhost:5000/mcrogueface@sha256:0bb53530d1bd964846cc45b839a071eceade5fd39bf5e09f5c05cdaa006de060",
+      "generated": "2026-12-14T16:38:44Z",
+      "commit": "72ad8a1ad82e9beffda25fe6d29125e49fb670b9",
+      "image": "localhost:5000/mcrogueface@sha256:48b9ebb5acc1f2b58347a10e7e35705dffc5be79f05bd5f0fb199b5a03a4f4c4",
       "tools": {
-        "syft": "(SBOM kept from the build)",
+        "syft": "16.1.13",
         "grype": "6",
-        "grype-db": "2026-12-13T06:22:24Z"
+        "grype-db": "2026-12-14T06:33:18Z"
       },
       "evidence": {
+        "sbom-cyclonedx": {
+          "file": "sbom.cdx.json",
+          "sha256": "e600dee5be6f7f1337455fe7a2662bcdbc43e2d274fe5ce079393ca75c1b3e2c"
+        },
+        "sbom-spdx": {
+          "file": "sbom.spdx.json",
+          "sha256": "9bd122e73e3cb1fd286a23ce3f8f2e159dd5fcc77167dc92868ca54673df9cfd"
+        },
         "grype": {
           "file": "grype.json",
-          "sha256": "52417c60c8d298e98b8e6f85113f5f159cc538c65da091c1d51fde339d1b5579"
+          "sha256": "d43abeabf2da706d104344e29f29f57d8467386ffcc3981015de23e972b47b7c"
         }
       }
     }
@@ -58,7 +66,6 @@
     },
     "notes": []
   },
-  "external": [],
   "findings": [
     {
       "id": "b9b77e041ed9",
@@ -540,22 +547,6 @@
       "outcome": "fail"
     },
     {
-      "id": "8d03e86ce1e9",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.2&upstream=openssl",
-      "message": "libcrypto3 3.5.9-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-84786",
-      "package": "libcrypto3",
-      "version": "3.5.9-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "b080e09fc361",
       "category": "vuln",
       "tool": "grype",
@@ -564,6 +555,22 @@
       "location": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.2&upstream=openssl",
       "message": "libssl3 3.5.9-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-121482",
       "package": "libssl3",
+      "version": "3.5.9-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "8d03e86ce1e9",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=alpine-3.24.2&upstream=openssl",
+      "message": "libcrypto3 3.5.9-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-84786",
+      "package": "libcrypto3",
       "version": "3.5.9-r0",
       "fix_state": "fixed",
       "fixed_in": [
