@@ -3,7 +3,7 @@
   "app": "demo",
   "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
   "commit": "7692958684566252f39a302d82b0bb62f294d985",
-  "generated": "2026-12-13T05:21:33Z",
+  "generated": "2026-12-14T05:21:09Z",
   "scans": {
     "source": {
       "generated": "2026-11-22T23:55:27Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-13T05:21:11Z",
-      "commit": "ac23c87a04f428594249b2808b92b7fdf23ebc7e",
+      "generated": "2026-12-14T05:20:59Z",
+      "commit": "76527618ce7d0d57d463fa90232f201483f74b0e",
       "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-12T06:22:59Z"
+        "grype-db": "2026-12-13T06:22:24Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "b1e94cba2a1b55513463db60cb3521c5229aa28679ae313d41186fdf1868c413"
+          "sha256": "16112b1d6da27e0d3f1d765b514eda1881ba26b3cc182996939176615ba1b154"
         }
       }
     }
@@ -53,7 +53,7 @@
     "blocking": 0,
     "counts": {
       "suppressed": 8,
-      "fail": 19,
+      "fail": 18,
       "below-threshold": 59
     },
     "notes": []
@@ -71,8 +71,8 @@
       "test": "external/TEN-142960-b3426e",
       "title": "HSTS Missing From HTTPS Server (RFC 6797)",
       "check": "endpoint",
-      "result": "fail",
-      "detail": "https://demo-dev.c-local.k.ffwf.net/: TimeoutError: The read operation timed out",
+      "result": "pass",
+      "detail": "https://demo-dev.c-local.k.ffwf.net/: Strict-Transport-Security: max-age=31536000; includeSubDomains",
       "source": "tenable-csv"
     }
   ],
@@ -483,19 +483,6 @@
       "fixed_in": [
         "4.0.4-r0"
       ],
-      "outcome": "fail"
-    },
-    {
-      "id": "e2a20f26a4da",
-      "category": "external",
-      "tool": "ledger",
-      "rule": "external/TEN-142960-b3426e",
-      "severity": "medium",
-      "location": "demo.c-local.k.ffwf.net:443",
-      "message": "HSTS Missing From HTTPS Server (RFC 6797): https://demo-dev.c-local.k.ffwf.net/: TimeoutError: The read operation timed out",
-      "check": "endpoint",
-      "ledger_id": "TEN-142960-b3426e",
-      "unknown": true,
       "outcome": "fail"
     }
   ]
