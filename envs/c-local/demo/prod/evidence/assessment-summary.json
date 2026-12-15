@@ -5,7 +5,7 @@
  "env": "prod",
  "commit": "6714eaf7d3d2518d2bf6f889b0be45e7470a1459",
  "image": "localhost:5000/demo@sha256:830ed79075895f0e3348bf3cc438ffe8d3737dafd6cacce9e43082669215ec2e",
- "generated": "2026-12-14T05:21:36Z",
+ "generated": "2026-12-15T05:23:14Z",
  "counts": {
   "satisfied": 34,
   "not-satisfied": 6
@@ -199,7 +199,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-13T06:22:24Z (23 h old)"
+     "found": "grype database built 2026-12-14T06:33:18Z (23 h old)"
     }
    ]
   },
@@ -215,7 +215,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-13T06:22:24Z (23 h old)"
+     "found": "grype database built 2026-12-14T06:33:18Z (23 h old)"
     }
    ]
   },
@@ -335,8 +335,8 @@
     },
     {
      "selector": "findings:category=external",
-     "holds": false,
-     "found": "1 external findings would block prod: external/TEN-142960-b3426e"
+     "holds": true,
+     "found": "no external findings at or above the prod threshold"
     }
    ]
   },
@@ -368,7 +368,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-13T06:22:24Z (23 h old)"
+     "found": "grype database built 2026-12-14T06:33:18Z (23 h old)"
     }
    ]
   },
@@ -405,7 +405,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: fail (67/86 checks passed)"
+     "found": "security ran: fail (67/85 checks passed)"
     }
    ]
   },
@@ -446,7 +446,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: fail (67/86 checks passed)"
+     "found": "security ran: fail (67/85 checks passed)"
     }
    ]
   },
@@ -467,7 +467,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: fail (67/86 checks passed)"
+     "found": "security ran: fail (67/85 checks passed)"
     }
    ]
   },
@@ -520,7 +520,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "19 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
+     "found": "18 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     }
    ]
   },
@@ -567,7 +567,7 @@
     {
      "selector": "ci-result:job=security",
      "holds": true,
-     "found": "security ran: fail (67/86 checks passed)"
+     "found": "security ran: fail (67/85 checks passed)"
     }
    ]
   },
@@ -583,7 +583,7 @@
     {
      "selector": "findings:category=all",
      "holds": false,
-     "found": "19 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
+     "found": "18 findings would block prod: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482"
     }
    ]
   },
@@ -707,17 +707,17 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/8479fc092b4070b7/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/6820fc98b1f4bae5/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/8479fc092b4070b7/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/6820fc98b1f4bae5/hostexecutor/oscal/instance.yaml"
   },
   {
    "layer": "sysadmin",
    "component": "demo-owner",
-   "path": "/runner/work/8479fc092b4070b7/hostexecutor/.compliance/apps/demo/component.yaml"
+   "path": "/runner/work/6820fc98b1f4bae5/hostexecutor/.compliance/apps/demo/component.yaml"
   }
  ]
 }

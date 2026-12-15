@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-14T05:22:54Z",
+  "generated": "2026-12-15T05:24:50Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-14T05:22:54Z",
-      "commit": "76527618ce7d0d57d463fa90232f201483f74b0e",
+      "generated": "2026-12-15T05:24:50Z",
+      "commit": "f1f4e6acffc8a9b248782c0ed9beb30d6b801542",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-13T06:22:24Z"
+        "grype-db": "2026-12-14T06:33:18Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "b033f9aca6ce4966ef2bab877b5d1e36577428324d4bfdc81f36ef6615770183"
+          "sha256": "794e0ae56f33087ed4c2b9479754e5bf8957df3cbd609bf436549d16d577fa22"
         }
       }
     }
@@ -434,22 +434,6 @@
       "outcome": "fail"
     },
     {
-      "id": "c57813f27631",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
-      "package": "libssl3t64",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "efffd7977dab",
       "category": "vuln",
       "tool": "grype",
@@ -457,22 +441,6 @@
       "severity": "high",
       "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
       "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an a",
-      "package": "openssl",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "fd21c5709575",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
-      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
       "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -490,6 +458,38 @@
       "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
       "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData",
       "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c57813f27631",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fd21c5709575",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
+      "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
       "fixed_in": [
@@ -626,38 +626,6 @@
       "outcome": "fail"
     },
     {
-      "id": "e64a20e9cbca",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-5435",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc-bin 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
-      "package": "libc-bin",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3bc164f1f08e",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-5435",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc6 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
-      "package": "libc6",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u5"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "b352045f1160",
       "category": "vuln",
       "tool": "grype",
@@ -686,6 +654,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.41-12+deb13u6"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "e64a20e9cbca",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5435",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc-bin 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3bc164f1f08e",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-5435",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc6 2.41-12+deb13u4 (deb): The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+      "package": "libc6",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u5"
       ],
       "outcome": "fail"
     },
