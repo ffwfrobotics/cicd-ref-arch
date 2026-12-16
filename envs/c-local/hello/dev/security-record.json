@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-15T05:24:50Z",
+  "generated": "2026-12-16T05:22:27Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-15T05:24:50Z",
-      "commit": "f1f4e6acffc8a9b248782c0ed9beb30d6b801542",
+      "generated": "2026-12-16T05:22:27Z",
+      "commit": "c73b2952474a82677d5f6ce514d26c0eb9b22cef",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-14T06:33:18Z"
+        "grype-db": "2026-12-15T06:25:18Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "794e0ae56f33087ed4c2b9479754e5bf8957df3cbd609bf436549d16d577fa22"
+          "sha256": "1172509d137d0633bc16451cfc27f57f509944f40cee009968950af48302512e"
         }
       }
     }
@@ -55,7 +55,7 @@
       "suppressed": 6,
       "fail": 37,
       "no-fix-available": 58,
-      "below-threshold": 178
+      "below-threshold": 180
     },
     "notes": []
   },
@@ -434,6 +434,22 @@
       "outcome": "fail"
     },
     {
+      "id": "c57813f27631",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "efffd7977dab",
       "category": "vuln",
       "tool": "grype",
@@ -441,6 +457,22 @@
       "severity": "high",
       "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
       "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an a",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fd21c5709575",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
       "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -458,38 +490,6 @@
       "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
       "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData",
       "package": "openssl-provider-legacy",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "c57813f27631",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
-      "package": "libssl3t64",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "fd21c5709575",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
-      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
-      "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
       "fixed_in": [
