@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d",
   "commit": "36de3d1a51913808c6ed67c787f5ffe89f9a9d8c",
-  "generated": "2026-12-16T05:18:57Z",
+  "generated": "2026-12-17T05:19:02Z",
   "scans": {
     "source": {
       "generated": "2026-12-03T02:04:13Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-16T05:18:57Z",
-      "commit": "c73b2952474a82677d5f6ce514d26c0eb9b22cef",
+      "generated": "2026-12-17T05:19:02Z",
+      "commit": "ea7cab70ef4fe8a5895772e6dd48b587c559c1b9",
       "image": "localhost:5000/citopia@sha256:86854f93606b7e470203770c81dcacda821fee57a986a4db9613431ca115f81d",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-15T06:25:18Z"
+        "grype-db": "2026-12-16T06:19:50Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "7a85c9e61d23847221926d7b5843b4a69b14b6634d9591054bde616829243d1e"
+          "sha256": "1113e700c3a31764b0c8becc9c4fb6f5ac00a9bcbdd703d183e5242e857ede3e"
         }
       }
     }
@@ -53,9 +53,9 @@
     "blocking": 0,
     "counts": {
       "suppressed": 7,
-      "fail": 20,
-      "below-threshold": 351,
-      "no-fix-available": 71
+      "fail": 22,
+      "below-threshold": 367,
+      "no-fix-available": 88
     },
     "notes": []
   },
@@ -471,6 +471,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.38.1-5+deb12u4"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "f4eba4c06d34",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6f2d88e7cfdf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
       ],
       "outcome": "fail"
     }

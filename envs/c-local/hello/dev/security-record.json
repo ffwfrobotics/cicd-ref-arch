@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-16T05:22:27Z",
+  "generated": "2026-12-17T05:22:29Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-16T05:22:27Z",
-      "commit": "c73b2952474a82677d5f6ce514d26c0eb9b22cef",
+      "generated": "2026-12-17T05:22:29Z",
+      "commit": "ea7cab70ef4fe8a5895772e6dd48b587c559c1b9",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-15T06:25:18Z"
+        "grype-db": "2026-12-16T06:19:50Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "1172509d137d0633bc16451cfc27f57f509944f40cee009968950af48302512e"
+          "sha256": "8ea5af4d1e09a0ab4cbf12f1d28907dfa06961b3fef3406582c23e27de1d79fe"
         }
       }
     }
@@ -53,9 +53,9 @@
     "blocking": 0,
     "counts": {
       "suppressed": 6,
-      "fail": 37,
-      "no-fix-available": 58,
-      "below-threshold": 180
+      "fail": 39,
+      "no-fix-available": 59,
+      "below-threshold": 184
     },
     "notes": []
   },
@@ -418,13 +418,13 @@
       "outcome": "fail"
     },
     {
-      "id": "2269d86dd914",
+      "id": "c57813f27631",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-121482",
+      "rule": "CVE-2026-84786",
       "severity": "high",
       "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to a",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
       "package": "libssl3t64",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -434,13 +434,45 @@
       "outcome": "fail"
     },
     {
-      "id": "c57813f27631",
+      "id": "fd21c5709575",
       "category": "vuln",
       "tool": "grype",
       "rule": "CVE-2026-84786",
       "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "bfa2c691574f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-",
+      "package": "openssl-provider-legacy",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2269d86dd914",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
       "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to a",
       "package": "libssl3t64",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -466,22 +498,6 @@
       "outcome": "fail"
     },
     {
-      "id": "fd21c5709575",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
-      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
-      "package": "openssl",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "d4a6a687816c",
       "category": "vuln",
       "tool": "grype",
@@ -489,22 +505,6 @@
       "severity": "high",
       "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
       "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData",
-      "package": "openssl-provider-legacy",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "bfa2c691574f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-",
       "package": "openssl-provider-legacy",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -626,38 +626,6 @@
       "outcome": "fail"
     },
     {
-      "id": "b352045f1160",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-136270",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc-bin 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The att",
-      "package": "libc-bin",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u6"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "ed58b05ef86c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-136270",
-      "severity": "high",
-      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
-      "message": "libc6 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The attack",
-      "package": "libc6",
-      "version": "2.41-12+deb13u4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.41-12+deb13u6"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "e64a20e9cbca",
       "category": "vuln",
       "tool": "grype",
@@ -686,6 +654,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.41-12+deb13u5"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "b352045f1160",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc-bin@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc-bin 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The att",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u6"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ed58b05ef86c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-136270",
+      "severity": "high",
+      "location": "pkg:deb/debian/libc6@2.41-12%2Bdeb13u4?arch=amd64&distro=debian-13.7&upstream=glibc",
+      "message": "libc6 2.41-12+deb13u4 (deb): The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.  The attack",
+      "package": "libc6",
+      "version": "2.41-12+deb13u4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.41-12+deb13u6"
       ],
       "outcome": "fail"
     },
@@ -734,6 +734,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "82fcc664746a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login.defs@1%3A4.17.4-2?arch=all&distro=debian-13.7&upstream=shadow",
+      "message": "login.defs 1:4.17.4-2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "login.defs",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2defbdc8e86b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.17.4-2?arch=amd64&distro=debian-13.7&upstream=shadow",
+      "message": "passwd 1:4.17.4-2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "passwd",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
       ],
       "outcome": "fail"
     }

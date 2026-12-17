@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-16T05:19:27Z",
+  "generated": "2026-12-17T05:19:33Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-16T05:19:27Z",
-      "commit": "c73b2952474a82677d5f6ce514d26c0eb9b22cef",
+      "generated": "2026-12-17T05:19:33Z",
+      "commit": "ea7cab70ef4fe8a5895772e6dd48b587c559c1b9",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-15T06:25:18Z"
+        "grype-db": "2026-12-16T06:19:50Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "dbfd00a7197b925335c457862c4387fa29919663b5af0de60c85db2809b150c8"
+          "sha256": "e0d6898293ab1f7c6648f97f71f8543ed6369d6f8bf4460119dc9e650046322d"
         }
       }
     }
@@ -52,10 +52,10 @@
     "status": "warn",
     "blocking": 0,
     "counts": {
-      "fail": 130,
+      "fail": 132,
       "suppressed": 7,
-      "below-threshold": 523,
-      "no-fix-available": 93
+      "below-threshold": 539,
+      "no-fix-available": 110
     },
     "notes": []
   },
@@ -225,6 +225,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "39.0.1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "0f140d7001e0",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-38jv-5279-wg99",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.6.3"
       ],
       "outcome": "fail"
     },
@@ -437,22 +453,6 @@
       "outcome": "fail"
     },
     {
-      "id": "0f140d7001e0",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-38jv-5279-wg99",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.6.3"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "b7ca51a86b01",
       "category": "vuln",
       "tool": "grype",
@@ -581,6 +581,38 @@
       "outcome": "fail"
     },
     {
+      "id": "5ae1b06b7927",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-2xpw-w6gg-jr37",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.6.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "80ee0af407fd",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-gm62-xv2j-4w53",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.6.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "4b6e69b22a0e",
       "category": "vuln",
       "tool": "grype",
@@ -661,38 +693,6 @@
       "outcome": "fail"
     },
     {
-      "id": "5ae1b06b7927",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-2xpw-w6gg-jr37",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.6.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "80ee0af407fd",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-gm62-xv2j-4w53",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.6.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "cedc0a95ed3d",
       "category": "vuln",
       "tool": "grype",
@@ -741,13 +741,13 @@
       "outcome": "fail"
     },
     {
-      "id": "caa63215b95d",
+      "id": "33c51ab6e6a8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-65qm-jvmh-6pqg",
+      "rule": "GHSA-jg86-v3jv-hrpm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -757,13 +757,13 @@
       "outcome": "fail"
     },
     {
-      "id": "81dd5419f497",
+      "id": "caa63215b95d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-p4wg-p73j-c528",
+      "rule": "GHSA-65qm-jvmh-6pqg",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -789,13 +789,13 @@
       "outcome": "fail"
     },
     {
-      "id": "33c51ab6e6a8",
+      "id": "81dd5419f497",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-jg86-v3jv-hrpm",
+      "rule": "GHSA-p4wg-p73j-c528",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -917,13 +917,13 @@
       "outcome": "fail"
     },
     {
-      "id": "3efd14254836",
+      "id": "8dd405ba39c2",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112400",
+      "rule": "CVE-2026-112894",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -933,13 +933,13 @@
       "outcome": "fail"
     },
     {
-      "id": "193efbfa386f",
+      "id": "3efd14254836",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112895",
+      "rule": "CVE-2026-112400",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -965,13 +965,13 @@
       "outcome": "fail"
     },
     {
-      "id": "8dd405ba39c2",
+      "id": "193efbfa386f",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112894",
+      "rule": "CVE-2026-112895",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1733,13 +1733,13 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
+      "id": "4433c2f9af0c",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
+      "rule": "GHSA-6r8x-57c9-28j4",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1765,13 +1765,13 @@
       "outcome": "fail"
     },
     {
-      "id": "4433c2f9af0c",
+      "id": "cb192396487f",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-6r8x-57c9-28j4",
+      "rule": "GHSA-9hw9-ch79-4vh6",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1793,6 +1793,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "ee0d0b9533db",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-qccp-gfcp-xxvc",
+      "severity": "high",
+      "location": "pkg:pypi/urllib3@1.26.12",
+      "message": "urllib3 1.26.12 (python): urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+      "package": "urllib3",
+      "version": "1.26.12",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.7.0"
       ],
       "outcome": "fail"
     },
@@ -1825,22 +1841,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "ee0d0b9533db",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-qccp-gfcp-xxvc",
-      "severity": "high",
-      "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
-      "package": "urllib3",
-      "version": "1.26.12",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.7.0"
       ],
       "outcome": "fail"
     },
@@ -2209,6 +2209,38 @@
       "fix_state": "fixed",
       "fixed_in": [
         "48.0.1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "f4eba4c06d34",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6f2d88e7cfdf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
+      "package": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
       ],
       "outcome": "fail"
     },
