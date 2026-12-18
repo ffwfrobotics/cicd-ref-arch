@@ -3,7 +3,7 @@
   "app": "intake-sample",
   "image": "localhost:5000/intake-sample@sha256:f258f85f3c445155bd596d44e9f3131be0aaf9ee1b03170828c5637006d1f4d2",
   "commit": "64f185b410ee260fa83dc80ed8dec39047c05d1e",
-  "generated": "2026-12-17T05:22:48Z",
+  "generated": "2026-12-18T05:23:25Z",
   "scans": {
     "source": {
       "generated": "2026-11-23T00:52:10Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-17T05:22:48Z",
-      "commit": "ea7cab70ef4fe8a5895772e6dd48b587c559c1b9",
+      "generated": "2026-12-18T05:23:25Z",
+      "commit": "d314925efb16e8c187deb0462e9d958dba47162d",
       "image": "localhost:5000/intake-sample@sha256:f258f85f3c445155bd596d44e9f3131be0aaf9ee1b03170828c5637006d1f4d2",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-16T06:19:50Z"
+        "grype-db": "2026-12-17T06:19:49Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "ef0262a127d17e878c6f602c4caabe1394cad3a2b88d6e61fb726312edae391a"
+          "sha256": "3a6fb1fc8b048d339238eee1ce2b23c79a54277588ab0320868e7a938ecdf3cd"
         }
       }
     }
@@ -54,7 +54,8 @@
     "counts": {
       "fail": 22,
       "suppressed": 6,
-      "below-threshold": 59
+      "below-threshold": 60,
+      "no-fix-available": 3
     },
     "notes": []
   },
@@ -351,38 +352,6 @@
       "outcome": "fail"
     },
     {
-      "id": "5cb2a690df03",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
-      "message": "openssl-4.0-libcrypto 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
-      "package": "openssl-4.0-libcrypto",
-      "version": "4.0.3-r8",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "4.0.4-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "cfe4873d087b",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
-      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
-      "package": "openssl-4.0-libssl",
-      "version": "4.0.3-r8",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "4.0.4-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "c4f48770f3e4",
       "category": "vuln",
       "tool": "grype",
@@ -406,6 +375,38 @@
       "severity": "high",
       "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
       "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-121482",
+      "package": "openssl-4.0-libssl",
+      "version": "4.0.3-r8",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "4.0.4-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "5cb2a690df03",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "message": "openssl-4.0-libcrypto 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
+      "package": "openssl-4.0-libcrypto",
+      "version": "4.0.3-r8",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "4.0.4-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cfe4873d087b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
       "package": "openssl-4.0-libssl",
       "version": "4.0.3-r8",
       "fix_state": "fixed",

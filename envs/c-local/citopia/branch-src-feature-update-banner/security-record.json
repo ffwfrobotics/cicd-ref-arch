@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:540189815da8e218ee0577f7e338e484b02150c8e4141a1dd503934e8928bc64",
   "commit": "f5d365b8194dd6bbed5e5593fb4b7f780d66f3d3",
-  "generated": "2026-12-17T05:20:03Z",
+  "generated": "2026-12-18T05:20:25Z",
   "scans": {
     "source": {
       "generated": "2026-12-03T01:44:27Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-17T05:20:03Z",
-      "commit": "ea7cab70ef4fe8a5895772e6dd48b587c559c1b9",
+      "generated": "2026-12-18T05:20:25Z",
+      "commit": "d314925efb16e8c187deb0462e9d958dba47162d",
       "image": "localhost:5000/citopia@sha256:540189815da8e218ee0577f7e338e484b02150c8e4141a1dd503934e8928bc64",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-16T06:19:50Z"
+        "grype-db": "2026-12-17T06:19:49Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "6e25fbffffc466b0670de226cb87ce9a813344678506cecf90a63d6412515e03"
+          "sha256": "0ff0f8c283b448462385e873a7d4f62f1d30222b0274fd84930796ad0cff7a08"
         }
       }
     }
@@ -54,8 +54,8 @@
     "counts": {
       "suppressed": 7,
       "fail": 22,
-      "below-threshold": 367,
-      "no-fix-available": 88
+      "below-threshold": 366,
+      "no-fix-available": 90
     },
     "notes": []
   },
@@ -185,6 +185,38 @@
         "reason": "the platform renders a default-deny NetworkPolicy for every environment",
         "expires": ""
       }
+    },
+    {
+      "id": "f4eba4c06d34",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" ",
+      "package": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6f2d88e7cfdf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\"",
+      "package": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
     },
     {
       "id": "552873f3fed5",
@@ -471,38 +503,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.38.1-5+deb12u4"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "f4eba4c06d34",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
-      "package": "login",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "6f2d88e7cfdf",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): https://security-tracker.debian.org/tracker/CVE-2026-150246",
-      "package": "passwd",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
       ],
       "outcome": "fail"
     }
