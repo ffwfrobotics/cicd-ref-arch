@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-18T05:19:52Z",
+  "generated": "2026-12-19T05:19:48Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-18T05:19:52Z",
-      "commit": "d314925efb16e8c187deb0462e9d958dba47162d",
+      "generated": "2026-12-19T05:19:48Z",
+      "commit": "dda09963f090fba12d85a9b263262efd4012a8ce",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-17T06:19:49Z"
+        "grype-db": "2026-12-18T06:20:06Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "ad39744c1b07a1219acfc173d6a609b329ca3844f173dcece883a73f6f51f52c"
+          "sha256": "e2be58277bf2b4c93ea78f1ead48b115ad792874c0cb82c29ac760d8ac7f3ab2"
         }
       }
     }
@@ -741,22 +741,6 @@
       "outcome": "fail"
     },
     {
-      "id": "caa63215b95d",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-65qm-jvmh-6pqg",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "fc6bc25084e8",
       "category": "vuln",
       "tool": "grype",
@@ -796,6 +780,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "caa63215b95d",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-65qm-jvmh-6pqg",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -917,22 +917,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3efd14254836",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112400",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "256d3f58ff82",
       "category": "vuln",
       "tool": "grype",
@@ -972,6 +956,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3efd14254836",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112400",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1365,6 +1365,38 @@
       "outcome": "fail"
     },
     {
+      "id": "f4eba4c06d34",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" ",
+      "package": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6f2d88e7cfdf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\"",
+      "package": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "56ec3a77537f",
       "category": "vuln",
       "tool": "grype",
@@ -1621,38 +1653,6 @@
       "outcome": "fail"
     },
     {
-      "id": "f4eba4c06d34",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" ",
-      "package": "login",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "6f2d88e7cfdf",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\"",
-      "package": "passwd",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "bde9af326890",
       "category": "vuln",
       "tool": "grype",
@@ -1765,13 +1765,13 @@
       "outcome": "fail"
     },
     {
-      "id": "3f75374ae884",
+      "id": "cb192396487f",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-59200",
+      "rule": "GHSA-9hw9-ch79-4vh6",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1781,13 +1781,13 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
+      "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
+      "rule": "CVE-2026-59200",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",

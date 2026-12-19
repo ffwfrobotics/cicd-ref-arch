@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-18T05:23:05Z",
+  "generated": "2026-12-19T05:22:54Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-18T05:23:05Z",
-      "commit": "d314925efb16e8c187deb0462e9d958dba47162d",
+      "generated": "2026-12-19T05:22:54Z",
+      "commit": "dda09963f090fba12d85a9b263262efd4012a8ce",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-17T06:19:49Z"
+        "grype-db": "2026-12-18T06:20:06Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "453fde4e02bfaa0ac913cb4cca50601d9eb66a7477f1e18b46a2cabdda02ba37"
+          "sha256": "4851ff872f3627d739ffe2c00b216d25079a3bbb0444d3698c2c8c83a056601a"
         }
       }
     }
@@ -226,6 +226,38 @@
       "outcome": "fail"
     },
     {
+      "id": "82fcc664746a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login.defs@1%3A4.17.4-2?arch=all&distro=debian-13.7&upstream=shadow",
+      "message": "login.defs 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the ",
+      "package": "login.defs",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2defbdc8e86b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.17.4-2?arch=amd64&distro=debian-13.7&upstream=shadow",
+      "message": "passwd 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the file",
+      "package": "passwd",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "e2816c7324ab",
       "category": "vuln",
       "tool": "grype",
@@ -318,38 +350,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "82fcc664746a",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/login.defs@1%3A4.17.4-2?arch=all&distro=debian-13.7&upstream=shadow",
-      "message": "login.defs 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the ",
-      "package": "login.defs",
-      "version": "1:4.17.4-2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.17.5-0+deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "2defbdc8e86b",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/passwd@1%3A4.17.4-2?arch=amd64&distro=debian-13.7&upstream=shadow",
-      "message": "passwd 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the file",
-      "package": "passwd",
-      "version": "1:4.17.4-2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.17.5-0+deb13u1"
       ],
       "outcome": "fail"
     },
@@ -466,6 +466,22 @@
       "outcome": "fail"
     },
     {
+      "id": "c57813f27631",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
+      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
+      "package": "libssl3t64",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "efffd7977dab",
       "category": "vuln",
       "tool": "grype",
@@ -473,6 +489,22 @@
       "severity": "high",
       "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
       "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData message to an a",
+      "package": "openssl",
+      "version": "3.5.7-1~deb13u3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "3.5.10-1~deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "fd21c5709575",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-84786",
+      "severity": "high",
+      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
+      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
       "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
@@ -490,38 +522,6 @@
       "location": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
       "message": "openssl-provider-legacy 3.5.7-1~deb13u3 (deb): Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size.  Impact summary: An attacker who can submit a CMS or PKCS#7 SignedData",
       "package": "openssl-provider-legacy",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "c57813f27631",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7&upstream=openssl",
-      "message": "libssl3t64 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Poi",
-      "package": "libssl3t64",
-      "version": "3.5.7-1~deb13u3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "fd21c5709575",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-84786",
-      "severity": "high",
-      "location": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=amd64&distro=debian-13.7",
-      "message": "openssl 3.5.7-1~deb13u3 (deb): Issue summary: A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records.  Impact summary: The impact is limited to a client crash (potential Denial of Service).  CWE: CWE-476: NULL Pointe",
-      "package": "openssl",
       "version": "3.5.7-1~deb13u3",
       "fix_state": "fixed",
       "fixed_in": [
