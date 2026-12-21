@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-20T05:19:49Z",
+  "generated": "2026-12-21T05:19:46Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-20T05:19:49Z",
-      "commit": "8f1ea34943a93d0c201ed8bd9810a9f10261fd23",
+      "generated": "2026-12-21T05:19:46Z",
+      "commit": "011f5eba59ebd5ce0c34aec8fdd5762a31078996",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-19T06:18:18Z"
+        "grype-db": "2026-12-20T06:18:31Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "9f8a8b3e58ff9d710b920a441a81f727a330e1fc83e7e4d377cac02faff07f0c"
+          "sha256": "4ad93c991be29b5b10cd6b22941fbfd6273379e902ccd346bd796a0c34cfceaf"
         }
       }
     }
@@ -52,10 +52,10 @@
     "status": "warn",
     "blocking": 0,
     "counts": {
-      "fail": 132,
+      "fail": 140,
       "suppressed": 7,
-      "below-threshold": 541,
-      "no-fix-available": 114
+      "below-threshold": 540,
+      "no-fix-available": 106
     },
     "notes": []
   },
@@ -501,6 +501,22 @@
       "outcome": "fail"
     },
     {
+      "id": "3169996f15fe",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-137992",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declaration",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "e93e9eb80ecb",
       "category": "vuln",
       "tool": "grype",
@@ -513,6 +529,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c2454c4272ea",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-141595",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.11.0 contains a denial of service vulnerability in storeAtts() in lib/xmlparse.c that scans valueless default attribute declarations for every start tag. Attackers can supply XML with an internal DTD declaring many #IMPLIED attributes for one eleme",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
       ],
       "outcome": "fail"
     },
@@ -661,6 +693,22 @@
       "outcome": "fail"
     },
     {
+      "id": "fc0a8b5eff14",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-141596",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.11.0 contains a NULL pointer dereference vulnerability in doContent() in lib/xmlparse.c that mishandles parser suspension inside CDATA sections within internal general entities. Attackers can supply a crafted XML document to applications whose hand",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "69f1532d88c2",
       "category": "vuln",
       "tool": "grype",
@@ -741,13 +789,13 @@
       "outcome": "fail"
     },
     {
-      "id": "33c51ab6e6a8",
+      "id": "fc6bc25084e8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-jg86-v3jv-hrpm",
+      "rule": "GHSA-7mwm-ghpf-9vrm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -773,13 +821,13 @@
       "outcome": "fail"
     },
     {
-      "id": "fc6bc25084e8",
+      "id": "33c51ab6e6a8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-7mwm-ghpf-9vrm",
+      "rule": "GHSA-jg86-v3jv-hrpm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -917,13 +965,13 @@
       "outcome": "fail"
     },
     {
-      "id": "8dd405ba39c2",
+      "id": "256d3f58ff82",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112894",
+      "rule": "CVE-2026-112402",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -949,13 +997,13 @@
       "outcome": "fail"
     },
     {
-      "id": "256d3f58ff82",
+      "id": "8dd405ba39c2",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112402",
+      "rule": "CVE-2026-112894",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1173,6 +1221,22 @@
       "outcome": "fail"
     },
     {
+      "id": "9f100055e197",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-117610",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.9.0 contains a NULL pointer dereference vulnerability in externalEntityInitProcessor2() in lib/xmlparse.c that mishandles the XML_TOK_NONE token from empty input. Attackers who control stream chunking can force an empty non-final first parse on an ",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "bdfaf0c673e3",
       "category": "vuln",
       "tool": "grype",
@@ -1285,6 +1349,22 @@
       "outcome": "fail"
     },
     {
+      "id": "7f138b5087c5",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-118370",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.9.0 contains a signed integer overflow vulnerability in storeAtts() in lib/xmlparse.c that allows attackers to trigger out-of-bounds writes via oversized attribute counts. Attackers can supply a multi-gigabyte document with a start tag carrying ove",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "715dd8ce8a9a",
       "category": "vuln",
       "tool": "grype",
@@ -1361,6 +1441,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "1b1657849ea6",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-115506",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat through 2.9.0 contains a denial of service vulnerability because billion laughs protection in accountingDiffTolerated() in xmlparse.c detects entity amplification too late. Attackers can supply a moderately sized XML document with a large DTD and nested enti",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
       ],
       "outcome": "fail"
     },
@@ -1525,6 +1621,22 @@
       "outcome": "fail"
     },
     {
+      "id": "56111a51cb3f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-113351",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat 2.7.2 through 2.9.0 contains a denial of service vulnerability because XML_ParserReset zeroes the direct byte count but never offsets tracked heap allocations. Attackers can submit a large XML document so later documents on the same reset parser fail with XM",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "9f5f473671fc",
       "category": "vuln",
       "tool": "grype",
@@ -1617,6 +1729,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "12.1.1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "9bd6fd88f45f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-41080",
+      "severity": "high",
+      "location": "pkg:deb/debian/libexpat1@2.5.0-1%2Bdeb12u5?arch=amd64&distro=debian-12.15&upstream=expat",
+      "message": "libexpat1 2.5.0-1+deb12u5 (deb): libexpat before 2.8.0 uses insufficient entropy, and thus hash flooding can occur via a crafted XML document.",
+      "package": "libexpat1",
+      "version": "2.5.0-1+deb12u5",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.5.0-1+deb12u6"
       ],
       "outcome": "fail"
     },
@@ -1749,22 +1877,6 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
@@ -1804,6 +1916,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
