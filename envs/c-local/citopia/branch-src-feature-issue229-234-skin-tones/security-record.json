@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-21T05:19:46Z",
+  "generated": "2026-12-22T05:19:53Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-21T05:19:46Z",
-      "commit": "011f5eba59ebd5ce0c34aec8fdd5762a31078996",
+      "generated": "2026-12-22T05:19:52Z",
+      "commit": "478f78623a56a024de2b57e8a12d75315b42046a",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-20T06:18:31Z"
+        "grype-db": "2026-12-21T06:26:26Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "4ad93c991be29b5b10cd6b22941fbfd6273379e902ccd346bd796a0c34cfceaf"
+          "sha256": "29f845aa1f2061af0f0a9bf69495f881a9e4af3870b8b88b3ddc4e24ce1c773a"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 140,
       "suppressed": 7,
-      "below-threshold": 540,
+      "below-threshold": 549,
       "no-fix-available": 106
     },
     "notes": []
@@ -309,6 +309,70 @@
       "outcome": "fail"
     },
     {
+      "id": "c8813f2e1755",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-3ww4-gg4f-jr7f",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "c8813f2e1755",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-3ww4-gg4f-jr7f",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3ba590b852b8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-50782",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3ba590b852b8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2023-50782",
+      "severity": "high",
+      "location": "pkg:pypi/cryptography@38.0.4",
+      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
+      "package": "cryptography",
+      "version": "38.0.4",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "42.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "a693a6655e85",
       "category": "vuln",
       "tool": "grype",
@@ -357,38 +421,6 @@
       "outcome": "fail"
     },
     {
-      "id": "c8813f2e1755",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-3ww4-gg4f-jr7f",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "c8813f2e1755",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-3ww4-gg4f-jr7f",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "fae45ab87098",
       "category": "vuln",
       "tool": "grype",
@@ -417,38 +449,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "41.0.6"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3ba590b852b8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2023-50782",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "3ba590b852b8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2023-50782",
-      "severity": "high",
-      "location": "pkg:pypi/cryptography@38.0.4",
-      "message": "cryptography 38.0.4 (python): A flaw was found in the python-cryptography package. This issue may allow a remote attacker to decrypt captured messages in TLS servers that use RSA key exchanges, which may lead to exposure of confidential or sensitive data.",
-      "package": "cryptography",
-      "version": "38.0.4",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "42.0.0"
       ],
       "outcome": "fail"
     },
@@ -789,13 +789,13 @@
       "outcome": "fail"
     },
     {
-      "id": "fc6bc25084e8",
+      "id": "caa63215b95d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-7mwm-ghpf-9vrm",
+      "rule": "GHSA-65qm-jvmh-6pqg",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -805,13 +805,13 @@
       "outcome": "fail"
     },
     {
-      "id": "caa63215b95d",
+      "id": "fc6bc25084e8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-65qm-jvmh-6pqg",
+      "rule": "GHSA-7mwm-ghpf-9vrm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS",
+      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -917,13 +917,13 @@
       "outcome": "fail"
     },
     {
-      "id": "13021a53106d",
+      "id": "a20d938010de",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-f2g6-542v-9j58",
+      "rule": "GHSA-5xm2-6676-qcp9",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -933,13 +933,13 @@
       "outcome": "fail"
     },
     {
-      "id": "a20d938010de",
+      "id": "13021a53106d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-5xm2-6676-qcp9",
+      "rule": "GHSA-f2g6-542v-9j58",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -965,13 +965,13 @@
       "outcome": "fail"
     },
     {
-      "id": "256d3f58ff82",
+      "id": "3efd14254836",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112402",
+      "rule": "CVE-2026-112400",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -981,13 +981,13 @@
       "outcome": "fail"
     },
     {
-      "id": "3efd14254836",
+      "id": "256d3f58ff82",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112400",
+      "rule": "CVE-2026-112402",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 9.2.0 until 13.0.0, Pillow can retain a rejected GIF frame size after a decompression-bomb exception. In GifImageFile._seek, a crafted GIF can leave rejected dimensions stored after Image.DecompressionBombError; if an application catch",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1061,13 +1061,13 @@
       "outcome": "fail"
     },
     {
-      "id": "77110495fb99",
+      "id": "0c3f01243eaf",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112406",
+      "rule": "CVE-2026-112399",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1077,13 +1077,13 @@
       "outcome": "fail"
     },
     {
-      "id": "0c3f01243eaf",
+      "id": "77110495fb99",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112399",
+      "rule": "CVE-2026-112406",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1877,6 +1877,22 @@
       "outcome": "fail"
     },
     {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
@@ -1916,22 +1932,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",

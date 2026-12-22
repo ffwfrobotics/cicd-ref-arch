@@ -5,10 +5,10 @@
  "env": "dev",
  "commit": "7692958684566252f39a302d82b0bb62f294d985",
  "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
- "generated": "2026-12-21T05:21:17Z",
+ "generated": "2026-12-22T05:21:13Z",
  "counts": {
-  "satisfied": 34,
-  "not-satisfied": 6
+  "satisfied": 33,
+  "not-satisfied": 7
  },
  "coverage": {
   "automated": 31,
@@ -199,7 +199,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-20T06:18:31Z (23 h old)"
+     "found": "grype database built 2026-12-21T06:26:26Z (23 h old)"
     }
    ]
   },
@@ -215,7 +215,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-20T06:18:31Z (23 h old)"
+     "found": "grype database built 2026-12-21T06:26:26Z (23 h old)"
     }
    ]
   },
@@ -346,13 +346,13 @@
    "objective": "information obtained from the vulnerability monitoring process and control assessments is shared with [ra-05_odp.04] to help eliminate similar vulnerabilities in other systems;",
    "layer": "platform",
    "coverage": "automated",
-   "state": "satisfied",
+   "state": "not-satisfied",
    "reason": "The owner releases assessment packages to IT Security from the dashboard (release log in the compliance repo).",
    "evidence": [
     {
      "selector": "release:within_days=30",
-     "holds": true,
-     "found": "release demo-20261120T052437Z to IT Security on 2026-11-20"
+     "holds": false,
+     "found": "nothing released to IT Security in the last 30 days"
     }
    ]
   },
@@ -368,7 +368,7 @@
     {
      "selector": "vuln-db:max_age_h=48",
      "holds": true,
-     "found": "grype database built 2026-12-20T06:18:31Z (23 h old)"
+     "found": "grype database built 2026-12-21T06:26:26Z (23 h old)"
     }
    ]
   },
@@ -707,17 +707,17 @@
   {
    "layer": "platform",
    "component": "cicd-ref-arch",
-   "path": "/runner/work/16602d64c7acc423/hostexecutor/oscal/platform.yaml"
+   "path": "/runner/work/43ee088028440bbe/hostexecutor/oscal/platform.yaml"
   },
   {
    "layer": "instance",
    "component": "ffwf-instance",
-   "path": "/runner/work/16602d64c7acc423/hostexecutor/oscal/instance.yaml"
+   "path": "/runner/work/43ee088028440bbe/hostexecutor/oscal/instance.yaml"
   },
   {
    "layer": "sysadmin",
    "component": "demo-owner",
-   "path": "/runner/work/16602d64c7acc423/hostexecutor/.compliance/apps/demo/component.yaml"
+   "path": "/runner/work/43ee088028440bbe/hostexecutor/.compliance/apps/demo/component.yaml"
   }
  ]
 }
