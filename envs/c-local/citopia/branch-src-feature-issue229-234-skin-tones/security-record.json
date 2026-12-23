@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-22T05:19:53Z",
+  "generated": "2026-12-23T05:19:55Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-22T05:19:52Z",
-      "commit": "478f78623a56a024de2b57e8a12d75315b42046a",
+      "generated": "2026-12-23T05:19:55Z",
+      "commit": "277e7951be0ad74da5253f3847b4c371b2f31e5f",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-21T06:26:26Z"
+        "grype-db": "2026-12-22T06:20:55Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "29f845aa1f2061af0f0a9bf69495f881a9e4af3870b8b88b3ddc4e24ce1c773a"
+          "sha256": "557428851c53f37882617135d0b86d8386cc40045587aee00c3a4f59f509c1ff"
         }
       }
     }
@@ -805,13 +805,13 @@
       "outcome": "fail"
     },
     {
-      "id": "fc6bc25084e8",
+      "id": "33c51ab6e6a8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-7mwm-ghpf-9vrm",
+      "rule": "GHSA-jg86-v3jv-hrpm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
+      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -821,13 +821,13 @@
       "outcome": "fail"
     },
     {
-      "id": "33c51ab6e6a8",
+      "id": "fc6bc25084e8",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-jg86-v3jv-hrpm",
+      "rule": "GHSA-7mwm-ghpf-9vrm",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -981,13 +981,13 @@
       "outcome": "fail"
     },
     {
-      "id": "256d3f58ff82",
+      "id": "8dd405ba39c2",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112402",
+      "rule": "CVE-2026-112894",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -997,13 +997,13 @@
       "outcome": "fail"
     },
     {
-      "id": "8dd405ba39c2",
+      "id": "256d3f58ff82",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112894",
+      "rule": "CVE-2026-112402",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1877,22 +1877,6 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
@@ -1932,6 +1916,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
