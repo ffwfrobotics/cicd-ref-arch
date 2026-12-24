@@ -3,7 +3,7 @@
   "app": "dashboard",
   "image": "localhost:5000/dashboard@sha256:09c94ac711e9ec8ef50367f0ffa975fa490ac35c4c8ee24322be88e1063add44",
   "commit": "eac0cbaaeacaa6e876bcd2f96abc77d709175607",
-  "generated": "2026-12-23T05:20:55Z",
+  "generated": "2026-12-24T05:22:14Z",
   "scans": {
     "source": {
       "generated": "2026-12-05T02:17:13Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-23T05:20:55Z",
-      "commit": "277e7951be0ad74da5253f3847b4c371b2f31e5f",
+      "generated": "2026-12-24T05:22:14Z",
+      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
       "image": "localhost:5000/dashboard@sha256:09c94ac711e9ec8ef50367f0ffa975fa490ac35c4c8ee24322be88e1063add44",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-22T06:20:55Z"
+        "grype-db": "2026-12-23T06:20:21Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "3a46a5b806727218e87534ff892e6f08dc82e9bc72c4f8852387ef2a9d1531ed"
+          "sha256": "b54ee9fccb39e5db19796fdaf0f3a8115612429ef8cedff8a66a08490e728a9f"
         }
       }
     }
@@ -53,9 +53,8 @@
     "blocking": 0,
     "counts": {
       "suppressed": 8,
-      "below-threshold": 17,
-      "no-fix-available": 1,
-      "fail": 6
+      "below-threshold": 28,
+      "fail": 9
     },
     "notes": []
   },
@@ -180,6 +179,54 @@
         "reason": "the platform renders a default-deny NetworkPolicy for every environment",
         "expires": ""
       }
+    },
+    {
+      "id": "146104541db1",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44@2.44-r32?arch=x86_64&distro=wolfi-20230201",
+      "message": "glibc-2.44 2.44-r32 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44",
+      "version": "2.44-r32",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a843e2c1d920",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r32?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "glibc-2.44-locale-posix 2.44-r32 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44-locale-posix",
+      "version": "2.44-r32",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "399724fe2ffa",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/ld-linux-2.44@2.44-r32?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "ld-linux-2.44 2.44-r32 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "ld-linux-2.44",
+      "version": "2.44-r32",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
     },
     {
       "id": "3bbfefcb1fad",

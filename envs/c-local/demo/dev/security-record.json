@@ -3,7 +3,7 @@
   "app": "demo",
   "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
   "commit": "7692958684566252f39a302d82b0bb62f294d985",
-  "generated": "2026-12-23T05:21:32Z",
+  "generated": "2026-12-24T05:22:45Z",
   "scans": {
     "source": {
       "generated": "2026-11-22T23:55:27Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-23T05:21:12Z",
-      "commit": "277e7951be0ad74da5253f3847b4c371b2f31e5f",
+      "generated": "2026-12-24T05:22:35Z",
+      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
       "image": "localhost:5000/demo@sha256:2410c183a9c2b581516026af88e8c73afa156d060590da72768237f859b5685a",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-22T06:20:55Z"
+        "grype-db": "2026-12-23T06:20:21Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "066092f233ff302ea28b73a25e6a6c72be5d4103c28c894042a62188a1e458a3"
+          "sha256": "8219ed08849d2302359a48745b4c1a3bd2b84c7ed55673896ecb55afea0f0e21"
         }
       }
     }
@@ -53,9 +53,8 @@
     "blocking": 0,
     "counts": {
       "suppressed": 8,
-      "below-threshold": 73,
-      "fail": 25,
-      "no-fix-available": 1
+      "below-threshold": 96,
+      "fail": 27
     },
     "notes": []
   },
@@ -72,8 +71,8 @@
       "test": "external/TEN-142960-b3426e",
       "title": "HSTS Missing From HTTPS Server (RFC 6797)",
       "check": "endpoint",
-      "result": "fail",
-      "detail": "https://demo-dev.c-local.k.ffwf.net/: TimeoutError: The read operation timed out",
+      "result": "pass",
+      "detail": "https://demo-dev.c-local.k.ffwf.net/: Strict-Transport-Security: max-age=31536000; includeSubDomains",
       "source": "tenable-csv"
     }
   ],
@@ -327,6 +326,54 @@
       "outcome": "fail"
     },
     {
+      "id": "2084f92655d3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44@2.44-r24?arch=x86_64&distro=wolfi-20230201",
+      "message": "glibc-2.44 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "37d5b7735f38",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r24?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "glibc-2.44-locale-posix 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44-locale-posix",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a46d7b17cdd2",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/ld-linux-2.44@2.44-r24?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "ld-linux-2.44 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "ld-linux-2.44",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "36bac8b7547f",
       "category": "vuln",
       "tool": "grype",
@@ -375,22 +422,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3d9088b24ab9",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-121482",
-      "severity": "high",
-      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
-      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-121482",
-      "package": "openssl-4.0-libssl",
-      "version": "4.0.3-r8",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "4.0.4-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "5cb2a690df03",
       "category": "vuln",
       "tool": "grype",
@@ -399,6 +430,22 @@
       "location": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
       "message": "openssl-4.0-libcrypto 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
       "package": "openssl-4.0-libcrypto",
+      "version": "4.0.3-r8",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "4.0.4-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3d9088b24ab9",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-121482",
+      "package": "openssl-4.0-libssl",
       "version": "4.0.3-r8",
       "fix_state": "fixed",
       "fixed_in": [
@@ -580,19 +627,6 @@
       "fixed_in": [
         "4.0.4-r0"
       ],
-      "outcome": "fail"
-    },
-    {
-      "id": "e2a20f26a4da",
-      "category": "external",
-      "tool": "ledger",
-      "rule": "external/TEN-142960-b3426e",
-      "severity": "medium",
-      "location": "demo.c-local.k.ffwf.net:443",
-      "message": "HSTS Missing From HTTPS Server (RFC 6797): https://demo-dev.c-local.k.ffwf.net/: TimeoutError: The read operation timed out",
-      "check": "endpoint",
-      "ledger_id": "TEN-142960-b3426e",
-      "unknown": true,
       "outcome": "fail"
     }
   ]

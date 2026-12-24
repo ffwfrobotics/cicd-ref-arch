@@ -3,7 +3,7 @@
   "app": "dashboard",
   "image": "localhost:5000/dashboard@sha256:436b6f06847b2565a3fa40ea31b947e1a99c2e7dc6a85adca371f6378b57f81b",
   "commit": "55112ae8d0761717fcb5eb475e680ba7c0967b02",
-  "generated": "2026-12-23T05:21:03Z",
+  "generated": "2026-12-24T05:22:25Z",
   "scans": {
     "source": {
       "generated": "2026-11-24T18:27:25Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-23T05:21:02Z",
-      "commit": "277e7951be0ad74da5253f3847b4c371b2f31e5f",
+      "generated": "2026-12-24T05:22:25Z",
+      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
       "image": "localhost:5000/dashboard@sha256:436b6f06847b2565a3fa40ea31b947e1a99c2e7dc6a85adca371f6378b57f81b",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-22T06:20:55Z"
+        "grype-db": "2026-12-23T06:20:21Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "b5fe05582310b1b7cc7ddf3635e5c0cf55ae9d0dcd932c52d16a8738dd0bc8cc"
+          "sha256": "f9bbcf398fe963272ff408258619d0940cc5f40212a72a3daa748f707f5a3ade"
         }
       }
     }
@@ -50,12 +50,11 @@
     "env": "prod",
     "mode": "enforce",
     "status": "fail",
-    "blocking": 24,
+    "blocking": 27,
     "counts": {
       "suppressed": 8,
-      "below-threshold": 73,
-      "fail": 24,
-      "no-fix-available": 1
+      "below-threshold": 96,
+      "fail": 27
     },
     "notes": []
   },
@@ -310,6 +309,54 @@
       "outcome": "fail"
     },
     {
+      "id": "2084f92655d3",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44@2.44-r24?arch=x86_64&distro=wolfi-20230201",
+      "message": "glibc-2.44 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "37d5b7735f38",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r24?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "glibc-2.44-locale-posix 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "glibc-2.44-locale-posix",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "a46d7b17cdd2",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-146837",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/ld-linux-2.44@2.44-r24?arch=x86_64&distro=wolfi-20230201&upstream=glibc-2.44",
+      "message": "ld-linux-2.44 2.44-r24 (apk): https://images.chainguard.dev/security/CVE-2026-146837",
+      "package": "ld-linux-2.44",
+      "version": "2.44-r24",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.44-r38"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "36bac8b7547f",
       "category": "vuln",
       "tool": "grype",
@@ -358,22 +405,6 @@
       "outcome": "fail"
     },
     {
-      "id": "3d9088b24ab9",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-121482",
-      "severity": "high",
-      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
-      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-121482",
-      "package": "openssl-4.0-libssl",
-      "version": "4.0.3-r8",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "4.0.4-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "5cb2a690df03",
       "category": "vuln",
       "tool": "grype",
@@ -382,6 +413,22 @@
       "location": "pkg:apk/wolfi/openssl-4.0-libcrypto@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
       "message": "openssl-4.0-libcrypto 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-84786",
       "package": "openssl-4.0-libcrypto",
+      "version": "4.0.3-r8",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "4.0.4-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "3d9088b24ab9",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-121482",
+      "severity": "high",
+      "location": "pkg:apk/wolfi/openssl-4.0-libssl@4.0.3-r8?arch=x86_64&distro=wolfi-20230201&upstream=openssl-4.0",
+      "message": "openssl-4.0-libssl 4.0.3-r8 (apk): https://images.chainguard.dev/security/CVE-2026-121482",
+      "package": "openssl-4.0-libssl",
       "version": "4.0.3-r8",
       "fix_state": "fixed",
       "fixed_in": [
