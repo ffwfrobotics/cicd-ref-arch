@@ -3,7 +3,7 @@
   "app": "dashboard",
   "image": "localhost:5000/dashboard@sha256:436b6f06847b2565a3fa40ea31b947e1a99c2e7dc6a85adca371f6378b57f81b",
   "commit": "55112ae8d0761717fcb5eb475e680ba7c0967b02",
-  "generated": "2026-12-24T05:22:25Z",
+  "generated": "2026-12-25T05:21:15Z",
   "scans": {
     "source": {
       "generated": "2026-11-24T18:27:25Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-24T05:22:25Z",
-      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
+      "generated": "2026-12-25T05:21:15Z",
+      "commit": "de6ad49d859f3e26ccec5258fe2e6ec9bc418cc6",
       "image": "localhost:5000/dashboard@sha256:436b6f06847b2565a3fa40ea31b947e1a99c2e7dc6a85adca371f6378b57f81b",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-23T06:20:21Z"
+        "grype-db": "2026-12-24T06:22:58Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "f9bbcf398fe963272ff408258619d0940cc5f40212a72a3daa748f707f5a3ade"
+          "sha256": "77def7ef392036b766ec2f16afc9b1f94e7dcdf1d3efc048499f5cab5137e122"
         }
       }
     }
@@ -53,8 +53,9 @@
     "blocking": 27,
     "counts": {
       "suppressed": 8,
-      "below-threshold": 96,
-      "fail": 27
+      "below-threshold": 98,
+      "fail": 27,
+      "no-fix-available": 2
     },
     "notes": []
   },

@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-24T05:20:58Z",
+  "generated": "2026-12-25T05:20:00Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-24T05:20:58Z",
-      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
+      "generated": "2026-12-25T05:20:00Z",
+      "commit": "de6ad49d859f3e26ccec5258fe2e6ec9bc418cc6",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-23T06:20:21Z"
+        "grype-db": "2026-12-24T06:22:58Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "adc242ad5ba7d962c8eb063abb7d0c73606d29f4b601e1d5c79f9944fe76fcb6"
+          "sha256": "676cf6c1a192acaf0becd6e492763fdd511d028f318c57513cd292225edf74e3"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 140,
       "suppressed": 7,
-      "below-threshold": 550,
+      "below-threshold": 554,
       "no-fix-available": 108
     },
     "notes": []
@@ -613,13 +613,13 @@
       "outcome": "fail"
     },
     {
-      "id": "5ae1b06b7927",
+      "id": "80ee0af407fd",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-2xpw-w6gg-jr37",
+      "rule": "GHSA-gm62-xv2j-4w53",
       "severity": "high",
       "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
+      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
       "package": "urllib3",
       "version": "1.26.12",
       "fix_state": "fixed",
@@ -629,13 +629,13 @@
       "outcome": "fail"
     },
     {
-      "id": "80ee0af407fd",
+      "id": "5ae1b06b7927",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-gm62-xv2j-4w53",
+      "rule": "GHSA-2xpw-w6gg-jr37",
       "severity": "high",
       "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
+      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
       "package": "urllib3",
       "version": "1.26.12",
       "fix_state": "fixed",
@@ -917,13 +917,13 @@
       "outcome": "fail"
     },
     {
-      "id": "13021a53106d",
+      "id": "a20d938010de",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-f2g6-542v-9j58",
+      "rule": "GHSA-5xm2-6676-qcp9",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
+      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -933,13 +933,13 @@
       "outcome": "fail"
     },
     {
-      "id": "a20d938010de",
+      "id": "13021a53106d",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-5xm2-6676-qcp9",
+      "rule": "GHSA-f2g6-542v-9j58",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: APNG background disposal allocates full canvas before decompression bomb check",
+      "message": "pillow 11.3.0 (python): Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1061,13 +1061,13 @@
       "outcome": "fail"
     },
     {
-      "id": "77110495fb99",
+      "id": "0c3f01243eaf",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112406",
+      "rule": "CVE-2026-112399",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1077,13 +1077,13 @@
       "outcome": "fail"
     },
     {
-      "id": "0c3f01243eaf",
+      "id": "77110495fb99",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-112399",
+      "rule": "CVE-2026-112406",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 8.1.0 until 13.0.0, Pillow can allocate an APNG disposal background at the full canvas size before applying the decompression-bomb check. A crafted APNG with a small first frame, a very large declared canvas, and background disposal or",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can enter an infinite loop while rewriting PDF pages. PdfParser.rewrite_pages() follows Parent relationships without detecting a cycle in the page tree. An attacker can supply a cyclic PDF to an application t",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1285,6 +1285,38 @@
       "outcome": "fail"
     },
     {
+      "id": "f4eba4c06d34",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" ",
+      "package": "login",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "6f2d88e7cfdf",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
+      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\"",
+      "package": "passwd",
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.13.1+dfsg1-0+deb12u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "02028a7d0a82",
       "category": "vuln",
       "tool": "grype",
@@ -1457,38 +1489,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "2.5.0-1+deb12u6"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "f4eba4c06d34",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/login@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "login 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" ",
-      "package": "login",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "6f2d88e7cfdf",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/passwd@1%3A4.13%2Bdfsg1-1%2Bdeb12u2?arch=amd64&distro=debian-12.15&upstream=shadow",
-      "message": "passwd 1:4.13+dfsg1-1+deb12u2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\"",
-      "package": "passwd",
-      "version": "1:4.13+dfsg1-1+deb12u2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.13.1+dfsg1-0+deb12u1"
       ],
       "outcome": "fail"
     },
@@ -1877,22 +1877,6 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "12.3.0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
@@ -1916,6 +1900,22 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "12.3.0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "cb192396487f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-9hw9-ch79-4vh6",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",

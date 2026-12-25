@@ -3,7 +3,7 @@
   "app": "hello",
   "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
   "commit": "8b9da1b6e440bcf24d7ae49a4af7208e1f89552b",
-  "generated": "2026-12-24T05:24:44Z",
+  "generated": "2026-12-25T05:23:35Z",
   "scans": {
     "source": {
       "generated": "2026-12-04T22:15:15Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-24T05:24:44Z",
-      "commit": "ba7d82fd6863d2e92d68cefd3e60c3e6e0b8ce43",
+      "generated": "2026-12-25T05:23:35Z",
+      "commit": "de6ad49d859f3e26ccec5258fe2e6ec9bc418cc6",
       "image": "localhost:5000/hello@sha256:fdb0b5135275cd4205d2d67c2685fca2290cebd1a1b9596021da906851f79248",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-23T06:20:21Z"
+        "grype-db": "2026-12-24T06:22:58Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "d5f525b47900772e94cbfb14ef58bae517aef2e120630187e2d23c192ce3872d"
+          "sha256": "0e16b2263307fb3acfe6b497c643b14afdc9deddb3f48508ad5e6be19e8860ea"
         }
       }
     }
@@ -178,6 +178,38 @@
       "outcome": "fail"
     },
     {
+      "id": "82fcc664746a",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/login.defs@1%3A4.17.4-2?arch=all&distro=debian-13.7&upstream=shadow",
+      "message": "login.defs 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the ",
+      "package": "login.defs",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "2defbdc8e86b",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-150246",
+      "severity": "high",
+      "location": "pkg:deb/debian/passwd@1%3A4.17.4-2?arch=amd64&distro=debian-13.7&upstream=shadow",
+      "message": "passwd 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the file",
+      "package": "passwd",
+      "version": "1:4.17.4-2",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1:4.17.5-0+deb13u1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "8fdf977d63b1",
       "category": "vuln",
       "tool": "grype",
@@ -222,38 +254,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.10-1~deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "82fcc664746a",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/login.defs@1%3A4.17.4-2?arch=all&distro=debian-13.7&upstream=shadow",
-      "message": "login.defs 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the ",
-      "package": "login.defs",
-      "version": "1:4.17.4-2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.17.5-0+deb13u1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "2defbdc8e86b",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-150246",
-      "severity": "high",
-      "location": "pkg:deb/debian/passwd@1%3A4.17.4-2?arch=amd64&distro=debian-13.7&upstream=shadow",
-      "message": "passwd 1:4.17.4-2 (deb): A flaw was found in shadow-utils. The prefix option processing in the account management utilities scans the full command line for the \"--prefix\" option before parsing their normal options, and confuses an attacker-controlled argument that begins with \"--prefix=\" as the file",
-      "package": "passwd",
-      "version": "1:4.17.4-2",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1:4.17.5-0+deb13u1"
       ],
       "outcome": "fail"
     },
