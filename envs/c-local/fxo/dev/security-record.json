@@ -3,7 +3,7 @@
   "app": "fxo",
   "image": "localhost:5000/fxo@sha256:0ee8f95418b976002cd5807f4eaffc0582feec4f0d0f6ed12f4b48ae601ff606",
   "commit": "f9bdd2d8ad5259712615061127f7478ac38d577a",
-  "generated": "2026-12-26T05:24:14Z",
+  "generated": "2026-12-27T05:22:37Z",
   "scans": {
     "source": {
       "generated": "2026-11-23T01:37:05Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-26T05:24:14Z",
-      "commit": "05c5235fdaafd22427bbc0e015b049e76ad19be0",
+      "generated": "2026-12-27T05:22:37Z",
+      "commit": "c2ea15cd3b26075b6c1722655c8e8e23e727e554",
       "image": "localhost:5000/fxo@sha256:0ee8f95418b976002cd5807f4eaffc0582feec4f0d0f6ed12f4b48ae601ff606",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-25T06:20:05Z"
+        "grype-db": "2026-12-26T06:18:44Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "baa639cc8ce7f5df5b10102cb0fd33473d6ccbd9ae7fe30eaad1e732367199ce"
+          "sha256": "69ae3924922652750c3f78b3337e8f141b18556355fd052309c46dc5540b3af0"
         }
       }
     }
@@ -480,6 +480,22 @@
       "outcome": "fail"
     },
     {
+      "id": "9d3969c0c94c",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-66046",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
+      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-66046",
+      "package": "libexpat",
+      "version": "2.7.5-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.8.4-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "511c1e078972",
       "category": "vuln",
       "tool": "grype",
@@ -572,22 +588,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "8.23.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "9d3969c0c94c",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-66046",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
-      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-66046",
-      "package": "libexpat",
-      "version": "2.7.5-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.8.4-r0"
       ],
       "outcome": "fail"
     },
@@ -1120,22 +1120,6 @@
       "outcome": "fail"
     },
     {
-      "id": "071eece7c20d",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-87861",
-      "severity": "critical",
-      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
-      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
-      "package": "curl",
-      "version": "8.17.0-r1",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "8.23.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "8b32a93fc0a3",
       "category": "vuln",
       "tool": "grype",
@@ -1144,6 +1128,22 @@
       "location": "pkg:apk/alpine/libcurl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4&upstream=curl",
       "message": "libcurl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-86414",
       "package": "libcurl",
+      "version": "8.17.0-r1",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "8.23.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "071eece7c20d",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-87861",
+      "severity": "critical",
+      "location": "pkg:apk/alpine/curl@8.17.0-r1?arch=x86_64&distro=alpine-3.23.4",
+      "message": "curl 8.17.0-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-87861",
+      "package": "curl",
       "version": "8.17.0-r1",
       "fix_state": "fixed",
       "fixed_in": [
@@ -2000,6 +2000,22 @@
       "outcome": "fail"
     },
     {
+      "id": "76d45bdcbe0f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-93990",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
+      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-93990",
+      "package": "libexpat",
+      "version": "2.7.5-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.8.5-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "dbf115e11013",
       "category": "vuln",
       "tool": "grype",
@@ -2156,6 +2172,22 @@
       "fix_state": "fixed",
       "fixed_in": [
         "8.22.0-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
+      "id": "1444d18edf0e",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-77214",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
+      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-77214",
+      "package": "libexpat",
+      "version": "2.7.5-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.9.0-r0"
       ],
       "outcome": "fail"
     },
@@ -2368,22 +2400,6 @@
       "outcome": "fail"
     },
     {
-      "id": "1444d18edf0e",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-77214",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
-      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-77214",
-      "package": "libexpat",
-      "version": "2.7.5-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.9.0-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
       "id": "781aa0b4b65f",
       "category": "vuln",
       "tool": "grype",
@@ -2460,22 +2476,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.9-r1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "76d45bdcbe0f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-93990",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
-      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-93990",
-      "package": "libexpat",
-      "version": "2.7.5-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.8.5-r0"
       ],
       "outcome": "fail"
     },
@@ -2864,6 +2864,22 @@
       "outcome": "fail"
     },
     {
+      "id": "1fbe24f0b073",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-9947",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4",
+      "message": "libxslt 1.1.43-r3 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9947",
+      "package": "libxslt",
+      "version": "1.1.43-r3",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1.1.43-r4"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "c032360ec01f",
       "category": "vuln",
       "tool": "grype",
@@ -2892,22 +2908,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.9-r1"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "1fbe24f0b073",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-9947",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libxslt@1.1.43-r3?arch=x86_64&distro=alpine-3.23.4",
-      "message": "libxslt 1.1.43-r3 (apk): https://security.alpinelinux.org/vuln/CVE-2026-9947",
-      "package": "libxslt",
-      "version": "1.1.43-r3",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1.1.43-r4"
       ],
       "outcome": "fail"
     },
