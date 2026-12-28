@@ -3,7 +3,7 @@
   "app": "mcrogueface",
   "image": "localhost:5000/mcrogueface@sha256:48b9ebb5acc1f2b58347a10e7e35705dffc5be79f05bd5f0fb199b5a03a4f4c4",
   "commit": "7a870d518d3f80e185041b49507220156eb5bebf",
-  "generated": "2026-12-27T05:23:53Z",
+  "generated": "2026-12-28T05:23:36Z",
   "scans": {
     "source": {
       "generated": "2026-12-14T16:37:29Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-27T05:23:53Z",
-      "commit": "c2ea15cd3b26075b6c1722655c8e8e23e727e554",
+      "generated": "2026-12-28T05:23:36Z",
+      "commit": "7b64186bbe30095994ff45c0a5ea29ab8a5fbb0e",
       "image": "localhost:5000/mcrogueface@sha256:48b9ebb5acc1f2b58347a10e7e35705dffc5be79f05bd5f0fb199b5a03a4f4c4",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-26T06:18:44Z"
+        "grype-db": "2026-12-27T06:18:46Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "1412ec7052321bf039d119e50fac122ece21fff3f6ae15be695327c456c2cdb1"
+          "sha256": "4dcdd26806798f2cab519b2fb54916cc84510bb937386cca1aaf4af71f0845d3"
         }
       }
     }
@@ -204,13 +204,13 @@
       "outcome": "fail"
     },
     {
-      "id": "a25d82ceec32",
+      "id": "f78b4367c0aa",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-121810",
+      "rule": "CVE-2026-113425",
       "severity": "critical",
       "location": "pkg:apk/alpine/nginx@1.30.6-r1?arch=x86_64&distro=alpine-3.24.2",
-      "message": "nginx 1.30.6-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-121810",
+      "message": "nginx 1.30.6-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-113425",
       "package": "nginx",
       "version": "1.30.6-r1",
       "fix_state": "fixed",
@@ -220,13 +220,13 @@
       "outcome": "fail"
     },
     {
-      "id": "f78b4367c0aa",
+      "id": "a25d82ceec32",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-113425",
+      "rule": "CVE-2026-121810",
       "severity": "critical",
       "location": "pkg:apk/alpine/nginx@1.30.6-r1?arch=x86_64&distro=alpine-3.24.2",
-      "message": "nginx 1.30.6-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-113425",
+      "message": "nginx 1.30.6-r1 (apk): https://security.alpinelinux.org/vuln/CVE-2026-121810",
       "package": "nginx",
       "version": "1.30.6-r1",
       "fix_state": "fixed",
@@ -300,6 +300,22 @@
       "outcome": "fail"
     },
     {
+      "id": "306efcb782df",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-85091",
+      "severity": "high",
+      "location": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.2",
+      "message": "zlib 1.3.2-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-85091",
+      "package": "zlib",
+      "version": "1.3.2-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "1.3.2-r1"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "449a07ec6d5b",
       "category": "vuln",
       "tool": "grype",
@@ -328,22 +344,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "1.2.6-r3"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "306efcb782df",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-85091",
-      "severity": "high",
-      "location": "pkg:apk/alpine/zlib@1.3.2-r0?arch=x86_64&distro=alpine-3.24.2",
-      "message": "zlib 1.3.2-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-85091",
-      "package": "zlib",
-      "version": "1.3.2-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "1.3.2-r1"
       ],
       "outcome": "fail"
     },
