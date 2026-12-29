@@ -3,7 +3,7 @@
   "app": "mcrogueface",
   "image": "localhost:5000/mcrogueface@sha256:fb8f684f99185dcdc1908b03ce5bc66cc8fc88e7715d93f71e69e507b83df9e6",
   "commit": "97ac1f76a31775c44df6ac89dff73cf1653c92ad",
-  "generated": "2026-12-28T05:23:28Z",
+  "generated": "2026-12-29T05:23:34Z",
   "scans": {
     "source": {
       "generated": "2026-12-13T14:54:00Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-28T05:23:28Z",
-      "commit": "7b64186bbe30095994ff45c0a5ea29ab8a5fbb0e",
+      "generated": "2026-12-29T05:23:34Z",
+      "commit": "0718653e7d8789e105158291e8c80e9497812199",
       "image": "localhost:5000/mcrogueface@sha256:fb8f684f99185dcdc1908b03ce5bc66cc8fc88e7715d93f71e69e507b83df9e6",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-27T06:18:46Z"
+        "grype-db": "2026-12-28T06:27:11Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "c57c7db4a915b629689fa8222bc5341665d0112d4b814e24f5cc2121c23ddd00"
+          "sha256": "412a868c489bb7e0d560d1284a641a6ec26061c6e390f6be975e84971217bfcc"
         }
       }
     }
@@ -2125,6 +2125,22 @@
       "outcome": "fail"
     },
     {
+      "id": "db168b4756e4",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-45186",
+      "severity": "high",
+      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
+      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-45186",
+      "package": "libexpat",
+      "version": "2.7.5-r0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "2.8.1-r0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "0749006aebf3",
       "category": "vuln",
       "tool": "grype",
@@ -2233,22 +2249,6 @@
       "fix_state": "fixed",
       "fixed_in": [
         "3.5.10-r0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "db168b4756e4",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-45186",
-      "severity": "high",
-      "location": "pkg:apk/alpine/libexpat@2.7.5-r0?arch=x86_64&distro=alpine-3.23.4&upstream=expat",
-      "message": "libexpat 2.7.5-r0 (apk): https://security.alpinelinux.org/vuln/CVE-2026-45186",
-      "package": "libexpat",
-      "version": "2.7.5-r0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "2.8.1-r0"
       ],
       "outcome": "fail"
     },
