@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2026-12-29T05:19:39Z",
+  "generated": "2026-12-30T05:19:48Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2026-12-29T05:19:39Z",
-      "commit": "0718653e7d8789e105158291e8c80e9497812199",
+      "generated": "2026-12-30T05:19:48Z",
+      "commit": "ce440030324b046e816eaea9b152dc7b9aa982bf",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-28T06:27:11Z"
+        "grype-db": "2026-12-29T06:20:37Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "d4fb5863a253bca3ab1c4db28ac83add540a03a975052eed689d3de3be1a7aae"
+          "sha256": "04b146198e2798371693f25f661028f67aecaf41310f873591e2dfad78f82917"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 140,
       "suppressed": 7,
-      "below-threshold": 568,
+      "below-threshold": 570,
       "no-fix-available": 114
     },
     "notes": []
@@ -789,6 +789,22 @@
       "outcome": "fail"
     },
     {
+      "id": "81dd5419f497",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-p4wg-p73j-c528",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "caa63215b95d",
       "category": "vuln",
       "tool": "grype",
@@ -828,22 +844,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "81dd5419f497",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-p4wg-p73j-c528",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -965,6 +965,22 @@
       "outcome": "fail"
     },
     {
+      "id": "193efbfa386f",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112895",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "3efd14254836",
       "category": "vuln",
       "tool": "grype",
@@ -1004,22 +1020,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "193efbfa386f",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112895",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow can exhaust resources while parsing an existing PDF during an append operation. PdfParser follows page-tree child references without cycle or duplication tracking and follows previous-trailer chains with only",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1893,13 +1893,13 @@
       "outcome": "fail"
     },
     {
-      "id": "3f75374ae884",
+      "id": "cb192396487f",
       "category": "vuln",
       "tool": "grype",
-      "rule": "CVE-2026-59200",
+      "rule": "GHSA-9hw9-ch79-4vh6",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
+      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -1909,13 +1909,13 @@
       "outcome": "fail"
     },
     {
-      "id": "cb192396487f",
+      "id": "3f75374ae884",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-9hw9-ch79-4vh6",
+      "rule": "CVE-2026-59200",
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 12.3.0, PdfParser.PdfStream.decode() in PIL/PdfParser.py calls zlib.decompress() with bufsize set to the PDF stream Length field without bounding the decompressed output size, allowing a crafted FlateDecode PDF stream to ex",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
