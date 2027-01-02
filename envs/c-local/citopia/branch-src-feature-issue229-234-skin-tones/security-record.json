@@ -3,7 +3,7 @@
   "app": "citopia",
   "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
   "commit": "892929bfcb9f4c9fca50496f4d7df1bd2fd44eaf",
-  "generated": "2027-01-01T05:22:48Z",
+  "generated": "2027-01-02T05:20:31Z",
   "scans": {
     "source": {
       "generated": "2026-12-01T21:37:41Z",
@@ -30,18 +30,18 @@
       }
     },
     "image": {
-      "generated": "2027-01-01T05:22:48Z",
-      "commit": "8a2a74e67059e1b4a3f2b31a55b68e13d8372922",
+      "generated": "2027-01-02T05:20:30Z",
+      "commit": "3975830bcc884dd02e0b09c2efc3fe9c2f21c1cd",
       "image": "localhost:5000/citopia@sha256:689c752223e163f44b781bee12aad9f43b8bd5c8a21398152efb9281dcd95be1",
       "tools": {
         "syft": "(SBOM kept from the build)",
         "grype": "6",
-        "grype-db": "2026-12-31T06:20:45Z"
+        "grype-db": "2027-01-01T06:21:09Z"
       },
       "evidence": {
         "grype": {
           "file": "grype.json",
-          "sha256": "ae17d88fa8fde6ac5e9be6276befae49ffeb57b94c12ec2d8a7b3255ebf11f29"
+          "sha256": "571890528d33cace1a6829ee531c7568c052b04c84a046ed3aa77d4ee0cf9c38"
         }
       }
     }
@@ -54,7 +54,7 @@
     "counts": {
       "fail": 140,
       "suppressed": 7,
-      "below-threshold": 584,
+      "below-threshold": 598,
       "no-fix-available": 116
     },
     "notes": []
@@ -613,13 +613,13 @@
       "outcome": "fail"
     },
     {
-      "id": "5ae1b06b7927",
+      "id": "80ee0af407fd",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-2xpw-w6gg-jr37",
+      "rule": "GHSA-gm62-xv2j-4w53",
       "severity": "high",
       "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
+      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
       "package": "urllib3",
       "version": "1.26.12",
       "fix_state": "fixed",
@@ -629,13 +629,13 @@
       "outcome": "fail"
     },
     {
-      "id": "80ee0af407fd",
+      "id": "5ae1b06b7927",
       "category": "vuln",
       "tool": "grype",
-      "rule": "GHSA-gm62-xv2j-4w53",
+      "rule": "GHSA-2xpw-w6gg-jr37",
       "severity": "high",
       "location": "pkg:pypi/urllib3@1.26.12",
-      "message": "urllib3 1.26.12 (python): urllib3 allows an unbounded number of links in the decompression chain",
+      "message": "urllib3 1.26.12 (python): urllib3 streaming API improperly handles highly compressed data",
       "package": "urllib3",
       "version": "1.26.12",
       "fix_state": "fixed",
@@ -789,6 +789,22 @@
       "outcome": "fail"
     },
     {
+      "id": "33c51ab6e6a8",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "GHSA-jg86-v3jv-hrpm",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "81dd5419f497",
       "category": "vuln",
       "tool": "grype",
@@ -828,22 +844,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "33c51ab6e6a8",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "GHSA-jg86-v3jv-hrpm",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
@@ -965,6 +965,22 @@
       "outcome": "fail"
     },
     {
+      "id": "8dd405ba39c2",
+      "category": "vuln",
+      "tool": "grype",
+      "rule": "CVE-2026-112894",
+      "severity": "high",
+      "location": "pkg:pypi/pillow@11.3.0",
+      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
+      "package": "pillow",
+      "version": "11.3.0",
+      "fix_state": "fixed",
+      "fixed_in": [
+        "13.0.0"
+      ],
+      "outcome": "fail"
+    },
+    {
       "id": "193efbfa386f",
       "category": "vuln",
       "tool": "grype",
@@ -1004,22 +1020,6 @@
       "severity": "high",
       "location": "pkg:pypi/pillow@11.3.0",
       "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default",
-      "package": "pillow",
-      "version": "11.3.0",
-      "fix_state": "fixed",
-      "fixed_in": [
-        "13.0.0"
-      ],
-      "outcome": "fail"
-    },
-    {
-      "id": "8dd405ba39c2",
-      "category": "vuln",
-      "tool": "grype",
-      "rule": "CVE-2026-112894",
-      "severity": "high",
-      "location": "pkg:pypi/pillow@11.3.0",
-      "message": "pillow 11.3.0 (python): Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow takes quadratic time to reserve PDF object identifiers when saving many frames with save_all enabled. PdfParser.next_object_id() repeatedly rebuilds and scans all previously reserved identifiers for every obj",
       "package": "pillow",
       "version": "11.3.0",
       "fix_state": "fixed",
